@@ -8,11 +8,15 @@ permissions:
 jobs:
   certificate:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cyclic-separation
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: sha256sum -c SHA256SUMS
       - run: python scripts/threshold_certificate.py
       - run: python scripts/check_sources.py
   lean:
@@ -21,10 +25,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: lean
+          lake-package-directory: cyclic-separation/lean
           auto-config: false
           build: true
           test: false
           lint: false
           mk_all-check: false
-

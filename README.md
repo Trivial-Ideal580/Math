@@ -1,63 +1,66 @@
-# Cyclic separation energies
+# Math
 
-Research manuscript and partial Lean 4 proposition audit for
-\[
-C_{N,s}(p)=\min_{|u_{i+s}-u_i|\ge1}\sum_i |u_{i+1}-u_i|^p.
-\]
+一些数学问题与结果。
 
-## Papers
+本仓库用于归档独立完成的数学研究：每个成果占一个子目录，包含可阅读的论文、可复现的验证材料，以及如实标注的验证边界。目标不是堆放零散文件，而是让每个结果都能被独立阅读、检查与重建。
 
-- [English PDF](paper/cyclic-separation-en.pdf) and [English LaTeX](paper/cyclic-separation-en.tex).
-- [Chinese PDF](paper/cyclic-separation-zh.pdf) and [Chinese LaTeX](paper/cyclic-separation-zh.tex).
+## 成果
 
-Both versions contain the same 30 numbered results and preserve their labels and ordering. The English version includes proofs, references, the phase figure, and the executable interval-certificate appendix. Chinese punctuation is half-width and arithmetic fractions use LaTeX fraction notation.
+| 方向 | 目录 | 内容 | 验证状态 |
+|---|---|---|---|
+| 有限循环群上的非局部分离约束变分问题 | [cyclic-separation](cyclic-separation/) | 中英文论文（30 个编号结果、各 25 页）、Lean 4 局部命题审计、精确有理区间证书、小实例数值核验 | 论文证明完整；Lean 内核检验 21 条局部结论、4 条一般命题仅登记；证书与 CI 通过 |
 
-## Verification scope
+### cyclic-separation 概要
 
-Lean checks a selected set of local algebraic lemmas, symmetries, a four-vertex quadratic antipodal minimum, and the integer comparison step in the size threshold. Four broader claims are registered as proposition definitions.
+在 \(u:\mathbb Z/N\mathbb Z\to\mathbb R\) 上最小化相邻差的 \(p\) 次幂之和，同时要求相距 \(s\) 的标签至少相差 \(1\)。该工作给出任意步长、任意 \(p>0\) 下最小值和全部极小元的有限精确描述；证明 \(0<p<1\) 时极小元可取整点、\(p>1\) 时由凸腔与 KKT 系统决定；得到 \(N=3m,\ s=m\) 时单次变号相非空当且仅当 \(m\ge39555\) 的显式阈值；给出 \(p=1\)、\(0<p<1\)、\(p>1\) 三类的 \(\Gamma\) 极限；并证明 \(0<p\le1\) 的多项式时间算法与 \(p=2\) 的多项式位复杂度。
 
-**The full manuscript is not formalized in Lean.** A successful build does not verify the general antipodal theorem, randomized rounding, the scalar phase reduction, the interval certificate's analytic reduction, any Gamma-convergence theorem, or the complexity theorems. See [coverage](audit/coverage.md) and [validation](audit/validation.md).
+完整的问题陈述、主要定理清单和验证范围见该目录的 [README](cyclic-separation/README.md)。
 
-The Python interval certificate uses exact rational arithmetic and outward-rounded decimal elementary functions. It is a verification layer separate from Lean. Small-instance numerical optimization is exploratory validation.
+## 仓库结构
 
-## Build the papers
+每个成果遵循同一布局：
 
-Install XeLaTeX, the usual AMS packages, fontspec, PGFPlots, Latin Modern Roman, and Noto Serif CJK SC. From the repository root:
+```
+<project>/
+├── README.md          项目做了什么、取得了什么成果、如何复现
+├── paper/             论文 PDF 与 LaTeX 源码
+├── lean/              可选：Lean 形式化工程
+├── scripts/           证书、检查与数值脚本
+├── audit/             覆盖表、验证报告、运行日志
+└── SHA256SUMS         目录内全部文件的校验和
+```
+
+仓库根目录只放仓库级说明和 GitHub Actions 配置。工作流必须位于 `.github/workflows/`，因此各成果的 CI 作业在根目录统一声明，并以对应子目录为工作目录。
+
+## 验证标注
+
+本仓库区分四种证据，不把它们混为一谈：
+
+- **论文证明**：手写数学论证，经过内部检查但不等同于同行评审。
+- **Lean 内核检验**：机器检查的定理，逐条列在 `audit/coverage.md`。
+- **精确证书**：如区间算术与有理数计算，验证的是显式编码的表达式。
+- **数值实验**：用于发现现象和交叉验证，不构成证明。
+
+每个项目的 README 都会明确说明哪些结论超出了形式化或证书覆盖的范围。
+
+## 持续集成
+
+根目录的 [`verify.yml`](.github/workflows/verify.yml) 在每次推送和拉取请求时运行：
+
+- `certificate`：校验 `SHA256SUMS`，运行区间证书与源检查；
+- `lean`：构建 Lean 工程并检查公理依赖。
+
+新增成果时，在同一个工作流中增加对应作业，并把工作目录指向该成果的子目录。
+
+## 使用
 
 ~~~sh
-make papers
+git clone https://github.com/Trivial-Ideal580/Math.git
+cd Math/cyclic-separation
 ~~~
 
-The PDFs are included for immediate reading.
+然后按该目录 README 的说明阅读论文、构建 Lean 审计或复现计算。
 
-## Build the Lean audit
+## 作者与许可
 
-The project pins Lean 4.19.0 and Mathlib v4.19.0, with exact transitive revisions in the Lake manifest. Install Lean through [the official guide](https://lean-lang.org/install/manual/), then run:
-
-~~~sh
-cd lean
-lake exe cache get Mathlib/Tactic/Linarith.lean Mathlib/Tactic/NormNum.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Data/Real/Basic.lean Mathlib/Analysis/SpecialFunctions/Pow/Real.lean
-lake build
-~~~
-
-LocalAudit.lean contains proved theorems. Claims.lean contains unproved proposition definitions. AxiomAudit.lean prints dependencies for every proved theorem in this package. The package introduces no custom axioms or proof placeholders.
-
-The workflow runs the Lean build and the standard-library Python certificate on pushes and pull requests. A local build has been run. A GitHub-hosted workflow run requires uploading the repository.
-
-## Reproduce the computations
-
-~~~sh
-python3 scripts/threshold_certificate.py
-python3 scripts/check_sources.py
-python3 -m pip install -r requirements-numerics.txt
-python3 scripts/verify_small.py
-~~~
-
-The numerical script checks every step for 2 <= N <= 6 at selected exponents. Its real optimization uses SLSQP and separately checks the quadratic active-set formula on these instances. The threshold certificate needs only the Python standard library.
-
-## Upload to GitHub
-
-Extract the ZIP and upload the contents of cyclic-separation-github to an empty repository. Include .github/, lean/lake-manifest.json, all source files, and the PDFs. Generated TeX intermediates and the Lean cache are excluded.
-
-No author identity or license grant has been assigned in this package.
-
+作者：Trivial-Ideal580。本仓库尚未声明开源许可证；如需引用或再利用，请先联系作者。
