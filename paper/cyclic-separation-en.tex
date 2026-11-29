@@ -1,0 +1,1497 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools,geometry,booktabs,array}
+\usepackage{tikz,pgfplots}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!50!black]{hyperref}
+\setmainfont{Latin Modern Roman}
+\pgfplotsset{compat=1.18}
+\geometry{margin=25mm}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\Range}{\operatorname{osc}}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Discrete Variational Problems with Nonlocal Separation Constraints on Finite Cyclic Groups\\[0.5em]
+\large Exact minima, exponent transitions, and \(\Gamma\)-limits}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(u:\Z/N\Z\to\R\), we minimize the sum of the \(p\)th powers of adjacent differences under the constraints \(|u_{i+s}-u_i|\ge1\).
+Finite exact descriptions of the minimum and all minimizers are obtained for every nonzero step and \(p>0\).
+Common randomized rounding gives integral minimizers for \(0<p<1\), while convex chambers determine the minimizers for \(p>1\).
+The antipodal minimum is always \(2\).
+For \(N=3m,s=m\), a scalar strictly convex problem describes the competition between one and two ordering changes.
+The one-change phase is nonempty precisely when \(m\ge39555\), and then has exactly two boundary exponents.
+Strong \(L^1\) limits are described by jump energies, directed transition distances, strip cell problems, or finite chain problems, depending on the exponent and arithmetic alignment.
+The finite problem has polynomial arithmetic complexity for \(0<p\le1\) when the weights \(j^p\) are supplied exactly, and polynomial bit complexity for \(p=2\).
+\end{abstract}
+\noindent\textbf{Keywords.} Cyclic group, difference constraints, discrete variational problem, critical exponent, free discontinuity, \(\Gamma\)-convergence.
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\clearpage
+
+\section{Model and related literature}\label{sec:intro}
+All subscripts are taken modulo \(N\ge2\). Set
+\begin{equation}\label{eq:model}
+\mathcal A_{N,s}=\{u\in\R^N:|u_{i+s}-u_i|\ge1\ \forall i\},\quad
+E_p(u)=\sum_{i=0}^{N-1}|u_{i+1}-u_i|^p,\quad
+C_{N,s}(p)=\min_{\mathcal A_{N,s}}E_p.
+\end{equation}
+If \(s\equiv0\pmod N\), the admissible set is empty and the minimum is \(+\infty\).
+Otherwise replacing \(s\) by \(N-s\) leaves the problem unchanged, so we assume \(1\le s\le\frac N2\).
+Fix \(u_0=0\) by translation in the target.
+A bound on the energy bounds every adjacent difference, so normalized closed sublevel sets are compact.
+The vector \(u_i=\lfloor\frac{i}{s}\rfloor\) proves nonemptiness.
+For a wrapping constraint the two linear indices differ by \(N-s\ge s\), which also guarantees separation.
+
+For \(N=2s\), the constraint graph is an antipodal matching.
+Theorem~\ref{thm:half} gives its exact minimum and all equality cases.
+Cyclic translation allows the two block boundaries to occur anywhere.
+
+Directed separation constraints occur in coordinate optimization for graph drawing \cite{dwyer}.
+Circular coloring concerns separation on a color circle, while antibandwidth concerns the smallest label difference on graph edges \cite{zhu,antibandwidth}.
+Here repeated real labels are allowed, separation is prescribed on one edge family, and variation is minimized on another.
+The cycle-ratio description below is related to minimum cycle-mean methods \cite{karp}.
+Discrete interface limits and free discontinuities have an established variational framework \cite{dalmaso,braides,braidescicalese}.
+Transition distances also occur in continuous multiwell models \cite{baldo}.
+An aligned rational rotation imposes a twisted boundary condition.
+Away from alignment, traces, jumps in separation directions, and integer defects determine the interface costs in different exponent ranges.
+
+\section{Antipodal constraints and uniform estimates}\label{sec:bounds}
+Write \(x_i=u_{i+1}-u_i\), \(y_i=u_{i+s}-u_i\). Then
+\begin{equation}\label{eq:flip}
+y_i=\sum_{j=0}^{s-1}x_{i+j},\qquad
+y_{i+1}-y_i=x_{i+s}-x_i,\qquad
+\sum_i x_i=\sum_i y_i=0.
+\end{equation}
+Admissibility forces positive and negative \(y_i\), hence at least two sign changes.
+At each change, \(|x_{i+s}-x_i|\ge2\).
+
+\begin{thm}[Antipodal case and equality]\label{thm:half}
+If \(N=2s\), then \(C_{N,s}(p)=2\) for every \(p>0\).
+All minimizers consist of two constant consecutive blocks of length \(s\), with values differing by \(1\).
+There is one class modulo cyclic translation and translation in the target.
+\end{thm}
+\begin{proof}
+Such a configuration has energy \(2\).
+For \(p>1\), at any sign change,
+\[
+|x_i|^p+|x_{i+s}|^p\ge2^{1-p}|x_{i+s}-x_i|^p\ge2.
+\]
+Equality requires these two increments to be \(1,-1\), in either order, and every other increment to vanish.
+For \(p=1\), \(\TV(u)\ge2\Range(u)\ge2\).
+Equality gives range \(1\), and admissibility then forces every value to be an endpoint of that range.
+Variation \(2\) gives two blocks, and the antipodal map exchanges their values, so their lengths coincide.
+For \(0<p<1\), use subadditivity separately on the two circular paths from a minimum to a maximum to obtain \(E_p\ge2\Range(u)^p\ge2\).
+Equality forces exactly one nonzero increment on each path.
+Admissibility again fixes the block lengths.
+\end{proof}
+
+\begin{thm}[Grid bounds and the non-antipodal gap]\label{thm:bounds}
+For \(p\ge1\), \(C_{N,s}(p)\ge\max\{2,\frac{N}{s^p}\}\).
+For \(0<p\le1\), \(C_{N,s}(p)\ge\max\{2,\frac Ns\}\).
+Uniformly in \(N,s\),
+\begin{equation}\label{eq:uniform}
+C_{N,s}(p)\le
+\begin{cases}
+\frac Ns+2+2\cdot4^p,&0<p\le1,\\
+\frac{N}{s^p}+2\cdot3^p,&p>1.
+\end{cases}
+\end{equation}
+If \(2s<N\), then \(C_{N,s}(p)\ge2+2^p\) for \(0<p\le1\), while for \(p>1\)
+\begin{equation}\label{eq:gap}
+C_{N,s}(p)\ge G(p):=
+\frac{2^{p+1}}{(1+2^{\frac1{p-1}})^{p-1}}>2.
+\end{equation}
+\end{thm}
+\begin{proof}
+Apply Jensen's inequality to every length-\(s\) window in \eqref{eq:flip} and sum, giving \(N\le s^pE_p\) for \(p\ge1\).
+Subadditivity gives \(N\le sE_p\) for \(p\le1\).
+The sign-change or two-path argument in the previous proof gives the lower bound \(2\) for every step.
+
+For the upper bounds, choose two distinguished edges so the numbers of ordinary edges on the two complementary arcs differ by at most one.
+Any length-\(s\) window contains at most one distinguished edge.
+For \(p>1\), put increments \(\frac{1}{s}\) on one ordinary arc and \(-\frac{1}{s}\) on the other.
+Choose opposite distinguished increments of magnitude at least \(2\), with adjustment at most \(\frac{1}{s}\), so the increments sum to zero.
+A window without a distinguished edge has sum of magnitude \(1\).
+In any other window its ordinary contribution has magnitude at most \(\frac{s-1}{s}\).
+For \(p\le1\), put pulses \(+1\), respectively \(-1\), every \(s\) edges starting at the beginning of each ordinary arc.
+The pulse counts differ by at most one.
+Choose opposite distinguished increments of magnitudes between \(3\) and \(4\) to close the cycle.
+An ordinary window contains one pulse, while a window containing a distinguished edge has at most two ordinary pulses.
+Counting the costs proves \eqref{eq:uniform}.
+
+For \(p\le1\), Theorem~\ref{thm:integer} permits an integral minimizer.
+Two nonzero increments would yield two constant blocks each of length at most \(s\), contradicting \(N>2s\).
+With three nonzero integral increments at least one has magnitude \(2\).
+With four or more, the cost is at least \(4\ge2+2^p\).
+
+For \(p>1\), choose two distinct sign changes.
+The two increment pairs cannot be the same unordered pair unless \(N=2s\).
+Disjoint pairs cost at least \(4\).
+If they share an increment of magnitude \(t\), the other magnitudes are at least \((2-t)_+\).
+Minimizing \(t^p+2(2-t)_+^p\) gives \eqref{eq:gap}.
+This minimum is at most \(3\), by taking \(t=1\).
+It is greater than \(2\), since \(t^p+(2-t)^p\ge2\) on \([0,2]\), with equality only at \(1\), where the third term is \(1\).
+For \(t\ge2\), the first term is greater than \(2\).
+\end{proof}
+
+\begin{cor}[Large steps and fixed-step asymptotics]\label{cor:long}
+If \(\frac N3\le s<\frac N2\), then \(C_{N,s}(p)=2+2^p\) for \(0<p\le1\).
+For \(0<p<1\), all minimizers have three consecutive constant blocks of lengths at most \(s\), with values forming three consecutive integer levels, up to target translation and any ordering.
+Moreover,
+\[
+C_{N,s}(p)=
+\begin{cases}
+\frac Ns+O_p(1),&0<p\le1,\\
+\frac{N}{s^p}+O_p(1),&p>1,
+\end{cases}
+\]
+with errors uniform also in \(s\).
+\end{cor}
+\begin{proof}
+Take three blocks of lengths at most \(s\) and label them \(0,1,2\).
+No block contains two positions separated by \(s\) or \(N-s\).
+The three jump magnitudes are \(1,1,2\).
+For \(p<1\), integrality and the equality conditions in the preceding lower bound give precisely these configurations.
+The asymptotics follow from the uniform bounds.
+\end{proof}
+
+\section{Finite exact formulas and all minimizers}\label{sec:finite}
+\subsection{Concave exponents and total variation}
+\begin{thm}[Common rounding and integral minimizers]\label{thm:integer}
+Let \(\mathcal Z\) be the finite set of admissible \(z\in\Z^N\) with \(z_0=0\) and \(\Range(z)\le N-1\), and let \(c_j(z)=\#\{i:|z_{i+1}-z_i|=j\}\).
+For \(0<p\le1\),
+\begin{equation}\label{eq:envelope}
+C_{N,s}(p)=\min_{z\in\mathcal Z}\sum_{j=1}^{N-1}c_j(z)j^p.
+\end{equation}
+For \(p<1\), the normalized minimizers are exactly the integral minimizers in this formula.
+For \(p=1\), group the integral minimizers by the signs of all separation differences.
+The union of the convex hulls of these groups is exactly the normalized minimizing set.
+\end{thm}
+\begin{proof}
+For uniform \(\theta\in[0,1)\), set \(z_i=\lfloor u_i+\theta\rfloor\).
+A difference at least \(1\) remains at least \(1\), so constraints and their signs are preserved.
+Each absolute adjacent difference after rounding has the original difference as its expectation and takes the two neighboring integral values.
+Concavity gives \(\mathbb E E_p(z)\le E_p(u)\).
+For \(p<1\), this inequality is strict if any adjacent absolute difference is nonintegral.
+Thus every normalized minimizer is integral.
+
+If two consecutive occupied integral levels have distance greater than \(1\), move all higher levels down until this distance is \(1\).
+All constraints survive and some adjacent edge strictly shortens, contradicting minimality.
+The occupied levels are therefore consecutive and the range is at most \(N-1\).
+For \(p=1\), rounding preserves the expected energy exactly.
+Every positive-probability rounded vector of a minimizer is again minimizing, and \(u=\mathbb Ez\).
+Conversely, a convex combination within one sign chamber stays admissible, and convexity of \(E_1\) gives minimality.
+\end{proof}
+
+\subsection{Independent active constraints for convex exponents}
+For \(\sigma\in\{-1,1\}^N\), let
+\(\mathcal A_\sigma=\{u:\sigma_i(u_{i+s}-u_i)\ge1\}\).
+A nonempty such set is a sign chamber.
+Orient each constraint edge from the lower to the higher endpoint.
+If \(g=\gcd(N,s)\), \(q=\frac Ng\), the constraint graph is a union of \(g\) cycles of length \(q\).
+Each cycle must have both directions.
+For \(q=2\), the repeated opposite comparisons must have opposite signs.
+There are exactly \((2^q-2)^g\) nonempty chambers.
+Indeed, these conditions are equivalent to acyclicity, and a topological ordering supplies integral feasible values.
+
+Put \(H=\{x:\sum_jx_j=0\}\).
+Let \(b_i\) have coefficient \(\sigma_i\) on the \(i\)th length-\(s\) window and zero elsewhere.
+Let \(r_i=b_i-\frac{\sum_j(b_i)_j}{N}\one\) be its orthogonal projection onto \(H\).
+Feasibility is equivalent to \(r_i\cdot x\ge1\) for every \(i\).
+
+\begin{thm}[Exact candidates and equality]\label{thm:active}
+For \(p>1\), each nonempty chamber and nonempty independent set of rows \((r_i)_{i\in I}\) determine a unique solution \((\lambda,\mu)\) of
+\begin{align}
+x_j&=\phi\left(\sum_{i\in I}\lambda_i(r_i)_j-\mu\right),&
+\phi(t)&=\sgn(t)|t|^{\frac1{p-1}},\quad\phi(0)=0,\label{eq:kkt}\\
+\sum_jx_j&=0,&r_i\cdot x&=1\quad(i\in I).\nonumber
+\end{align}
+Keep the solutions with nonnegative multipliers and all \(r_i\cdot x\ge1\).
+The least candidate energy is \(C_{N,s}(p)\).
+Integrating all optimal increments gives all normalized minimizers, at most one per chamber.
+For \(p=2\), writing \(G_I=(r_i\cdot r_j)_{i,j\in I}\), we have
+\begin{equation}\label{eq:p2}
+\lambda=G_I^{-1}\one,\qquad\mu=0,\qquad
+E_2=\one^\top G_I^{-1}\one.
+\end{equation}
+The minimum and every normalized minimizing coordinate are rational.
+\end{thm}
+\begin{proof}
+Minimize \(\frac{1}{p}\sum_j|x_j|^p\) over \(H\).
+Independent equality constraints \(r_i\cdot x=1\) have a nonempty solution set in \(H\).
+Coercivity and strict convexity give its unique minimizer.
+The gradient lies in the span of the independent constraint normals and \(\one\), giving unique multipliers and \eqref{eq:kkt}.
+
+For the full chamber, optimality says that the projected gradient belongs to the nonnegative cone of active normals, by the polar description of feasible directions.
+Any representation with dependent positive rows can be adjusted along a dependence until one multiplier vanishes.
+Iteration leaves an independent set.
+Conversely, every retained candidate satisfies the convex supporting inequality and is the unique chamber minimizer.
+When \(p=2\), \(\phi\) is the identity and the row sums vanish, giving \eqref{eq:p2}.
+\end{proof}
+These formulas are finite exact descriptions.
+For a general real exponent they use uniquely determined real roots and finite comparisons.
+The raw number of candidates can be exponential.
+
+\begin{cor}[Algebraicity at rational exponents]
+If \(p>0\) is rational, \(C_{N,s}(p)\) is real algebraic.
+For rational \(p>1\), every normalized minimizing coordinate is real algebraic.
+\end{cor}
+\begin{proof}
+Write \(p=\frac AB\) with positive integers \(A,B\).
+The relation \(t=|x|^p\) is expressed by \(t\ge0,t^B=|x|^A\).
+Feasibility, energy values, and minimality are formulas over the rational real closed field.
+Quantifier elimination \cite{basu} makes each uniquely specified value a rational semialgebraic singleton.
+Such a singleton must be a zero of a nonzero rational polynomial.
+Otherwise all finitely many polynomial signs defining it would persist in a neighborhood.
+\end{proof}
+
+\paragraph{Symmetries.}
+Target translations, global sign reversal, cyclic spatial translation, and reflection preserve the problem.
+On \(u_0=0\), the effective action is
+\[
+u_i\longmapsto\eta(u_{b+\delta i}-u_b),\qquad
+b\in\Z/N\Z,\quad\eta,\delta\in\{-1,1\}.
+\]
+Choose the lexicographically least vector in each orbit for unique representatives.
+For \(p>1\), chambers and their unique minimizers have the same stabilizers.
+For \(p<1\), the action is finite on the integral minimizing set.
+At \(p=1\), minimizers lie in the stated convex polytope family, and a stabilizer is determined by testing the displayed coordinate equalities.
+
+\paragraph{Changing both steps.}
+Replace the objective by \(\sum_i|u_{i+h}-u_i|^p\), with \(h\not\equiv0\pmod N\), and put \(d=\gcd(N,h)\).
+If \(d\nmid s\), assign distinct integral constants to the residue classes modulo \(d\).
+The minimum is zero, and all minimizers are the admissible residue-class constant configurations.
+If \(d\mid s\) and \(s\not\equiv0\pmod N\), the problem splits into \(d\) independent components with
+\[
+N'=\frac Nd,\qquad
+s'\equiv\frac sd\left(\frac hd\right)^{-1}\pmod{N'}.
+\]
+The minimum is \(dC_{N',s'}(p)\), and minimizers are chosen independently in the components.
+This follows by reindexing with \(\frac hd\).
+For \(h\equiv0\pmod N\), every admissible vector has zero objective.
+
+\section{Arithmetic structure and exponent endpoints}\label{sec:arith}
+\begin{prop}[Adjacent separation]\label{prop:s1}
+For \(s=1\) and even \(N\), \(C_{N,1}(p)=N\) for all \(p>0\).
+Equality means every increment has magnitude \(1\), with equal positive and negative counts.
+For \(N=2k+1\),
+\[
+C_{N,1}(p)=
+\begin{cases}
+2k+2^p,&0<p\le1,\\
+(k+1)+k\left(\frac{k+1}{k}\right)^p,&p>1.
+\end{cases}
+\]
+Reverse all signs if necessary so the majority is positive.
+For \(p>1\), its \(k+1\) increments are \(1\), and the remaining \(k\) are \(-\frac{k+1}{k}\).
+For \(p=1\), the majority increments are \(1\), and the minority magnitudes are at least \(1\) with sum \(k+1\).
+For \(p<1\), exactly one minority magnitude is \(2\), and the rest are \(1\).
+The increments may be ordered arbitrarily.
+\end{prop}
+\begin{proof}
+All magnitudes are at least \(1\).
+The positive and negative sums agree, say at \(S\).
+If the larger count is \(l\ge\frac N2\), convexity for \(p>1\) gives equal magnitudes within each sign, \(S=l\), and energy \(l+\frac{l^p}{(N-l)^{p-1}}\), strictly increasing in \(l\).
+At \(p=1\), the energy is \(2S\).
+For \(p<1\), use integrality and the fact that an odd number of unit signed increments cannot sum to zero.
+Equality gives the configurations stated above.
+\end{proof}
+
+\begin{prop}[Small exponents and occupied edges]\label{prop:p0}
+Let \(K=\lceil\frac Ns\rceil\) and let \(\mathcal Z_K\subset\mathcal Z\) have exactly \(K\) nonzero increments.
+As \(p\downarrow0\),
+\begin{equation}\label{eq:p0}
+C_{N,s}(p)=K+
+p\min_{z\in\mathcal Z_K}\sum_{\Delta z_i\ne0}\log|\Delta z_i|
++O_{N,s}(p^2).
+\end{equation}
+For all sufficiently small positive \(p\), every minimizer is in \(\mathcal Z_K\).
+The winners are determined lexicographically by
+\(\sum_{\Delta z_i\ne0}(\log|\Delta z_i|)^r\), \(r=1,2,\ldots\).
+\end{prop}
+\begin{proof}
+Each constant block has length at most \(s\), so at least \(K\) jumps are needed.
+A partition into \(K\) blocks of lengths at most \(s\) with distinct consecutive integral labels realizes this count.
+Expand the finitely many terms \(j^p=\exp(p\log j)\) in \eqref{eq:envelope}.
+The constant coefficient counts jumps, and the first differing Taylor coefficient decides the comparison.
+Identical Taylor series give identical energy functions.
+\end{proof}
+
+\begin{prop}[The infinite-exponent cycle ratio]\label{prop:pinf}
+Let \(L_{N,s}=\min_{\mathcal A_{N,s}}\max_i|\Delta u_i|\).
+For each nonempty chamber, add both directed adjacent edges to its directed separation graph.
+For a simple directed cycle \(\gamma\), let \(A(\gamma)\), \(B(\gamma)\) count separation and adjacent edges.
+Then
+\[
+L_{N,s}=\min_\sigma\max_{\gamma:B(\gamma)>0}
+\frac{A(\gamma)}{B(\gamma)},\qquad
+L_{N,s}\le C_{N,s}(p)^{\frac{1}{p}}\le N^{\frac{1}{p}}L_{N,s}.
+\]
+In particular \(L_{N,s}\) is rational.
+Every normalized cluster point of minimizers as \(p\to\infty\) minimizes the maximum adjacent magnitude.
+\end{prop}
+\begin{proof}
+To impose adjacent magnitude at most \(t\), assign weights \(1\) to directed separation edges and \(-t\) to the two directed adjacent edges.
+The difference constraints are feasible precisely when there is no positive-weight directed cycle.
+Necessity follows by summation.
+For sufficiency, use maximal path weights from an added source.
+Removing nonpositive cycles makes these maxima finite and preserves all constraints.
+It suffices to check simple cycles.
+The separation graph is acyclic, so every relevant cycle contains adjacent edges.
+This gives the ratio formula.
+Finite-dimensional norm comparison gives the remaining bounds.
+Normalized boundedness and closedness prove the cluster-point statement.
+\end{proof}
+
+\begin{prop}[Binary configurations]\label{prop:binary}
+Let \(g=\gcd(N,s)\), \(q=\frac Ng\).
+Binary admissible configurations exist exactly when \(q\) is even.
+Their smallest energy is \(q\) for every \(p>0\).
+Equality configurations repeat a two-block pattern of period \(2g\), with each block of length \(g\) and value gap \(1\), exactly \(\frac q2\) times.
+The full minimum also depends on the step beyond its greatest common divisor.
+For \(N=5\), \(s=1,2\) have the same gcd, but for \(0<p\le1\) their minima are \(4+2^p\) and \(2+2^p\).
+\end{prop}
+\begin{proof}
+A separation edge must exchange the two values, so its cycles must be even.
+Then \(u_{i+2s}=u_i\) gives period \(2g\), and \(\frac sg\) is odd.
+On that period the problem is antipodal, so Theorem~\ref{thm:half} applies.
+The example follows from Proposition~\ref{prop:s1} and Corollary~\ref{cor:long}.
+\end{proof}
+
+\begin{prop}[Finite phase diagrams and derivatives at \(1\)]\label{prop:phases}
+For fixed \(N,s\), the winning integral increment-count vectors change at finitely many \(p\in(0,1)\).
+Two different count vectors have energy curves meeting at most \(N-2\) times on the real exponent axis.
+For \(p>1\), a finite partition into points and open intervals makes the set of winning chambers and active constraints constant on every interval.
+Let
+\[
+\mathcal M_1=\arg\min E_1\cap\{u_0=0\},\qquad
+H(u)=\sum_i|\Delta u_i|\log|\Delta u_i|,\quad0\log0=0.
+\]
+Then
+\[
+C'_{N,s}(1-)=\max_{\mathcal M_1}H,\qquad
+C'_{N,s}(1+)=\min_{\mathcal M_1}H.
+\]
+Corresponding one-sided minimizing cluster points attain these extrema.
+\end{prop}
+\begin{proof}
+The difference of two integral energy curves is a signed sum of at most \(N-1\) exponentials with distinct exponents.
+A sum with \(r\) nonzero terms has at most \(r-1\) distinct zeros.
+Divide by the lowest exponential, differentiate, and induct using Rolle's theorem.
+
+For \(p>1\), \(|t|^p\) is definable in the real exponential field, with a separate value at zero.
+The unique chamber minimizer is definable using a quantified minimum condition.
+Winning and active-constraint conditions are definable as well.
+Wilkie's \(o\)-minimality theorem \cite{wilkie} makes each of these one-dimensional sets a finite union of points and intervals.
+A common finite refinement gives the assertion.
+
+Near \(p=1\), all normalized minimizers lie in a common compact set.
+Uniformly there,
+\(E_{1+h}(u)=E_1(u)+hH(u)+O(h^2)\),
+since \(t^p(\log t)^2\) is bounded for bounded \(t\) and \(p\) near \(1\).
+Compare with maximizers or minimizers of \(H\) in \(\mathcal M_1\).
+Conversely, cluster points of perturbed minimizers lie in \(\mathcal M_1\).
+The inequality \(E_1(u)\ge C_{N,s}(1)\), divided by \(h\) with the appropriate sign, gives the opposite bound and the claimed selection.
+\end{proof}
+
+
+\section{The three-sector model and exponent transitions}\label{sec:third}
+For \(N=3m,s=m\), write
+\(X_k=(u_k,u_{m+k},u_{2m+k})\) for \(0\le k<m\).
+Put \(R(x_0,x_1,x_2)=(x_1,x_2,x_0)\), \(X_m=RX_0\).
+The three coordinates in every row are pairwise separated by at least \(1\).
+Their six orderings define six closed convex chambers.
+Call a row edge an ordering change if its endpoint orderings differ.
+At least one change occurs, since \(R\) changes every ordering.
+The energy is \(\sum_{k=0}^{m-1}\sum_{j=0}^2|(X_{k+1}-X_k)_j|^p\).
+
+\begin{thm}[Finite three-sector model]\label{thm:triple}
+For \(m\ge2,p>1\),
+\begin{equation}\label{eq:B}
+C_{3m,m}(p)=\min\{4,B_m(p)\},\quad
+B_m(p)=\min_{c\in\R}
+\left(2|1+c|^p+|2-c|^p+\frac{3|c|^p}{(m-1)^{p-1}}\right).
+\end{equation}
+The scalar objective is strictly convex, so its minimizer \(c_m(p)\) is its unique stationary point.
+If \(B_m(p)<4\), every minimizer has one ordering change.
+After moving it to the last edge and applying the spatial and target symmetries, the rows interpolate with equal steps from
+\(X_0=(0,1,2)+c_m(p)\one\) to \(X_{m-1}=(0,1,2)\), followed by \(X_m=RX_0\).
+If \(B_m(p)>4\), every minimizer has exactly two changes.
+At any two chosen row edges, swap adjacent ranks in the required order to implement \(R\), and leave the other rows unchanged.
+All rows use the same values \(a,a+1,a+2\).
+At equality \(B_m(p)=4\), both families minimize.
+\end{thm}
+\begin{proof}
+Reversing the order of two coordinates forces their increments to differ by at least \(2\), costing at least \(2\).
+Equality requires these increments to be \(1,-1\), with the third zero.
+No other pair can reverse, since its increment difference is then at most \(1\).
+Thus an equality transition swaps adjacent ranks.
+Two or more changes cost at least \(4\).
+Two different adjacent-rank swaps implement the cyclic coordinate permutation, with cost \(4\) on levels \(a,a+1,a+2\).
+Conversely equality forces all other edges to vanish.
+Each swap exchanges two values at distance \(1\), and the two different rank gaps must both be \(1\).
+
+For a single change, move it to the last edge.
+A power of \(R\) and sign reversal make all earlier rows increasing.
+Write \(a=X_0,b=X_{m-1},z=Ra-b\).
+Then \(z_0-z_2,z_1-z_2\ge3\).
+Jensen on the \(m-1\) internal edges and then on coordinates gives internal cost at least
+\(3(m-1)^{1-p}|\bar z|^p\), where
+\(\bar z=\frac{z_0+z_1+z_2}{3}\).
+Add the last-edge cost.
+Average \(z_0,z_1\), and if their gap from \(z_2\) exceeds \(3\), scale the whole vector until the gap is \(3\).
+Strict convexity and homogeneity show that this does not increase the objective.
+The optimal vector is therefore \(z=(1+c,1+c,-2+c)\), giving \(B_m(p)\).
+Taking \(b=(0,1,2),a=b+c\one\) and equal internal steps realizes the bound.
+Equality in the gap constraints fixes consecutive coordinate levels, and equality in both Jensen steps fixes the stated interpolation.
+\end{proof}
+
+\begin{cor}[Reentrance and the limiting critical exponent]\label{cor:reentrant}
+Define
+\begin{equation}\label{eq:w}
+W(p)=\frac{2\,3^p}{(1+2^{\frac1{p-1}})^{p-1}},\qquad p>1.
+\end{equation}
+This function is strictly increasing, with \(W(1+)=3,W(2)=6\).
+There is a unique \(p_*\) with \(W(p_*)=4\), numerically \(1.28326222\).
+For fixed \(p>1\),
+\[
+\lim_{m\to\infty}C_{3m,m}(p)=\min\{4,W(p)\}.
+\]
+For each finite \(m\), two changes uniquely win sufficiently close to \(1\) on the right and for \(p\ge p_*\).
+For \(m\ge100001\), one change uniquely wins at \(p=\frac{6}{5}\), so at least two transitions occur.
+The open sets \(S_m=\{p>1:B_m(p)<4\}\) increase with \(m\), and
+\(\bigcup_{m\ge2}S_m=(1,p_*)\).
+\end{cor}
+\begin{proof}
+Removing the last term of \(B_m\) gives \(W\).
+The stationary equation is \((\frac{2-c}{1+c})^{p-1}=2\).
+Set \(a=\frac{\log2}{p-1}\), \(\pi=\frac{e^a}{1+e^a}\).
+Then
+\[
+\frac{d}{dp}\log W
+=\log3+\pi\log\pi+(1-\pi)\log(1-\pi)
+\ge\log(\frac{3}{2})>0.
+\]
+The endpoint values follow directly.
+For fixed \(p\), substitution of the unpenalized minimizer gives \(B_m(p)\downarrow W(p)\).
+At \(p=p_*<2\), that minimizer is nonzero, so \(B_m(p_*)>4\).
+For larger \(p\), \(W(p)>4\).
+
+At \(p=1\), the penalized scalar objective is \(2|1+c|+|2-c|+3|c|\), uniquely minimized at zero with value \(4\).
+The uniform expansion argument gives \(B'_m(1+)=2\log2>0\).
+At \(p=\frac{6}{5}\), use \(c=-\frac{3}{4}\) and \(m-1=100000\).
+The rational certificates
+\[
+(\frac{1}{4})^{\frac{6}{5}}<\frac{19}{100},\qquad
+(\frac{11}{4})^{\frac{6}{5}}<\frac{17}{5},\qquad
+(\frac{3}{4})^{\frac{6}{5}}<\frac{11}{15}
+\]
+follow by fifth powers.
+Since \(3(m-1)^{1-p}=\frac3{10}\), they imply \(B_m(\frac{6}{5})<4\).
+Continuity and monotonicity give the rest.
+The lower and upper endpoints of nonempty \(S_m\) tend respectively to \(1,p_*\), since each point of \((1,p_*)\) eventually belongs to every \(S_m\).
+\end{proof}
+For \(p\le1\), Corollary~\ref{cor:long} gives \(C_{3m,m}(p)=2+2^p\).
+Consequently,
+\begin{equation}\label{eq:noncommute}
+\lim_{p\downarrow1}\lim_{m\to\infty}C_{3m,m}(p)=3,\qquad
+\lim_{m\to\infty}\lim_{p\downarrow1}C_{3m,m}(p)=4.
+\end{equation}
+Figure~\ref{fig:phases} displays the scalar formula.
+The number of transitions is proved below.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.91\textwidth,height=0.47\textwidth,
+ xmin=0.88,xmax=1.34,ymin=2.92,ymax=4.12,
+ xlabel={Exponent \(p\)},ylabel={Minimum energy},
+ xtick={0.9,1,1.1,1.2,1.2832622,1.33},
+ xticklabels={\(0.9\),\(1\),\(1.1\),\(1.2\),\(p_*\),\(1.33\)},
+ ytick={3,3.25,3.5,3.75,4},
+ grid=major,grid style={draw=black!12},
+ legend style={at={(0.97,0.06)},anchor=south east,draw=none,fill=white,
+ font=\small,cells={anchor=west}},
+ ]
+\addplot[very thick,black,domain=0.88:1,samples=25,forget plot]{2+2^x};
+\addplot[very thick,blue!58!black] coordinates { (1.0000,3.000000) (1.0040,3.013212) (1.0080,3.026483) (1.0120,3.039812) (1.0160,3.053200) (1.0200,3.066646) (1.0240,3.080152) (1.0280,3.093717) (1.0320,3.107343) (1.0360,3.121028) (1.0400,3.134773) (1.0440,3.148579) (1.0480,3.162446) (1.0520,3.176373) (1.0560,3.190362) (1.0600,3.204411) (1.0640,3.218522) (1.0680,3.232692) (1.0720,3.246923) (1.0760,3.261211) (1.0800,3.275555) (1.0840,3.289955) (1.0880,3.304406) (1.0920,3.318907) (1.0960,3.333454) (1.1000,3.348043) (1.1040,3.362671) (1.1080,3.377333) (1.1120,3.392026) (1.1160,3.406744) (1.1200,3.421484) (1.1240,3.436240) (1.1280,3.451009) (1.1320,3.465785) (1.1360,3.480563) (1.1400,3.495341) (1.1440,3.510112) (1.1480,3.524874) (1.1520,3.539621) (1.1560,3.554350) (1.1600,3.569058) (1.1640,3.583740) (1.1680,3.598394) (1.1720,3.613017) (1.1760,3.627604) (1.1800,3.642154) (1.1840,3.656665) (1.1880,3.671133) (1.1920,3.685557) (1.1960,3.699934) (1.2000,3.714264) (1.2040,3.728543) (1.2080,3.742771) (1.2120,3.756947) (1.2160,3.771069) (1.2200,3.785137) (1.2240,3.799148) (1.2280,3.813104) (1.2320,3.827003) (1.2360,3.840844) (1.2400,3.854628) (1.2440,3.868354) (1.2480,3.882021) (1.2520,3.895631) (1.2560,3.909182) (1.2600,3.922674) (1.2640,3.936109) (1.2680,3.949486) (1.2720,3.962805) (1.2760,3.976067) (1.2800,3.989272) (1.2840,4.000000) (1.2880,4.000000) (1.2920,4.000000) (1.2960,4.000000) (1.3000,4.000000) (1.3040,4.000000) (1.3080,4.000000) (1.3120,4.000000) (1.3160,4.000000) (1.3200,4.000000) (1.3240,4.000000) (1.3280,4.000000) (1.3320,4.000000) (1.3360,4.000000) (1.3400,4.000000) };
+\addlegendentry{Aligned limit}
+\addplot[thick,orange!80!black,dashed] coordinates { (1.0000,4.000000) (1.0040,4.000000) (1.0080,4.000000) (1.0120,4.000000) (1.0160,4.000000) (1.0200,4.000000) (1.0240,4.000000) (1.0280,4.000000) (1.0320,4.000000) (1.0360,4.000000) (1.0400,4.000000) (1.0440,4.000000) (1.0480,4.000000) (1.0520,4.000000) (1.0560,4.000000) (1.0600,4.000000) (1.0640,4.000000) (1.0680,4.000000) (1.0720,4.000000) (1.0760,4.000000) (1.0800,4.000000) (1.0840,4.000000) (1.0880,4.000000) (1.0920,4.000000) (1.0960,4.000000) (1.1000,4.000000) (1.1040,4.000000) (1.1080,4.000000) (1.1120,4.000000) (1.1160,4.000000) (1.1200,4.000000) (1.1240,4.000000) (1.1280,4.000000) (1.1320,4.000000) (1.1360,4.000000) (1.1400,4.000000) (1.1440,3.999632) (1.1480,3.992115) (1.1520,3.985306) (1.1560,3.979221) (1.1600,3.973865) (1.1640,3.969235) (1.1680,3.965325) (1.1720,3.962123) (1.1760,3.959612) (1.1800,3.957776) (1.1840,3.956594) (1.1880,3.956045) (1.1920,3.956108) (1.1960,3.956760) (1.2000,3.957979) (1.2040,3.959743) (1.2080,3.962028) (1.2120,3.964814) (1.2160,3.968077) (1.2200,3.971797) (1.2240,3.975954) (1.2280,3.980525) (1.2320,3.985493) (1.2360,3.990838) (1.2400,3.996541) (1.2440,4.000000) (1.2480,4.000000) (1.2520,4.000000) (1.2560,4.000000) (1.2600,4.000000) (1.2640,4.000000) (1.2680,4.000000) (1.2720,4.000000) (1.2760,4.000000) (1.2800,4.000000) (1.2840,4.000000) (1.2880,4.000000) (1.2920,4.000000) (1.2960,4.000000) (1.3000,4.000000) (1.3040,4.000000) (1.3080,4.000000) (1.3120,4.000000) (1.3160,4.000000) (1.3200,4.000000) (1.3240,4.000000) (1.3280,4.000000) (1.3320,4.000000) (1.3360,4.000000) (1.3400,4.000000) };
+\addlegendentry{\(m=100001\)}
+\addplot[thick,teal!80!black,densely dotted] coordinates { (1.0000,4.000000) (1.0040,4.000000) (1.0080,4.000000) (1.0120,4.000000) (1.0160,4.000000) (1.0200,4.000000) (1.0240,4.000000) (1.0280,4.000000) (1.0320,4.000000) (1.0360,4.000000) (1.0400,4.000000) (1.0440,4.000000) (1.0480,4.000000) (1.0520,4.000000) (1.0560,4.000000) (1.0600,4.000000) (1.0640,4.000000) (1.0680,4.000000) (1.0720,4.000000) (1.0760,4.000000) (1.0800,4.000000) (1.0840,4.000000) (1.0880,4.000000) (1.0920,4.000000) (1.0960,4.000000) (1.1000,4.000000) (1.1040,4.000000) (1.1080,3.987005) (1.1120,3.971233) (1.1160,3.956321) (1.1200,3.942403) (1.1240,3.929562) (1.1280,3.917842) (1.1320,3.907261) (1.1360,3.897815) (1.1400,3.889489) (1.1440,3.882257) (1.1480,3.876086) (1.1520,3.870940) (1.1560,3.866779) (1.1600,3.863563) (1.1640,3.861248) (1.1680,3.859795) (1.1720,3.859161) (1.1760,3.859306) (1.1800,3.860190) (1.1840,3.861775) (1.1880,3.864023) (1.1920,3.866898) (1.1960,3.870366) (1.2000,3.874395) (1.2040,3.878950) (1.2080,3.884004) (1.2120,3.889525) (1.2160,3.895487) (1.2200,3.901863) (1.2240,3.908628) (1.2280,3.915757) (1.2320,3.923228) (1.2360,3.931020) (1.2400,3.939111) (1.2440,3.947481) (1.2480,3.956113) (1.2520,3.964989) (1.2560,3.974092) (1.2600,3.983406) (1.2640,3.992916) (1.2680,4.000000) (1.2720,4.000000) (1.2760,4.000000) (1.2800,4.000000) (1.2840,4.000000) (1.2880,4.000000) (1.2920,4.000000) (1.2960,4.000000) (1.3000,4.000000) (1.3040,4.000000) (1.3080,4.000000) (1.3120,4.000000) (1.3160,4.000000) (1.3200,4.000000) (1.3240,4.000000) (1.3280,4.000000) (1.3320,4.000000) (1.3360,4.000000) (1.3400,4.000000) };
+\addlegendentry{\(m=1000001\)}
+\addplot[only marks,mark=o,mark options={solid,fill=white},blue!58!black,forget plot] coordinates {(1,3)};
+\addplot[only marks,mark=*,black,forget plot] coordinates {(1,4)};
+\end{axis}
+\end{tikzpicture}
+\caption{Finite minima and the aligned limit for the three-sector step. The open point at \(p=1\) denotes the right-hand limit.}
+\label{fig:phases}
+\end{figure}
+
+\subsection{Connectedness of the phase and the exact size threshold}\label{sec:newphase}
+\begin{thm}\label{thm:threshold}
+For every integer \(2\le m\le39554\), \(S_m\) is empty and \(B_m(p)>4\) for all \(p>1\).
+For \(m\ge39555\), \(S_m\) is one open interval, and its endpoints are the only solutions of \(B_m(p)=4\).
+\end{thm}
+\begin{proof}
+Put \(h=p-1,h_*=p_*-1,n=m-1\).
+It suffices to consider \(0<h<h_*<\frac{29}{100}\).
+The final strict upper bound follows from \(W(\frac{129}{100})>4\), which can be checked by integral powers.
+The scalar minimizer is \(c=-t\), \(0<t<1\), by the endpoint signs of its derivative.
+Its stationary equation and value are
+\[
+2(1-t)^h-(2+t)^h=3(\frac tn)^h,\qquad
+B_m(1+h)=2(1-t)^h+2(2+t)^h.
+\]
+Hence the threshold is parametrized by
+\begin{equation}\label{eq:implicit}
+(1-t)^h+(2+t)^h=2,\quad D=3(1-t)^h-2,\quad
+M(h)=t(\frac{3}{D})^{\frac{1}{h}}.
+\end{equation}
+For fixed \(h\), the minimum is strictly decreasing in continuous \(n>0\), because \(t>0\).
+As \(n\downarrow0\), the penalty forces \(t\to0\), and the value tends to \(2+2^{1+h}>4\).
+As \(n\to\infty\), it tends to \(W(1+h)<4\).
+Thus the unique crossing is \(n=M(h)\), and membership in \(S_m\) is equivalent to \(m-1>M(h)\).
+
+To prove that \(M\) decreases and then increases, set
+\[
+a=\log(1-t),\ b=\log(2+t),\ e=e^{ha},\ f=e^{hb},\
+u=-\frac1{1-t},\ v=\frac1{2+t}.
+\]
+Define \(G(h,t)=\frac{e+f-2}{h}\) with continuous value \(a+b\) at zero.
+For \(0\le h\le0.29\), \(G_t=eu+fv<0\), and
+\[
+G_h=\int_0^1x(a^2e^{hax}+b^2e^{hbx})\,dx>0.
+\]
+Since \(G(0,0.60)>0,G(0.29,0.78)<0\), there is a unique smooth root
+\(0.60<t(h)<0.78\), with \(t'>0\).
+The latter endpoint inequality is equivalent to \(0.22^{\frac{29}{100}}+2.78^{\frac{29}{100}}<2\).
+We obtain \(D'=3e(a+hut')<0\).
+At \(h_*\), the unpenalized stationary equation gives \(2e-f=0\), so \(D(h_*)=0\) is a simple zero.
+
+Let \(J=h^2(\log M)'\).
+Differentiation gives
+\[
+J=h^2\frac{t'}t-\log(\frac{3}{D})-h\frac{D'}D,\qquad
+J'=\frac{hP}{t^2D^2},
+\]
+\[
+P=D^2\{2tt'+h(tt''-(t')^2)\}+t^2\{(D')^2-DD''\}.
+\]
+The finite interval certificate below proves \(P>3\).
+Thus \(J\) strictly increases from \(-\log3\) to \(+\infty\), using the simple zero of \(D\) at the right endpoint.
+Consequently \(M\) has one minimum at \(h_0\) and diverges at both endpoints.
+The same certificate gives
+\(39553.2944<M(h_0)<39553.2955\).
+Comparing this with the integer \(m-1\) proves the threshold and the two coexistence exponents.
+\end{proof}
+
+\paragraph{Interval certificate.}
+All decimal inputs below are exact rationals.
+Squaring an interval means taking its image under the square function, with lower bound zero when it contains zero.
+On the 522 boxes
+\[
+h=\frac{[i,i+1]}{100}\ (0\le i<29),\qquad
+t=\frac{[j,j+1]}{100}\ (60\le j<78),
+\]
+let \(U=[\underline e,1]\), \(V=[1,\overline f]\).
+The implicit derivatives are enclosed by
+\begin{align*}
+H&=eu+fv,& T&=-\frac{a^2U+b^2V}{2H},\\
+K&=\frac{a^3U+b^3V}{3},&
+T_2&=-\frac{K+2(eau+fbv)T+(h-1)(eu^2+fv^2)T^2}{H},\\
+D_1&=3e(a+huT),&
+D_2&=3e\{(a+huT)^2+2uT+h(-u^2T^2+uT_2)\}.
+\end{align*}
+These enclose \(t',t'',D',D''\).
+The factors \(\frac{1}{2},\frac{1}{3}\) result from integrating \(x,x^2\).
+Substituting the enclosures into \(P\) gives a lower endpoint greater than \(3.33\) on every box.
+
+For the size threshold, use the following brackets, with the indicated scaling.
+\begin{center}\small
+\begin{tabular}{ccc}\toprule
+\(h\)&\(10^{15}[l,r]\)&enclosure of \(10^9J\)\\\midrule
+0.1963801590&[711032862314907,711032862314909]&[-2.04,-2.03]\\
+0.1963801592&[711032862423017,711032862423019]&[3.21,3.22]\\\bottomrule
+\end{tabular}
+\end{center}
+At \(t=l,r\), \(e+f-2\) is respectively greater than \(4\cdot10^{-16}\) and less than \(-4\cdot10^{-16}\).
+Here use \(T=-\frac{ae+bf}{hH}\) in \(J\).
+The rows bracket \(h_0\).
+Substituting their combined \(h,t\) enclosure into \(M\) gives the displayed threshold bounds.
+
+One can reproduce the elementary-function enclosures using
+\[
+\log x=2\sum_{k=0}^{219}\frac{z^{2k+1}}{2k+1}+R,\quad
+z=\frac{x-1}{x+1},\quad
+|R|\le\frac{2|z|^{441}}{441(1-z^2)}.
+\]
+For \(|x|\le1\), the degree-40 Taylor polynomial for \(\exp x\) has error at most \(\frac3{41!}\).
+For \(M\), use \(t[\exp(\frac{\log(\frac{3}{D})}{16h})]^{16}\) to keep the exponential argument in that range.
+Outward rounding to 30 decimal places suffices.
+The appendix supplies executable code using correctly rounded decimal elementary functions.
+
+\begin{cor}
+For the two critical exponents \(1+h_-(m),1+h_+(m)\),
+\[
+h_-(m)\log(m-1)\longrightarrow\log3,\qquad h_+(m)\longrightarrow h_*.
+\]
+\end{cor}
+\begin{proof}
+They are the two monotone branches of \(M(h)=m-1\).
+The left root tends to zero and
+\(h\log M=h\log t+\log(\frac{3}{D})\to\log3\).
+The right root tends to \(h_*\).
+\end{proof}
+
+\section{Aligned rational continuum limits}\label{sec:gamma}
+Let \(\T=\R/\Z\) and fix a reduced rational \(\alpha=\frac aq\in(0,1)\), \(q\ge2\).
+Take \(N=qm,s=am\).
+Identify \(u_i\) with the constant value on \([\frac iN,\frac{i+1}{N})\).
+Define \(F_m^p\) to be the unscaled discrete energy on admissible grid functions and \(+\infty\) elsewhere in \(L^1(\T)\).
+All \(\Gamma\)-limits use strong \(L^1\) convergence.
+Put
+\[
+\mathcal A_\alpha=\{u\in L^1(\T):|u(t+\alpha)-u(t)|\ge1\text{ a.e.}\}.
+\]
+If \(\alpha_m\to\alpha\), \(u_m\to u\) strongly in \(L^1\), translation continuity and its isometry property give
+\(u_m(\cdot+\alpha_m)-u_m\to u(\cdot+\alpha)-u\).
+Thus the hard constraint is closed.
+
+\subsection{Subadditive exponents}
+\begin{thm}[Variation and jump energies]\label{thm:gammale}
+For \(p=1\), \(F_m^1\) \(\Gamma\)-converges to \(\TV(u)\) on \(BV(\T)\cap\mathcal A_\alpha\), with value \(+\infty\) elsewhere.
+For \(0<p<1\), its limit is
+\begin{equation}\label{eq:jump}
+F^p(u)=\sum_{t\in J_u}|u(t+)-u(t-)|^p
+\end{equation}
+when \(u\in BV(\T)\cap\mathcal A_\alpha\) and \(Du\) is purely atomic, and \(+\infty\) otherwise.
+The sum may be infinite.
+Both sequences are equicoercive after fixing the mean.
+For every \(m\ge1\),
+\begin{equation}\label{eq:replicate}
+C_{qm,am}(p)=C_{q,a}(p),\qquad0<p\le1.
+\end{equation}
+\end{thm}
+\begin{proof}
+Grid jumps are precisely the atoms of the distributional derivative.
+For \(p=1\), use lower semicontinuity of total variation and closure of admissibility.
+For \(p<1\), suppose the liminf is attained along a subsequence of energy at most \(M\).
+Order jump masses \(d_{m,j}\) by decreasing absolute value, padding with zeros.
+Then
+\[
+|d_{m,j}|\le(\frac Mj)^{\frac{1}{p}},\qquad
+\sum_{j>K}|d_{m,j}|\le M^{\frac{1}{p}}\sum_{j>K}j^{-\frac{1}{p}}\to0
+\]
+uniformly in \(m\).
+A diagonal subsequence makes each mass and position converge.
+The tail bound identifies the weak derivative limit with a sum of atoms, and strong \(L^1\) convergence identifies it as \(Du\).
+Combining coincident atoms cannot increase the \(p\)-sum, so Fatou gives the lower bound.
+Also \(\TV(u_m)\le F_m^p(u_m)^{\frac{1}{p}}\), and normalized \(BV\) compactness proves equicoercivity.
+
+For recovery, take a \(BV\) representative and sample at a common phase \(\theta_m\in(0,\frac{1}{N})\) in every cell.
+Exact alignment ensures all sampled constraints outside a null set of phases.
+Avoid jump points.
+The interpolation converges in \(L^1\), since its error is bounded by cell length times variation.
+For \(p=1\), sampled differences are bounded by variation on the intervening intervals.
+For \(p<1\), they are sums of atomic masses, so subadditivity bounds their costs.
+These intervals partition the circle.
+
+Finally write \(X_k=(u_{k+jm})_{0\le j<q}\), \(X_m=RX_0\), where \((Rx)_j=x_{j+1}\).
+Each row satisfies the \(q\)-point step-\(a\) constraint.
+Coordinatewise subadditivity gives
+\[
+E_p\ge\sum_j|(RX_0-X_0)_j|^p\ge C_{q,a}(p).
+\]
+Repeating a \(q\)-point minimizer as every row gives equality.
+\end{proof}
+Equality in the last argument also characterizes aligned minimizers.
+At \(p=1\), each coordinate chain from \(X_0\) to \(RX_0\) is monotone.
+At \(p<1\), each coordinate changes at most once.
+In both cases \(X_0\) is a \(q\)-point minimizer and every row must remain admissible.
+These conditions are necessary and sufficient.
+
+\subsection{The interface graph for convex exponents}
+Set \(\ell=\frac{1}{q}\), \(V(t)=(u(t+j\ell))_{0\le j<q}\) on \([0,\ell)\), and extend by \(V(t+\ell)=RV(t)\).
+Let \(\mathcal S\) index the nonempty chambers
+\(K_\sigma=\{v\in\R^q:\sigma_j(v_{j+a}-v_j)\ge1\}\).
+They are disjoint closed convex polyhedra separated by positive distances.
+For \(p>1,\sigma\ne\tau\), put
+\begin{equation}\label{eq:weights}
+w_p(\sigma,\tau)=\min_{v\in K_\sigma,z\in K_\tau}
+\sum_j|z_j-v_j|^p,
+\end{equation}
+and let \(d_p\) be the shortest-path distance with these weights.
+It is invariant under the chamber permutation induced by \(R\).
+The minimum exists because the difference set is a closed polyhedron and the objective is coercive on differences.
+The polyhedral assertion follows by eliminating variables via pairwise comparisons of their linear upper and lower bounds.
+A reversed comparison requires two coordinate increments to differ by \(2\), so each edge weight is at least \(2\).
+
+\begin{thm}[Interface \(\Gamma\)-limit]\label{thm:gammagt}
+For \(p>1\), \(F_m^p\) \(\Gamma\)-converges to
+\begin{equation}\label{eq:interface}
+F^p(u)=\sum_{t\in[0,\ell)}d_p(\sigma(t-),\sigma(t+))
+\end{equation}
+if \(u\in\mathcal A_\alpha\) and its twisted fiber chamber label is a finite step function, and to \(+\infty\) otherwise.
+The boundary jump is counted using twisted extension.
+If \(D=\min_\sigma d_p(\sigma,R\sigma)\), then \(\min F^p=D\), and
+\begin{equation}\label{eq:rate}
+C_{qm,am}(p)\downarrow D,\qquad
+0\le C_{qm,am}(p)-D=O_{a,q,p}(m^{1-p}).
+\end{equation}
+All limit minimizers have a label path from \(\sigma\) to \(R\sigma\) of length \(D\), after cutting inside a constant-label interval.
+Within each such interval \(V\) may be any \(L^1\) function in its chamber.
+\end{thm}
+\begin{proof}
+Each label change on the row chain costs at least \(2\).
+Bounded energy therefore bounds the label jump count.
+Strong convergence and the unit separation gap imply convergence of labels in measure.
+Extracting labels and jump positions yields a finite-step limiting label.
+Around each limiting jump, choose grid points on opposite sides with the correct labels.
+The disjoint crossing paths cost at least the corresponding \(d_p\).
+Apply the twisted extension at the cut to obtain the lower bound.
+
+For recovery, approximate \(V\) on constant-label intervals by finite conditional means, still in the same convex chamber.
+For a fixed finite approximation, connect any two vectors in one chamber in \(L\) equal grid steps, at cost \(L^{1-p}\sum_j|z_j-v_j|^p\).
+At each interface choose a shortest label path and minimizing endpoints for its edge weights.
+Use one grid edge for every chamber transition, and long same-chamber interpolations between their endpoints.
+Place them in \(O(\sqrt m)\) grid cells near the interface.
+The physical width and the same-chamber costs tend to zero.
+Move the cut to a constant-label interval if needed.
+A diagonal sequence removes the finite approximation.
+
+Every discrete chain from \(\sigma\) to \(R\sigma\) costs at least \(D\).
+For the reverse bound, allocate order \(m\) internal steps to the finitely many chamber connections of a shortest path, giving error \(O(m^{1-p})\).
+Duplicating one row increases \(m\) without increasing energy, proving monotonicity.
+The limit minimum is attained by taking one fixed vector in a minimizing chamber on the open base interval and paying its twisted boundary jump.
+The same path inequality gives all equality cases.
+\end{proof}
+
+Even with fixed mean, equicoercivity fails for \(p>1\).
+To a repeated-row admissible configuration add \(A_m\sin(\frac{2\pi q i}{N})\).
+This has period \(m\), preserves the constraints, and has zero mean.
+For \(A_m=m^{\frac{p-1}{2p}}\), its energy is \(O(A_m^p m^{1-p})\), while its \(L^1\) norm diverges.
+
+For \(q=3\), an adjacent-rank swap costs \(2\), and a cyclic reordering costs \(W(p)\), by the three-coordinate argument without the internal penalty.
+Two adjacent swaps implement the cyclic reordering and any path of at least two edges costs at least \(4\).
+Thus \(D=\min\{W(p),4\}\).
+For \(p<p_*\), a minimizing label has one visible jump.
+For \(p>p_*\), it may have one cyclic jump or two adjacent-swap jumps.
+A visible cyclic jump is recovered by two microscopic swaps costing \(4\).
+At \(p=p_*\), it can also be recovered by one direct transition.
+Multiple microscopic changes may merge into one limiting jump.
+
+
+\section{Interface energies on nonaligned grids}\label{sec:open}
+\begin{prop}[Nonalignment near the antipodal step]\label{prop:nonaligned}
+Fix \(p>0\), let \(N\to\infty\) through infinitely many even and odd values, and take \(s=\lfloor\frac N2\rfloor\).
+Although \(\frac sN\to\frac{1}{2}\), the unscaled functionals have no full strong \(L^1\) \(\Gamma\)-limit.
+For \(p\le1\), the even and odd minimum values are respectively \(2\) and \(2+2^p\), omitting \(N<3\).
+\end{prop}
+\begin{proof}
+On even grids \(u=\one_{[\frac{1}{2},1)}\) is exactly admissible with energy \(2\).
+A full \(\Gamma\)-limit would therefore have value at most \(2\) at \(u\).
+On odd grids, Theorem~\ref{thm:bounds} gives a uniform lower bound strictly greater than \(2\), contradicting recovery at \(u\).
+For \(p\le1\), Corollary~\ref{cor:long} gives the exact odd value.
+\end{proof}
+For arbitrary \(\frac{s_N}{N}\to\alpha\in(0,1)\), closure of the constraint remains valid.
+For \(p\ge1\), each direction change costs at least \(2\) on a pair of increments and each increment is counted at most twice.
+Thus \(E_p\) bounds the direction-change count.
+Under strong \(L^1\) convergence, the limiting sign has finite variation and finitely many jumps whenever energy is bounded.
+For \(p>1\), the usual smooth-gradient scaling \(N^{p-1}E_p\) diverges uniformly, since it is at least \(2N^{p-1}\).
+Its \(\Gamma\)-limit is identically infinite.
+A continuous periodic function cannot have a uniformly separated translate difference, since that difference is continuous with integral zero and must vanish.
+
+\subsection{One-sided limits for subadditive exponents}\label{sec:oneside}
+Assume \(0<p\le1\) and denote by \(\mathcal E_\alpha^p\) the constrained variation or atomic-jump functional in Theorem~\ref{thm:gammale}.
+A finite real word \(z_0,\ldots,z_{k-1}\) and breakpoints
+\(0=t_0\le\cdots\le t_k=1\) define the step function \(w_{z,t}\).
+Its word cost is \(A_p(z)=\sum_{i=0}^{k-1}|z_{i+1}-z_i|^p\), cyclically.
+For every pair with \(|z_i-z_j|<1\) and each \(d=0,1\), choose one inequality
+\begin{equation}\label{eq:branches}
+t_{i+1}+\beta\le t_j+d
+\quad\hbox{or}\quad
+t_i+\beta\ge t_{j+1}+d.
+\end{equation}
+Together with ordered breakpoints, endpoints and \(0\le\beta\le1\), these choices define a closed rational polyhedron \(Q\).
+They enforce nonintersection of the interiors of incompatible translated intervals.
+Every admissible positive-length word gives such a choice.
+Degenerate intervals cause no difficulty for almost-everywhere admissibility, while their word costs retain the cost of vanishing layers.
+
+Fix a side \(\eta\in\{+,-\}\).
+Consider all records \((z,t,Q)\) with \((t,\alpha)\in Q\) whose \(\beta\)-projection has a point strictly on that side of \(\alpha\).
+Define
+\begin{equation}\label{eq:relax}
+\mathcal G_{\alpha,\eta}^p(u)=
+\lim_{\epsilon\downarrow0}
+\inf_{\substack{(z,t,Q)\text{ as above}\\\|w_{z,t}-u\|_1<\epsilon}}A_p(z).
+\end{equation}
+An empty infimum is infinite.
+This definition involves continuous interval endpoints and finite words, independently of a particular discrete grid sequence.
+
+\begin{thm}[One-sided rational and irrational limits]\label{thm:oneside}
+Let \(\beta_N=\frac{s_N}{N}\to\alpha\in(0,1)\), \(N\to\infty\), \(0<p\le1\).
+If \(\beta_N\) eventually approaches strictly from one side, its strong \(L^1\) \(\Gamma\)-limit is \eqref{eq:relax}.
+If \(\alpha\) is irrational, every approaching sequence has limit \(\mathcal E_\alpha^p\).
+At a rational \(\alpha\), split a sequence into its strict left, strict right and exactly aligned classes and discard finite classes.
+A full limit exists exactly when all infinite classes have the same limiting functional.
+The aligned class is given by Theorem~\ref{thm:gammale}.
+\end{thm}
+\begin{proof}
+For the one-sided lower bound, take a strongly convergent bounded-energy subsequence attaining the liminf.
+Fix an integer \(L>0\), and round by
+\(y_i=L^{-1}\lfloor Lu_i+\theta\rfloor\).
+Since the unit gap is an integral multiple of the quantization step, feasibility survives.
+Common rounding permits a phase with \(E_p(y)\le E_p(u_N)\).
+Each nonzero jump costs at least \(L^{-p}\), so the compressed word lengths are bounded.
+Energy bounds variation, and \(L^1\) convergence bounds the means, hence the ranges.
+For fixed \(L\), only finitely many quantized words and choices of \(Q\) occur.
+Extract a fixed word and polyhedron and convergent breakpoints.
+Closedness gives \((t,\alpha)\in Q\), and the original ratios put projection points on the prescribed side.
+Then \(\|w_{z,t}-u\|_1\le\frac{1}{L}\) and \(A_p(z)\le\liminf E_p(u_N)\).
+Let \(L\to\infty\).
+
+For recovery of one record, interpolate in \(Q\) from \((t,\alpha)\) toward a point on the prescribed side.
+For all large \(N\) this gives \((t^{(N)},\beta_N)\in Q\), \(t^{(N)}\to t\).
+Replace each breakpoint by \(\frac{\lfloor Nt_j^{(N)}\rfloor}{N}\).
+Because \(N\beta_N\) is an integer, every difference inequality in \eqref{eq:branches} survives.
+Deleting collapsed intervals decreases the cost by subadditivity.
+Diagonalize over the records.
+
+For irrational \(\alpha\), the variation or atomic compactness lower bound applies to any approaching ratios.
+For recovery, let \(\mathcal E_\alpha^p(u)=E<\infty\).
+Choose a countable dense set invariant under \(\alpha\)-translation, consisting of continuity points satisfying the constraints.
+A generic translate of \(\mathbb Q+\Z\alpha\pmod1\) works, since the excluded translates form a null set.
+Exhaust this set by increasing finite circular partitions.
+The sampled costs are at most \(E\).
+Common quantization with step \(\frac{1}{L}\) does not increase their expectations, and the costs increase with partition refinement.
+Monotone convergence gives a phase for which all quantized costs are at most \(E\).
+Every quantized change costs at least \(L^{-p}\), so there are uniformly finitely many changes in any ordered sample.
+A sample with the maximal number of changes shows the values are constant between finitely many breakpoints.
+Isolated values may be deleted without increasing the cost.
+This yields an admissible finite step function within \(\frac{1}{L}\) almost everywhere of \(u\).
+Admissibility extends from the invariant dense set because both step functions being compared are locally constant outside finitely many points.
+
+Its record \(Q\) has rational projection endpoints, so the irrational \(\alpha\) lies in the projection interior.
+Recovery on either side follows by the preceding interpolation and grid rounding.
+Finally, necessity of the rational mixed-sequence criterion is the subsequence property of \(\Gamma\)-convergence.
+For sufficiency, combine the three recovery sequences.
+\end{proof}
+
+\subsection{A pointwise interface formula at rational one-sided limits}\label{sec:directed}
+Let \(\alpha=\frac aq\) be reduced and the side \(\eta=\sgn(\beta_N-\alpha)\) be fixed.
+Use the twisted fiber \(V\) of Section~\ref{sec:gamma}.
+Call \(A\in\R^q\) stable if \(|A_{j+a}-A_j|\ge1\) for every \(j\).
+Intermediate states below need not be stable.
+Define
+\[
+X\longrightarrow_+Y\quad\Longleftrightarrow\quad
+|X_j-Y_{j+a}|\ge1\quad\forall j,
+\]
+and reverse the arrows for the negative side.
+Both types have edge cost \(c_p(X,Y)=\sum_j|X_j-Y_j|^p\).
+Let \(L_\eta(A,B)\) be the shortest-path cost between stable endpoints.
+It is computable on a finite graph.
+
+\begin{thm}\label{thm:localconcave}
+For \(0<p\le1\) and \(\mathcal E_\alpha^p(u)<\infty\),
+\[
+\mathcal G_{\alpha,\eta}^p(u)=
+\one_{\{p=1\}}\sum_{j=0}^{q-1}|D^dV_j|([0,\frac{1}{q}))
++\sum_{t\in J_V}L_\eta(V(t-),V(t+)).
+\]
+Here \(D^d\) is the nonatomic part of the derivative, and \(J_V\) contains jumps in one twisted period.
+The series may diverge.
+If \(\mathcal E_\alpha^p(u)=\infty\), the limit is infinite.
+\end{thm}
+\begin{proof}
+Choose \(H>1+\max_j\{|A_j|,|B_j|\}\).
+The two-edge path through \(H\one\) has some budget \(C\).
+Let \(\Lambda\) consist of all endpoint coordinates plus all integer translates.
+Round a real number to either adjacent level of \(\Lambda\), with linear probabilities, using the same uniform random variable for every number.
+This map is monotone, commutes with integral translations, fixes \(\Lambda\), and has identity expectation.
+It preserves every directed constraint and the expectation of each absolute coordinate difference.
+Concavity therefore does not increase expected cost.
+A path with cost at most \(C\) stays within \(C^{\frac{1}{p}}\) in every coordinate of its starting point, by subadditivity.
+Only finitely many states in \(\Lambda^q\) within this box are needed.
+Remove zero-length self-loops.
+The same rounding proves endpoint lower semicontinuity of path costs.
+If endpoints tend to \(A,B\), the probability that they round exactly to \(A,B\) tends to one.
+Conditional expectation supplies the required limiting path bound.
+
+For the lower bound, project the grid jump-cost measures to the base interval and take a weak limit \(\nu\).
+At \(p=1\), local lower semicontinuity gives \(\nu\ge\sum_j|DV_j|\).
+For \(p<1\), atomic compactness applies.
+Near a fiber jump put \(e_N=|\beta_N-\alpha|\).
+Almost every equally spaced sample of spacing \(e_N\) is a directed path, since the grid interpolation satisfies the actual translation constraint almost everywhere.
+Subadditivity bounds the sampled path cost by the jump cost of the interval crossed.
+Take small intervals of length \(r\) on each side.
+Their bad samples, not close to the respective traces, occupy small relative measure by one-sided limits and strong convergence.
+For a uniform phase, the expected bad count is the bad-set length divided by \(e_N\), while the total count is at least \(\lfloor\frac r{e_N}\rfloor\).
+A common phase therefore has good points on both sides.
+Shrink \(r\) diagonally.
+Endpoint lower semicontinuity gives
+\(\nu(\{t\})\ge L_\eta(V(t-),V(t+))\).
+Use nonatomic interval endpoints before shrinking, and sum over the jumps.
+For \(p=1\), add the nonatomic variation.
+
+For recovery of finite target cost, first scale all states by \(1+\rho\), \(0<\rho<1\), to create a uniform margin.
+Mark the finitely many jumps with a coordinate magnitude exceeding \(\frac\rho8\).
+Approximate between them by ordered samples, including both traces at marked jumps.
+Fine sampling makes every unmarked coordinate difference less than \(\frac\rho3\).
+Otherwise point pairs with separation tending to zero would converge to an unmarked jump with larger magnitude.
+After scaling, these small differences satisfy the directed cross constraints, since \(\frac{(1+\rho)\rho}{3}<\rho\).
+Their cost before scaling is bounded by the nonatomic term plus the ordinary \(p\)-costs of unmarked jumps, each no greater than its transition distance.
+At marked interfaces insert shortest paths, giving each intermediate state width \(e_N\).
+Then a comparison of spacing \(e_N\) stays on a stable plateau or crosses one allowed edge.
+Keep unmarked plateaux wider than \(2e_N\), use twisted extension at the cut, and round all scalar breakpoints down to the grid.
+Constraint preservation follows from \eqref{eq:branches}, and cost does not increase.
+Let \(N\to\infty\), refine the sampling, and let \(\rho\downarrow0\) diagonally.
+\end{proof}
+
+\subsection{Convex exponents with bounded integer defect}\label{sec:defect}
+Fix \(p>1\) and \(\beta_N\to\frac aq\).
+The integer defect is \(k_N=qs_N-aN\).
+First assume it equals a fixed \(k\).
+Then \(r=N\bmod q\) is fixed, and writing
+\(N=qm+r,s_N=am+b\) gives \(qb-ar=k\).
+Set
+\[
+d_j=b+\lfloor\frac{jr}{q}\rfloor-\lfloor\frac{(j+a)r}{q}\rfloor,\qquad d_{j+q}=d_j.
+\]
+Locally, write the value at \(\lfloor\frac{jN}{q}\rfloor+n\) as \(X_j(n)\).
+A separation edge goes from \((j,n)\) to \((j+a,n+d_j)\), and horizontal edges join \((j,n)\) to \((j,n+1)\).
+The row index is modulo \(q\), while \(n\in\Z\).
+
+Define \(\kappa_k(\sigma,\tau)\) as the infimum of horizontal energy
+\(\sum_{j,n}|X_j(n+1)-X_j(n)|^p\) on the infinite strip subject to
+\[
+|X_{j+a}(n+d_j)-X_j(n)|\ge1,
+\]
+with left and right tails constant at some \(A\in K_\sigma,B\in K_\tau\).
+This is independent of \(N\).
+It is finite by inserting a sufficiently high stable vector with all coordinate differences at least \(1\), all coordinates separated from those of \(A,B\), on a plateau wider than \(2\max_j|d_j|+2\).
+For distinct labels the cost is at least \(2\), since a constraint direction must reverse, forcing two horizontal increments to differ by at least \(2\).
+
+\begin{thm}[Fixed-defect interface energy]\label{thm:defect}
+If \(qs_N-aN=k\), the strong \(L^1\) \(\Gamma\)-limit is
+\[
+\sum_{t\in J_\sigma\cap[0,\frac{1}{q})}\kappa_k(\sigma(t-),\sigma(t+))
+\]
+on admissible \(u\) whose fiber label is a finite step function, and infinite otherwise.
+Use physical-coordinate extension at the cut, including the row permutation \(R\).
+For bounded \(k_N\), each recurring integer defect has this subsequential limit.
+The full sequence converges exactly when these functionals agree.
+\end{thm}
+\begin{proof}
+First verify the cut convention.
+Changing the base interval cyclically permutes rows and shifts row origins by bounded integers.
+With
+\(c_j=\lfloor\frac{(j+1)N}{q}\rfloor-\lfloor\frac{jN}{q}\rfloor-m\),
+we have \(d_{j+1}-d_j=c_j-c_{j+a}\).
+Thus \(Y_j(n)=X_{j+1}(n-c_j)\) preserves the strip constraints and energy and transforms the tails into \(RA,RB\).
+The interface weight is invariant under the simultaneous tail permutation.
+
+Bounded energy bounds direction changes, so the limiting label is a finite step function.
+Project energy to the base interval and extract a weak limiting measure.
+On either side of one label jump, choose Lebesgue points with values \(A,B\) in the corresponding chambers.
+For \(\epsilon>0\), find a grid window of width \(2\max|d_j|+3\) near each point with all row values within \(\epsilon\) of the relevant value.
+This follows by making the bad proportion smaller than half the reciprocal window width, using strong convergence and the union bound for finitely many shifts.
+Integer row origins introduce only vanishing spatial shifts.
+Cut in the middle of these windows, extend with constant tails \(A,B\), and scale by \((1-2\epsilon)^{-1}\).
+All crossing constraints are restored, and the added horizontal cost before scaling is at most \(2q\epsilon^p\).
+Shrink the windows to the jump through continuity endpoints of the energy measure.
+The atom there costs at least \(\kappa_k\), yielding the lower bound after summation.
+
+For recovery, approximate \(V\) on constant-label intervals by piecewise constant conditional means in the same chamber.
+At each interface choose a finite strip transition near \(\kappa_k\), with constant tails.
+Scale by \(1+\rho\).
+Within one chamber connect constant vectors in \(L\) equal steps.
+The cost is \(O(L^{1-p})\), and the shift by \(d_j\) perturbs each comparison by \(O(\frac{\max|d_j|}{L})\), eventually less than the margin.
+Leave constant buffers wider than \(2\max|d_j|+2\) at joins.
+For fixed finite data take \(L=\lfloor\sqrt N\rfloor\).
+The physical transition widths vanish.
+Put the cut inside a constant interval and use the permuted constant at the other endpoint.
+A diagonal sequence removes the approximation and \(\rho\).
+The bounded-defect mixed criterion follows by combining the finitely many subsequences.
+\end{proof}
+
+\begin{prop}[An exact unit-defect branch]\label{prop:oddhalf}
+For \(N=2s+1,p>1\),
+\[
+C_{2s+1,s}(p)=2^p\big(1+(2s)^{1-p}\big).
+\]
+\end{prop}
+\begin{proof}
+Reindex \(a_j=u_{js}\), \(z_j=a_{j+1}-a_j\).
+Then \(|z_j|\ge1,\sum_jz_j=0\).
+Since \(2s\equiv-1\pmod N\), the energy is \(\sum_j|w_j|^p\) with \(w_j=z_j+z_{j+1}\), \(\sum_jw_j=0\).
+On an odd cycle two adjacent \(z\)'s have the same sign, so some \(|w_j|\ge2\).
+Jensen on the other \(2s\) terms gives the bound.
+Take \(z_j=1\) at the \(s+1\) even positions and \(z_j=-1-\frac{1}{s}\) elsewhere.
+Then one \(w_j\) is \(2\) and all others are \(-\frac{1}{s}\), attaining the bound.
+\end{proof}
+
+\begin{cor}[Two fixed negative defects]\label{cor:strictfail}
+For each \(p>2\), some sequence of ratios strictly below \(\frac{1}{2}\), converging to \(\frac{1}{2}\), has no full strong \(L^1\) \(\Gamma\)-limit.
+\end{cor}
+\begin{proof}
+Alternate \(N=2s+1\) and \(N=2s+2\).
+The first branch has minima tending to \(2^p\).
+For the second, assign \(0,1,2,1\) to blocks of lengths \(s,1,s,1\).
+The singletons are at distance \(s+1\), and the long blocks have length \(s\), so the constraints hold.
+The energy is \(4\), and the functions converge to the two-half-circle configuration with values \(0,2\).
+A full limit would have value at most \(4\) there, while the first branch forces any recovery cost to be at least \(2^p>4\).
+\end{proof}
+
+
+\subsection{Irrational ratios and unbounded integer defects}\label{sec:escape}
+Continue to assume \(p>1\).
+The following two regimes have the same form of limit:
+\[
+\beta_N\to\alpha\notin\mathbb Q,\qquad\hbox{or}\qquad
+\beta_N\to\alpha=\frac aq,\quad |qs_N-aN|\to\infty.
+\]
+Let \(u\in\mathcal A_\alpha\) have a finite-step separation direction
+\(\sigma(t)=\sgn(u(t+\alpha)-u(t))\), with jump set \(S\).
+Place one edge \(t\to t+\alpha\) at each \(t\in S\), with sign \(\epsilon_t=\sigma(t+)\).
+Initially every edge has independent endpoint copies.
+If an edge ends at another's starting position, either identify these vertices or leave them separate.
+Keep only identifications with no directed cycle.
+The resulting graph \(P\) is a disjoint union of directed chains.
+Set
+\begin{equation}\label{eq:forest}
+H_{\alpha,p}(\sigma)=
+\min_P\ \min_{\substack{v\in\R^{V(P)}\\
+\epsilon_t(v_{\mathrm{end}(t)}-v_{\mathrm{start}(t)})\ge2\ (t\in S)}}
+\sum_{z\in V(P)}|v_z|^p.
+\end{equation}
+An empty graph has zero cost.
+The inner problem is strictly convex with a unique minimizer, and constraints on chains are always feasible.
+Its size depends only on the direction jump count.
+
+\begin{thm}[General nonaligned interface energy]\label{thm:escape}
+In either regime above, the strong \(L^1\) \(\Gamma\)-limit equals \(H_{\alpha,p}(\sigma)\) on the stated admissible domain, and is infinite elsewhere.
+The limit depends only on the separation direction even if \(u\) itself has no one-sided traces.
+\end{thm}
+\begin{proof}
+\emph{Lower bound.}
+Strong convergence preserves the constraint and gives convergence of directions in measure.
+Bounded energy bounds direction jumps by \eqref{eq:flip}, so the limiting direction is a finite step function.
+At every \(t\in S\), select a discrete change approaching \(t\) with outgoing sign \(\epsilon_t\).
+Choose points of correct direction on either side and then shrink their neighborhoods diagonally.
+If the change is at \(i_t\to i_t+1\), then
+\(\epsilon_t(x_{i_t+s_N}-x_{i_t})\ge2\).
+Count each selected increment only once.
+Starting indices are distinct, as are terminal indices.
+Identifications can occur only at the positions allowed in \eqref{eq:forest}.
+A closed chain of length \(l\le|S|\) would imply \(ls_N\equiv0\pmod N\), hence a bounded reduced denominator for \(\frac{s_N}{N}\).
+Those denominators tend to infinity in either regime.
+Minimizing the selected increment costs gives the lower bound.
+
+\emph{Placement of changes.}
+Choose an optimal chain pattern and increments \(v\).
+Place changes near their macroscopic jump positions, with successive centers in a chain differing by \(s_N\).
+For every fixed \(D\), centers belonging to different chains and their translates by at most \(D\) step moves can be made separated by a diverging horizontal grid distance.
+Repeated occurrences of the same lifted chain index are counted once.
+
+Group macroscopic positions by integral differences of \(\alpha\).
+For irrational \(\alpha\), represent them uniquely as \(t_0+j\alpha\) relative to a group representative.
+Start from \(\lfloor Nt_0\rfloor+js_N\), and give distinct chains different fixed multiples of \(\lfloor\sqrt N\rfloor\).
+Different macroscopic positions stay separated, and coincident ones from different chains separate in grid units.
+For rational \(\alpha\), lift each chain's row indices from residues modulo \(q\) to consecutive integers.
+For \(b\) chains, add distinct offsets
+\(\lfloor\frac{h|k_N|}{b+1}\rfloor\), \(1\le h\le b\).
+Different lifts at the same macroscopic position differ by integral multiples of \(k_N\), while different chains have offsets separating modulo \(|k_N|\).
+Distinct extended centers in the same lifted chain have diverging distances as well.
+All corrections are \(o(N)\).
+
+Let \(\sigma_N\) change exactly at these edges and otherwise follow the limiting signs.
+The macroscopic ordering of its finitely many jumps eventually persists.
+Orient the constraint graph by \(\sigma_N\).
+The length of every directed path is bounded by some \(D_0\), independently of all sufficiently large \(N\).
+Indeed a nonbacktracking path on a constraint cycle moves consistently by \(+s_N\) or \(-s_N\), requiring one sign throughout.
+For irrational \(\alpha\), both sign sets contain an open interval because the translate difference has integral zero.
+The irrational rotation hits smaller positive and negative open intervals from every starting point within uniformly finitely many steps.
+This follows from orbit density and a finite subcover.
+It persists for nearby rotations and these approximating signs.
+
+For rational \(\alpha\), fold positions modulo \(\frac{1}{q}\).
+Outside bands of width \(O(\frac{|k_N|}{N})\) around finitely many folded jump positions, \(q\) comparisons follow a complete limiting rational cycle.
+Such a cycle has both signs, by summing its strict increments.
+Enlarge the bands to include the first \(q\) steps' errors.
+Inside a band, every \(q\) moves shifts the folded position exactly by \(\frac{k_N}{N}\), with sign reversed for backward travel.
+The band widths are bounded multiples of that step, and distinct bands have positive macroscopic separation.
+After boundedly many groups of \(q\) moves, any orbit enters a band complement and sees both directions.
+This also excludes directed cycles.
+
+\emph{Local assignment and extension.}
+For any grid function \(f\), define
+\[
+(\mathcal P_Nf)_i=\max\{f_l+d:\text{a directed path of length }d
+\text{ runs from }l\text{ to }i\}.
+\]
+Include zero-length paths.
+All lengths are at most \(D_0\).
+Appending an edge proves feasibility of \(\mathcal P_Nf\).
+If \(f\) already satisfies the directed comparisons on every incoming path to \(i\), then \((\mathcal P_Nf)_i=f_i\).
+This projection uses only \(D_0\) constraint steps of data.
+
+Extend each chosen chain by \(2D_0+4\) step moves at each end, indexing centers by consecutive integers \(j\).
+Assign \(v_j\) on its original vertices and zero on the extension.
+At center \(c_j\), prescribe left and right plateau values \(A_j,B_j=A_j+v_j\).
+If a comparison reverses, choose \(A_{j+1}-A_j\) with its preceding sign and magnitude \(1\).
+The constraint on \(v_{j+1}-v_j\) then makes the following comparison valid with its new sign.
+For comparisons with fixed sign choose that sign and a magnitude such as \(2+|v_j|+|v_{j+1}|\).
+The lifted chain is a line, so these differences integrate to bounded values \(A_j\).
+Other chains have been spatially separated.
+
+Fix a smooth periodic \(g\), and normally set \(f_i=g(\frac iN)\).
+At each center insert its two plateaux, each of width \(L_N\), and use \(L_N\)-step linear joins back to \(g\) on the outside.
+Choose \(L_N\to\infty\), \(\frac{L_N}{N}\to0\), and \(4L_N+4\) below the minimum distance between distinct extended centers.
+Then \(f\to g\) in \(L^1\).
+Apart from the center increments, the total horizontal cost is
+\(O_g(N^{1-p}+L_N^{1-p})\).
+The nonzero center increments are exactly the chosen \(v_j\).
+
+Apply \(\mathcal P_N\).
+At any direction-change edge, any nonzero center edge, and their translates through at most \(D_0+1\) step moves, the incoming paths lie within the assigned extension.
+Both adjacent plateaux satisfy all directed comparisons, so the projection preserves their endpoint values.
+On every other horizontal edge, the two incoming path-length lists coincide, since their existence depends only on finitely many nearby directions.
+The difference of their maxima is bounded by
+\(\max_{|h|\le D_0}|\Delta f_{i+hs_N}|\).
+Only ordinary increments occur here.
+Their total cost after projection is at most \(2D_0+1\) times their previous cost, which vanishes.
+The remaining cost is \(\sum|v_j|^p\), counting distinct selected vertices.
+
+To identify the limit, define the analogous continuous finite-path operator \(\mathcal P\) using \(\sigma,\alpha\).
+Outside finitely many translates of jumps, the discrete incoming lists converge to the continuous lists.
+The inserted plateaux have vanishing length and bounded values.
+Thus \(\mathcal P_Nf\to\mathcal Pg\) in \(L^1\).
+Admissibility gives \(\mathcal Pu=u\) almost everywhere, and
+\(\|\mathcal Pg-\mathcal Pu\|_1\le(2D_0+1)\|g-u\|_1\),
+by the finite maximum inequality and translation invariance.
+Approximate \(u\) by smooth \(g\), and diagonalize.
+\end{proof}
+
+\begin{cor}[Criterion for arbitrary grid sequences]\label{cor:allgrids}
+For \(p>1\), irrational ratios always have the limit \eqref{eq:forest}.
+At a rational \(\alpha=\frac aq\), include the fixed-defect functional for every integer \(k_N=k\) occurring infinitely often.
+If \(|k_N|\) is unbounded, also include \eqref{eq:forest}.
+The full sequence \(\Gamma\)-converges exactly when all included functionals agree.
+For \(k=0\), use Theorem~\ref{thm:gammagt}.
+\end{cor}
+\begin{proof}
+Every subsequence has a further subsequence of fixed defect or of diverging absolute defect.
+Necessity is the subsequence property.
+If a lower bound fails, take a violating subsequence and refine it, contradicting the known limit.
+If recovery fails at \(u\), the diagonal neighborhood characterization gives a positive radius, positive error, and a subsequence whose neighborhood energy infima exceed the target plus the error.
+A further classified subsequence has a recovery sequence, again a contradiction.
+\end{proof}
+
+\begin{cor}[Asymptotic sharpness of the antipodal gap]\label{cor:sharpescape}
+If \(\frac{s_N}{N}\to\frac{1}{2}\), \(N-2s_N\to+\infty\), \(p>1\), then \(C_{N,s_N}(p)\to G(p)\).
+For every \(p>1\), strictly left-approaching ratios can also have no full \(\Gamma\)-limit.
+\end{cor}
+\begin{proof}
+Use \(u=\one_{[\frac{1}{2},1)}\).
+Its two opposite-sign direction jumps are separated by half a circle.
+Join their comparison edges into a chain.
+Let the middle increment be \(z\) and both endpoint increments \(z-2\), reversing all signs if needed.
+Formula \eqref{eq:forest} gives an upper bound
+\(\min_{0\le z\le2}(z^p+2(2-z)^p)=G(p)\).
+Recovery and Theorem~\ref{thm:bounds} give matching minimum bounds.
+Alternate this sequence with \(N=2s+1\), whose minima tend to \(2^p\).
+Since \(G(p)<2^p\), by strictly decreasing the convex objective from the endpoint \(z=2\), recovery at the same \(u\) contradicts a full limit.
+\end{proof}
+For \(p=2\) and ratio tending to \(\frac{1}{2}\), exact alignment, defect \(N-2s_N=1\), and diverging defect give limiting minima \(2,4,\frac{8}{3}\), respectively.
+The third is attained in the local problem at \(z=\frac{4}{3}\).
+
+\section{Arithmetic plateaux and exact algorithmic complexity}\label{sec:algo}
+\begin{thm}\label{thm:stair}
+For any \(0<\delta<\frac{1}{2}\), finitely many rational internal breakpoints partition \([\delta,\frac{1}{2}]\) so that, for every \(0<p\le1\), all grid ratios in one open subinterval have exactly the same minimum \(C_{N,s}(p)\).
+The partition can be chosen simultaneously for all such \(p\).
+At the rational breakpoints the value can differ from both sides.
+For general steps, exact minimization and recovery of one minimizer take
+\[
+(2N)^{O(1+\min\{s,\frac{N}{s}\})}\le \exp(O(\sqrt N\log N))
+\]
+real additions and comparisons when the weights \(j^p\) are supplied.
+Explicitly outputting all minimizers has an additional output-size cost.
+\end{thm}
+\begin{proof}
+An integral minimizer has at most \(\frac Ns+34\) jumps by \eqref{eq:uniform}.
+After translation its occupied levels are consecutive, so a \(K\)-jump minimizer has maximum level at most \(K-1\).
+On the specified ratio interval, word lengths and label sets are bounded solely by \(\delta\), allowing one extra interval at the cut.
+List all associated polyhedral projections from \eqref{eq:branches}.
+They have finitely many rational endpoints.
+Within an open complementary interval the feasible records are identical.
+Their least word cost is exactly the grid minimum.
+One direction is supplied by an actual integral minimizer.
+For the other, round a record's endpoints down to the grid.
+The difference constraints survive and collapsed intervals only decrease energy.
+The same records work for every \(p\le1\).
+
+For the complexity bound, first enumerate at most \(\frac Ns+34\) jump edges and their integral labels.
+Move a block start to zero and translate labels to \(\{0,\ldots,N-1\}\).
+The cost is \((2N)^{O(1+\frac{N}{s})}\).
+Alternatively fix the first \(s\) labels and perform dynamic programming on the last \(s\) labels.
+Appending position \(i\) checks its separation from \(i-s\) and adds its adjacent-edge cost.
+Retain the least value and predecessors per state.
+At closure use the fixed head to check wrapping constraints and add the final adjacent edge.
+Induction proves exactness, with cost \((2N)^{O(1+s)}\).
+Choose the smaller bound.
+\end{proof}
+
+\begin{cor}
+For irrational \(0<\alpha<\frac{1}{2}\), all grid ratios sufficiently close to \(\alpha\) have minimum exactly \(\min\mathcal E_\alpha^p\), for \(0<p\le1\).
+\end{cor}
+\begin{proof}
+Choose \(\delta<\alpha\).
+The finite partition has rational breakpoints, so the discrete minimum is constant near \(\alpha\).
+Mean-zero minimizers along any approaching grid sequence are \(L^1\)-precompact by variation bounds.
+Theorem~\ref{thm:oneside}, including its recovery bound, identifies that constant with the continuous minimum.
+\end{proof}
+
+\begin{thm}[Block dynamic programming for arbitrary steps]\label{thm:blockdp}
+For all \(0<p\le1\), \(1\le s\le\frac N2\), the minimum and one minimizer can be found in \(N^{O(1)}\) real additions and comparisons with supplied weights \(j^p\).
+The exponent is independent of \(p,s\).
+For \(p=1\), bit complexity is polynomial as well.
+\end{thm}
+\begin{proof}
+Take an integral minimizer, with \(K\) circular constant blocks of lengths \(l_j\le s\), labels in \(\{0,\ldots,N-1\}\).
+Every jump costs at least \(1\), so \eqref{eq:uniform} gives \(K\le\frac Ns+10\).
+Thus
+\[
+\sum_{j=1}^K(s-l_j)=Ks-N\le10s.
+\]
+A window of \(s+1\) grid points crossing \(b\) distinct blocks contains its \(b-2\) internal blocks completely, with total length at most \(s-1\).
+Hence \((b-2)s\le s-1+10s\), giving \(b\le12\).
+In the circularly unfolded numbering those internal blocks remain distinct.
+The endpoints cannot lie in the same block, since every block length is at most \(s\le\frac N2\).
+A constant-width block memory therefore suffices.
+
+Move a block start to zero and try every
+\(K\le\min(N,\lfloor\frac Ns+10\rfloor)\).
+A block, consisting of length and label, has at most \(N^2\) possibilities.
+Put \(R=13\).
+For \(K\le2R\), enumerate all blocks directly.
+Otherwise fix the first \(R\) blocks, then grow one block at a time.
+A state contains the block count, covered length, and last \(R\) blocks.
+Test the new length, unequal neighboring labels, and all relevant separation constraints against the retained blocks.
+For two integer half-open block intervals \(I,J\), require unequal labels whenever \((I+s)\cap J\ne\varnothing\).
+Add the adjacent jump cost and retain the least cost and its predecessor.
+At completion require total length \(N\), add the closing jump, and check wrapping constraints using the retained tail and fixed head, shifting the head by \(N\).
+Include initial head edges and constraints once.
+
+Every full candidate satisfying the block-count and length restrictions has the same total deficit bound, so no omitted pair outside memory can contain a separation edge.
+Every minimizing configuration yields a path in this dynamic program, and every accepted path gives an admissible configuration.
+The fixed-width states, initial heads, and extensions all have polynomially many possibilities.
+For \(p=1\), cumulative costs are nonnegative integers \(O(N^2)\), giving polynomial binary arithmetic.
+\end{proof}
+
+\begin{thm}[Bounded direction changes and quadratic complexity]\label{thm:poly}
+Fix \(p>1\).
+For \(s\ge2\), every global minimizer has at most
+\[
+K_p=\left\lfloor
+\frac{4\cdot3^p}{1-p\,2^{1-p}+(p-1)2^{-p}}
+\right\rfloor
+\]
+direction changes along the spatial cycle.
+It therefore suffices to compare \(O_p(N^{K_p})\) convex problems.
+For \(p=2\), exact minimization has polynomial bit complexity in the explicit vertex count \(N\), for every step.
+\end{thm}
+\begin{proof}
+Let \(a=\frac{1}{s}\), and define
+\(d_a(v)=v^p-pa^{p-1}v+(p-1)a^p\), \(v\ge0\).
+This nonnegative function is the gap above the tangent to \(v^p\) at \(a\).
+Every length-\(s\) window has absolute increment sum at least \(1\), so \(\sum_i|x_i|\ge Na\).
+For a minimizer, \eqref{eq:uniform} gives
+\(\sum_i d_a(|x_i|)\le C_{N,s}(p)-Na^p\le2\cdot3^p\).
+If \(|x_i|\ge1\), its contribution is at least
+\(d_a(1)\ge d_{\frac{1}{2}}(1)>0\).
+Here \(d_a\) increases for \(v\ge1\), and \(d_a(1)\) decreases with \(0<a\le\frac{1}{2}\).
+Every direction change involves an increment of magnitude at least \(1\), since the two differ by at least \(2\).
+Such an increment is used at most twice.
+This yields \(K_p\).
+Enumerate the change positions and initial sign.
+For \(p=2\), each candidate is a rational convex quadratic program with polynomially sized explicit encoding.
+Use exact polynomial convex quadratic programming \cite{ktk}, removing infeasible chambers by linear programming.
+The case \(s=1\) has already been solved explicitly.
+\end{proof}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}p{0.25\textwidth}p{0.67\textwidth}@{}}
+\toprule Regime & Limit or algorithm\\\midrule
+\(0<p\le1\)&Irrational ratios have variation or atomic jump energies. Rational ratios use alignment and approach side, with directed shortest-path jump costs.\\
+\(p>1\), fixed defect&Strip interface costs \(\kappa_k\), reducing to a finite chamber graph under exact alignment.\\
+\(p>1\), irrational or diverging defect&Finite directed-chain convex problems on direction jumps. Mixed sequences satisfy Corollary~\ref{cor:allgrids}.\\
+Finite computation&Polynomial real-weight arithmetic for \(p\le1\). Polynomial bit complexity for \(p=1,2\).\\\bottomrule
+\end{tabular}
+\caption{Scope of the continuum and computational results.}\label{tab:status}
+\end{table}
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{dwyer}
+T. Dwyer, K. Marriott, and P. J. Stuckey,
+\emph{Fast node overlap removal},
+in Graph Drawing, Lecture Notes in Computer Science 3843, Springer, 2006, pp.~153--164.
+\href{https://doi.org/10.1007/11618058_15}{DOI}
+
+\bibitem{zhu}
+X. Zhu, \emph{Circular chromatic number: a survey},
+Discrete Mathematics 229 (2001), 371--410.
+\href{https://doi.org/10.1016/S0012-365X(00)00217-X}{DOI}
+
+\bibitem{antibandwidth}
+M. Sinnl, \emph{A note on computational approaches for the antibandwidth problem},
+Central European Journal of Operations Research 29 (2021), 1057--1077.
+\href{https://doi.org/10.1007/s10100-020-00688-4}{DOI}
+
+\bibitem{ktk}
+M. K. Kozlov, S. P. Tarasov, and L. G. Khachiyan,
+\emph{The polynomial solvability of convex quadratic programming},
+USSR Computational Mathematics and Mathematical Physics 20(5) (1980), 223--228.
+\href{https://doi.org/10.1016/0041-5553(80)90098-1}{DOI}
+
+\bibitem{karp}
+R. M. Karp, \emph{A characterization of the minimum cycle mean in a digraph},
+Discrete Mathematics 23 (1978), 309--311.
+\href{https://doi.org/10.1016/0012-365X(78)90011-0}{DOI}
+
+\bibitem{dalmaso}
+G. Dal Maso, \emph{An Introduction to \(\Gamma\)-Convergence},
+Birkh\"auser, 1993.
+\href{https://doi.org/10.1007/978-1-4612-0327-8}{DOI}
+
+\bibitem{braides}
+A. Braides, \emph{\(\Gamma\)-Convergence for Beginners},
+Oxford University Press, 2002, esp. Ch.~11.
+\href{https://doi.org/10.1093/acprof:oso/9780198507840.003.0012}{DOI}
+
+\bibitem{braidescicalese}
+A. Braides and M. Cicalese,
+\emph{Surface energies in nonconvex discrete systems},
+Mathematical Models and Methods in Applied Sciences 17 (2007), 985--1037.
+\href{https://doi.org/10.1142/S0218202507002182}{DOI}
+
+\bibitem{baldo}
+S. Baldo, \emph{Minimal interface criterion for phase transitions in mixtures of Cahn--Hilliard fluids},
+Annales de l'Institut Henri Poincaré C, Analyse Non Linéaire 7 (1990), 67--90.
+\href{https://www.numdam.org/item/AIHPC_1990__7_2_67_0/}{NUMDAM}
+
+\bibitem{basu}
+S. Basu, R. Pollack, and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry},
+2nd ed., Springer, 2006.
+\href{https://doi.org/10.1007/3-540-33099-2}{DOI}
+
+\bibitem{wilkie}
+A. J. Wilkie, \emph{Model completeness results for expansions of the ordered
+field of real numbers by restricted Pfaffian functions and the exponential function},
+Journal of the American Mathematical Society 9 (1996), 1051--1094.
+\href{https://doi.org/10.1090/S0894-0347-96-00216-0}{DOI}
+
+\end{thebibliography}
+\clearpage\appendix
+\section{Executable interval certificate}\label{sec:cert}
+The following Python 3 program uses only the standard library.
+Rational arithmetic is exact. Elementary functions use 48-digit decimal
+rounding with outward endpoint enlargement, including the initial rational
+conversion. Each assertion verifies the derivative bound, root brackets, or
+the integer threshold. Decimal exponential and logarithm rounding conventions
+are specified in the
+\href{https://docs.python.org/3/library/decimal.html}{Python decimal documentation}.
+{\small
+\begin{verbatim}
+from fractions import Fraction as Q
+from decimal import Decimal, localcontext
+from itertools import product
+
+class I:
+    def __init__(self, l, r=None):
+        self.l = Q(l)
+        self.r = Q(l if r is None else r)
+    def __add__(x,y):
+        y = box(y)
+        return I(x.l+y.l, x.r+y.r)
+    __radd__ = __add__
+    def __neg__(x): return I(-x.r,-x.l)
+    def __sub__(x,y): return x+(-box(y))
+    def __rsub__(x,y): return box(y)+(-x)
+    def __mul__(x,y):
+        y = box(y)
+        a = [i*j for i,j in product((x.l,x.r),(y.l,y.r))]
+        return I(min(a),max(a))
+    __rmul__ = __mul__
+    def inv(x):
+        assert x.l*x.r>0
+        return I(1/x.r,1/x.l)
+    def __truediv__(x,y): return x*box(y).inv()
+    def __rtruediv__(x,y): return box(y)*x.inv()
+    def sq(x):
+        if x.l*x.r<=0: return I(0,max(x.l*x.l,x.r*x.r))
+        return x*x
+
+def box(x): return x if isinstance(x,I) else I(x)
+
+def fn(x, name):
+    def endpoint(q, lower):
+        with localcontext() as ctx:
+            ctx.prec = 48
+            z = Decimal(q.numerator)/Decimal(q.denominator)
+            z = z.next_minus() if lower else z.next_plus()
+            v = getattr(z,name)()
+            return Q(v.next_minus() if lower else v.next_plus())
+    return I(endpoint(x.l,True), endpoint(x.r,False))
+
+def evaluate(h,t,mode):
+    a,b = fn(1-t,'ln'),fn(2+t,'ln')
+    e,f = fn(h*a,'exp'),fn(h*b,'exp')
+    u,v = -1/(1-t),1/(2+t)
+    H,D = e*u+f*v,3*e-2
+    if mode=='sign': return e+f-2
+    if mode=='scale': return t*fn(fn(3/D,'ln')/h,'exp')
+    if mode=='J':
+        T = -(a*e+b*f)/(h*H)
+        return h.sq()*T/t-fn(3/D,'ln')-h*3*e*(a+h*u*T)/D
+    U,V = I(e.l,1),I(1,f.r)
+    T = -(a.sq()*U+b.sq()*V)/(2*H)
+    K = (a.sq()*a*U+b.sq()*b*V)/3
+    A = 2*(e*a*u+f*b*v)*T
+    B = (h-1)*(e*u.sq()+f*v.sq())*T.sq()
+    T2 = -(K+A+B)/H
+    d1 = 3*e*(a+h*u*T)
+    d2 = 3*e*((a+h*u*T).sq()+2*u*T+h*(-u.sq()*T.sq()+u*T2))
+    return D.sq()*(2*t*T+h*(t*T2-T.sq()))+t.sq()*(d1.sq()-D*d2)
+
+for i,j in product(range(29),range(60,78)):
+    P = evaluate(I(i,i+1)/100,I(j,j+1)/100,'P')
+    assert P.l>Q('3.33')
+rows = [('0.1963801590',711032862314907,711032862314909),
+        ('0.1963801592',711032862423017,711032862423019)]
+for k,(x,l,r) in enumerate(rows):
+    h,t = I(x),I(l,r)/10**15
+    assert evaluate(h,I(t.l),'sign').l>Q('4e-16')
+    assert evaluate(h,I(t.r),'sign').r<-Q('4e-16')
+    J = evaluate(h,t,'J')*10**9
+    lo,hi = [('-2.04','-2.03'),('3.21','3.22')][k]
+    assert Q(lo)<J.l and J.r<Q(hi)
+h = I(rows[0][0],rows[1][0])
+t = I(rows[0][1],rows[1][2])/10**15
+M = evaluate(h,t,'scale')
+assert Q('39553.2944')<M.l and M.r<Q('39553.2955')
+print("verified")
+\end{verbatim}
+}
+\end{document}
+
+

@@ -1,0 +1,34 @@
+ℹ [1802/1806] Replayed CyclicSeparation.LocalAudit
+info: ././././CyclicSeparation/LocalAudit.lean:153:0: 'CyclicSeparation.four_antipodal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/LocalAudit.lean:154:0: 'CyclicSeparation.pair_gap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/LocalAudit.lean:155:0: 'CyclicSeparation.shared_gap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/LocalAudit.lean:156:0: 'CyclicSeparation.threshold_integer_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1803/1806] Replayed CyclicSeparation.Claims
+info: ././././CyclicSeparation/Claims.lean:50:0: CyclicSeparation.AntipodalSpecification : Prop
+info: ././././CyclicSeparation/Claims.lean:51:0: CyclicSeparation.IntegralSpecification : Prop
+info: ././././CyclicSeparation/Claims.lean:52:0: CyclicSeparation.ThresholdSpecification : Prop
+info: ././././CyclicSeparation/Claims.lean:53:0: CyclicSeparation.OddHalfSpecification : Prop
+ℹ [1804/1806] Built CyclicSeparation.AxiomAudit
+info: ././././CyclicSeparation/AxiomAudit.lean:3:0: 'CyclicSeparation.separation_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:4:0: 'CyclicSeparation.admissible_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:5:0: 'CyclicSeparation.energy_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:6:0: 'CyclicSeparation.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:7:0: 'CyclicSeparation.difference_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:8:0: 'CyclicSeparation.sign_flip_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:9:0: 'CyclicSeparation.pair_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:10:0: 'CyclicSeparation.pair_gap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:11:0: 'CyclicSeparation.pair_gap_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:12:0: 'CyclicSeparation.shared_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:13:0: 'CyclicSeparation.shared_gap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:14:0: 'CyclicSeparation.shared_gap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:15:0: 'CyclicSeparation.four_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:16:0: 'CyclicSeparation.square_of_unit_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:17:0: 'CyclicSeparation.four_antipodal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:18:0: 'CyclicSeparation.four_antipodal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:19:0: 'CyclicSeparation.four_antipodal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:20:0: 'CyclicSeparation.threshold_integer_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:21:0: 'CyclicSeparation.energy_two_eq_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:22:0: 'CyclicSeparation.four_model_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CyclicSeparation/AxiomAudit.lean:23:0: 'CyclicSeparation.four_model_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1805/1806] Built CyclicSeparation
+Build completed successfully.

@@ -1,0 +1,242 @@
+[
+  {
+    "number": "2.1",
+    "label": "thm:half",
+    "title_zh": "半周期及全部等号",
+    "status": "partial local audit + specification",
+    "lean_declarations": "AntipodalSpecification; four_antipodal_exact; pair_gap_lower; pair_gap_equality; four_model_lower; four_model_identity; energy_two_eq_quadratic",
+    "scope": "The four-vertex p=2 case and local gap/equality are proved. The general statement is an unproved Prop definition."
+  },
+  {
+    "number": "2.2",
+    "label": "thm:bounds",
+    "title_zh": "格点估计和脱离半周期的间隙",
+    "status": "partial local audit",
+    "lean_declarations": "pair_gap_lower; shared_gap_lower; shared_gap_witness",
+    "scope": "Checks local quadratic inequalities, not the complete grid/gap theorem for all p."
+  },
+  {
+    "number": "2.3",
+    "label": "cor:long",
+    "title_zh": "大步长与固定步长两种情形",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "3.1",
+    "label": "thm:integer",
+    "title_zh": "共同取整与整数极值",
+    "status": "specification only",
+    "lean_declarations": "IntegralSpecification",
+    "scope": "The strict-concavity integrality assertion is defined as a Prop. It is not proved in Lean."
+  },
+  {
+    "number": "3.2",
+    "label": "thm:active",
+    "title_zh": "精确有限候选与取等",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "3.3",
+    "label": "3.3",
+    "title_zh": "有理指数的代数性",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "4.1",
+    "label": "prop:s1",
+    "title_zh": "相邻分离的显式解",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "4.2",
+    "label": "prop:p0",
+    "title_zh": "小指数与占用边数",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "4.3",
+    "label": "prop:pinf",
+    "title_zh": "无穷指数的环比公式",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "4.4",
+    "label": "prop:binary",
+    "title_zh": "算术依赖与二值构型",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "4.5",
+    "label": "prop:phases",
+    "title_zh": "有限相图及 \\(p=1\\) 的单侧导数",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "5.1",
+    "label": "thm:triple",
+    "title_zh": "有限三等分模型",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "5.2",
+    "label": "cor:reentrant",
+    "title_zh": "有限模型的回返与极限模型的唯一临界点",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "5.3",
+    "label": "thm:threshold",
+    "title_zh": "(untitled)",
+    "status": "Python certificate + partial Lean audit + specification",
+    "lean_declarations": "ThresholdSpecification; threshold_integer_step",
+    "scope": "Lean checks integer rounding of a supplied real bound only. The numerical certificate runs in Python; its connection to the analytic phase theorem is the paper proof."
+  },
+  {
+    "number": "5.4",
+    "label": "5.4",
+    "title_zh": "(untitled)",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "6.1",
+    "label": "thm:gammale",
+    "title_zh": "全变差与跳跃能量",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "6.2",
+    "label": "thm:gammagt",
+    "title_zh": "界面型 \\(\\Gamma\\)-极限",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "7.1",
+    "label": "prop:nonaligned",
+    "title_zh": "半周期邻近的非对齐障碍",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "7.2",
+    "label": "thm:oneside",
+    "title_zh": "任意有理单侧逼近与无理步长",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "7.3",
+    "label": "thm:localconcave",
+    "title_zh": "(untitled)",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "7.4",
+    "label": "thm:defect",
+    "title_zh": "固定整数失配的界面能",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "7.5",
+    "label": "prop:oddhalf",
+    "title_zh": "单位失配的一条精确能量支",
+    "status": "specification only",
+    "lean_declarations": "OddHalfSpecification",
+    "scope": "Defined as a Prop, without a Lean proof."
+  },
+  {
+    "number": "7.6",
+    "label": "cor:strictfail",
+    "title_zh": "两种固定负失配的分歧",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "7.7",
+    "label": "thm:escape",
+    "title_zh": "一般非对齐界面能",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "7.8",
+    "label": "cor:allgrids",
+    "title_zh": "任意网格序列的判据",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "7.9",
+    "label": "cor:sharpescape",
+    "title_zh": "半周期下界的渐近锐性",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "8.1",
+    "label": "thm:stair",
+    "title_zh": "(untitled)",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "8.2",
+    "label": "8.2",
+    "title_zh": "(untitled)",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "8.3",
+    "label": "thm:blockdp",
+    "title_zh": "任意步长的块动态规划",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  },
+  {
+    "number": "8.4",
+    "label": "thm:poly",
+    "title_zh": "凸指数的符号变化数与二次问题的多项式算法",
+    "status": "paper proof only",
+    "lean_declarations": "",
+    "scope": "No full Lean proof."
+  }
+]

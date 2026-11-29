@@ -1,0 +1,23 @@
+import CyclicSeparation.Claims
+
+#print axioms CyclicSeparation.separation_translation
+#print axioms CyclicSeparation.admissible_translation
+#print axioms CyclicSeparation.energy_translation
+#print axioms CyclicSeparation.energy_nonneg
+#print axioms CyclicSeparation.difference_identity
+#print axioms CyclicSeparation.sign_flip_gap
+#print axioms CyclicSeparation.pair_square_identity
+#print axioms CyclicSeparation.pair_gap_lower
+#print axioms CyclicSeparation.pair_gap_equality
+#print axioms CyclicSeparation.shared_square_identity
+#print axioms CyclicSeparation.shared_gap_lower
+#print axioms CyclicSeparation.shared_gap_witness
+#print axioms CyclicSeparation.four_identity
+#print axioms CyclicSeparation.square_of_unit_separation
+#print axioms CyclicSeparation.four_antipodal_lower
+#print axioms CyclicSeparation.four_antipodal_witness
+#print axioms CyclicSeparation.four_antipodal_exact
+#print axioms CyclicSeparation.threshold_integer_step
+#print axioms CyclicSeparation.energy_two_eq_quadratic
+#print axioms CyclicSeparation.four_model_identity
+#print axioms CyclicSeparation.four_model_lower
