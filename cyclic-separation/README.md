@@ -33,7 +33,7 @@ The manuscript asks four questions.
 4. How hard is the finite problem? Can the minimum be computed in polynomial
    time, and with what arithmetic model?
 
-The methods combine difference identities that compare step-$s$ gaps with
+The methods combine difference identities that compare $s$-step gaps with
 adjacent increments, sign chambers and KKT systems for convex exponents,
 randomized rounding for concave exponents, a scalar strictly convex reduction in
 the three-sector case $N=3m,\ s=m$, $\Gamma$-convergence with cell and chain
@@ -63,11 +63,11 @@ problems, and block dynamic programming.
   coordinate are rational.
 - **Three-sector phase transition (Theorems 5.1, 5.3, Corollaries 5.2, 5.4).**
   For $N=3m,\ s=m,\ p\gt 1$,
-  $C_{3m,m}(p)=\min\{4,B_m(p)\}$, where $B_m$ is a strictly convex scalar
-  problem. The one-change phase $S_m=\{p\gt 1:B_m(p) \lt 4\}$ is nonempty exactly
+  $C_{3m,m}(p)=\min\lbrace 4,B_m(p)\rbrace$, where $B_m$ is a strictly convex scalar
+  problem. The one-change phase $S_m=\lbrace p\gt 1:B_m(p) \lt 4\rbrace$ is nonempty exactly
   when $m\ge39555$, and then it is a single open interval with exactly two
   boundary exponents. The limiting critical exponent is
-  $p_*\approx1.28326222$, and the certificate locates the switch at
+  $p_{\ast}\approx1.28326222$, and the certificate locates the switch at
   $39553.2944 \lt M(h_0) \lt 39553.2955$.
 - **Continuum limits (Theorems 6.1, 6.2).** For $p=1$ the scaled energies
   $\Gamma$-converge to total variation; for $0 \lt p \lt 1$ to the atomic jump
