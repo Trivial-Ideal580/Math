@@ -62,7 +62,7 @@ Recorded results:
 - Numerical experiments: $20{,}000$ paths per step size with seed $314159$; in the matrix example the Lie error over $h^2$ is about $0.5000003$ and the Strang error over $h^3$ about $0.1666667$.
 - Manuscripts: Chinese $16$ pages, English $19$ pages, audit $5$ pages; $28$ matching Chinese and English labels are recorded.
 
-**The Lean audit covers local algebraic certificates only and has not been kernel-checked.** `lean/Audit.lean` contains six declarations (`rectangle`, `moment_certificate`, `quadratic_residual`, `degree_two_extremizer`, `fair_of_centered`, `six_pulse_moments`) with no `sorry` or custom axioms. No toolchain was available in the authoring environment, so `lake` was not run. Continuous control, process convergence and the all-degree stability theorem are not formalized. See [`lean/README.md`](lean/README.md).
+**The Lean audit is kernel-checked.** `lean/Audit.lean` contains six declarations (`rectangle`, `moment_certificate`, `quadratic_residual`, `degree_two_extremizer`, `fair_of_centered`, `six_pulse_moments`) with no `sorry` or custom axioms. Under Lean 4.19.0 and mathlib v4.19.0, both `lake build Audit` and `lake env lean Audit.lean` completed successfully with warnings treated as errors, and all six declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. The run is recorded in [`lean/verification.log`](lean/verification.log); exact dependency revisions are pinned in [`lean/lake-manifest.json`](lean/lake-manifest.json). Continuous control, process convergence and the all-degree stability theorem remain outside the six certificates. See [`lean/README.md`](lean/README.md).
 
 The analytic results are proved in prose. The audit is a project self-review with independent recomputation, counterexamples and a literature check; it is **not external peer review** and makes no priority claim.
 
@@ -78,7 +78,8 @@ The analytic results are proved in prose. The audit is a project self-review wit
 | `scripts/experiments.py` | Random splitting, stability and matrix-error experiments; writes CSV and figures |
 | `data/` | Rational BCH coefficients and numerical results |
 | `figures/` | Experimental figure in PDF and PNG |
-| `lean/` | Lean 4.19.0 audit source, version pins and instructions |
+| `lean/` | Lean 4.19.0 audit source, mathlib pins and instructions |
+| `lean/verification.log` | Recorded Lean build and axiom output |
 | `audit/verification.txt` | Recorded execution results and environment |
 
 ## Reproduce

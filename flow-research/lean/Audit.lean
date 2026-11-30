@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
+set_option warningAsError true
 
 /-! Algebraic certificates accompanying the paper.
 The continuous-control reduction and the diffusion limit are not formalized.
@@ -72,3 +79,10 @@ theorem six_pulse_moments (a b t : ℝ) :
   constructor <;> ring
 
 end FlowAudit
+
+#print axioms FlowAudit.rectangle
+#print axioms FlowAudit.moment_certificate
+#print axioms FlowAudit.quadratic_residual
+#print axioms FlowAudit.degree_two_extremizer
+#print axioms FlowAudit.fair_of_centered
+#print axioms FlowAudit.six_pulse_moments

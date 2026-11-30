@@ -11,7 +11,7 @@ Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, SymPy 1.14.0.
 Comparison space: all 2+4+8+16+32+64=126 nonempty tensor words through degree six.
 The exact code uses Fraction in the primary generator and SymPy exact matrices and rational functions in the independent checks.
 Randomness: NumPy default_rng(314159), 20,000 independent order sequences for each of seven grid sizes. Finite bias, variance, and RMS formulas were also evaluated.
-Lean: not run. No installed Lean toolchain. Versions and commands are in the lean/ directory.
+Lean 4.19.0 (6caaee842e94), mathlib v4.19.0 (c44e0c8ee63ca166450922a373c7409c5d26b00b). lake build Audit and lake env lean Audit.lean both exited with code 0. All six declarations report only propext, Classical.choice, and Quot.sound. The full log is in lean/verification.log.
 Priority: unconfirmed. Proof audit is a separate self-review; no external peer review claimed.
 
 XeLaTeX two-pass builds: flows-zh: 16 pages, flows-en: 19 pages, flows-audit: 5 pages.

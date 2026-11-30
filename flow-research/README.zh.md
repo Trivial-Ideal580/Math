@@ -63,7 +63,7 @@ $$
 - 数值实验：每个步长 $20{,}000$ 条路径，固定种子 $314159$；矩阵例子中 Lie 误差除以 $h^2$ 约为 $0.5000003$，Strang 误差除以 $h^3$ 约为 $0.1666667$。
 - 论文：中文 $16$ 页、英文 $19$ 页、审查报告 $5$ 页，报告中记录两份论文的 $28$ 个标签对应。
 
-**Lean 审计只覆盖局部代数证书，尚未内核验证。** `lean/Audit.lean` 包含 `rectangle`、`moment_certificate`、`quadratic_residual`、`degree_two_extremizer`、`fair_of_centered`、`six_pulse_moments` 六个声明，没有 `sorry` 或自定义公理；写作环境中没有可用工具链，因此本次未运行 `lake`。连续控制、过程收敛与全阶稳定性没有形式化。详见 [`lean/README.md`](lean/README.md)。
+**Lean 审计已通过内核验证。** `lean/Audit.lean` 包含 `rectangle`、`moment_certificate`、`quadratic_residual`、`degree_two_extremizer`、`fair_of_centered`、`six_pulse_moments` 六个声明，没有 `sorry` 或自定义公理。在 Lean 4.19.0 与 mathlib v4.19.0 下，`lake build Audit` 与 `lake env lean Audit.lean` 均成功退出（警告按错误处理），六条声明仅依赖 `propext`、`Classical.choice` 与 `Quot.sound`。运行记录见 [`lean/verification.log`](lean/verification.log)，依赖版本固定在 [`lean/lake-manifest.json`](lean/lake-manifest.json)。连续控制、过程收敛与全阶稳定性不在六条证书范围内。详见 [`lean/README.md`](lean/README.md)。
 
 论文中的解析结论是手写证明；审查报告是项目自审，包含独立复算、反例与查新记录，**不是外部同行评审**，也不主张优先权。
 
@@ -79,7 +79,8 @@ $$
 | `scripts/experiments.py` | 随机分裂、稳定性与矩阵误差实验，生成 CSV 与图 |
 | `data/` | 有理 BCH 系数与数值结果 |
 | `figures/` | 实验图（PDF 与 PNG） |
-| `lean/` | Lean 4.19.0 审计源码、版本固定与说明 |
+| `lean/` | Lean 4.19.0 审计源码、mathlib 版本固定与说明 |
+| `lean/verification.log` | Lean 构建与公理输出记录 |
 | `audit/verification.txt` | 已记录的执行结果与环境 |
 
 ## 复现

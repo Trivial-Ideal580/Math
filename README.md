@@ -9,7 +9,7 @@
 | 方向 | 目录 | 内容 | 验证状态 |
 |---|---|---|---|
 | 有限循环群上的非局部分离约束变分问题 | [cyclic-separation](cyclic-separation/) | 中英文论文（30 个编号结果、各 25 页）、Lean 4 局部命题审计、精确有理区间证书、小实例数值核验 | 论文证明完整；Lean 内核检验 21 条局部结论、4 条一般命题仅登记；证书与 CI 通过 |
-| 向量场流的非交换性与 Lie 代数结构 | [flow-research](flow-research/) | 中英文论文（16 / 19 页）、独立审查报告（5 页）、精确 BCH 与矩证书、随机分裂实验、Lean 审计源码 | 论文证明完整；精确 Python 检查通过；Lean 审计待内核验证 |
+| 向量场流的非交换性与 Lie 代数结构 | [flow-research](flow-research/) | 中英文论文（16 / 19 页）、独立审查报告（5 页）、精确 BCH 与矩证书、随机分裂实验、Lean 4 审计与验证日志 | 论文证明完整；精确 Python 检查通过；Lean 六条声明内核验证通过 |
 
 ## 仓库结构
 
@@ -48,9 +48,10 @@
 
 - `certificate`：校验 `cyclic-separation` 的 `SHA256SUMS`，运行区间证书与源检查；
 - `flow-checks`：校验 `flow-research` 的 `SHA256SUMS`，运行六阶 BCH 与符号检查；
-- `lean`：构建 `cyclic-separation` 的 Lean 工程并检查公理依赖。
+- `lean`：构建 `cyclic-separation` 的 Lean 工程并检查公理依赖；
+- `flow-lean`：构建 `flow-research` 的 Lean 工程并检查公理依赖。
 
-`flow-research` 的 Lean 审计源码随包提供，尚未接入 CI。
+两个 Lean 工程都会在 CI 中构建；各项目 README 仍分别说明形式化覆盖的边界。
 
 新增成果时，在同一个工作流中增加对应作业，并把工作目录指向该成果的子目录。
 

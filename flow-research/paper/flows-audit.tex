@@ -92,7 +92,7 @@ Davydov 与 Schaback 研究满足多项式精确性并最小化权重半范数�
 \par\textbf{E1.} 若保留含多个 $Y$ 的自由括号, 同一脉冲词同时激发其他层. 特定自由 Lie 单项式的最少段数及误差消除仍待研究.
 \par\textbf{E2.} 单点定理给出有限个消失判据, 不能由它确定微分同胚作用下的完整喷射分类, 也不能由局部整直得到全局近交换逼近.
 \par\textbf{E3.} 分裂的自适应策略, 一般受限阶段数的最优概率分布, 相关随机切换或无限时间下的 Lyapunov 指数未解决. 最优弱收敛速度依赖模型与测试函数.
-\par\textbf{形式化.} 项目提供 Lean 4.19.0 与 mathlib v4.19.0 的版本声明, 以及矩形回路, 任意有限权重的对偶上界, 二次 Chebyshev 证书, 三点消矩和两点中心律的源代码. 本地未找到 Lean, Lake 或可用工具链, 本次未经 Lean 内核检查. 代码无 \texttt{sorry} 或附加公理. 全阶插值刚性, 完整 ODE 和随机极限未被形式化. 精确 Python 检查与 Lean 检查分别记载.
+\par\textbf{形式化.} 矩形回路恒等式, 有限权重对偶上界, 二次 Chebyshev 证书, 二阶取等构型, 两点中心概率及六段回路三阶矩恒等式, 共六条声明, 均已用 Lean 4.19.0 和 mathlib v4.19.0 验证. \texttt{lake build Audit} 与 \texttt{lake env lean Audit.lean} 均成功退出. 公理检查仅报告 \texttt{propext}, \texttt{Classical.choice} 和 \texttt{Quot.sound}. 全阶插值刚性, 完整 ODE 和随机极限采用论文中的解析证明. 依赖版本与复查命令附于项目包.
 \par\textbf{材料边界.} 未收到带星号的原始讲义. 本文的随机模型均有独立定义, 没有将任何结论归于讲义作者.
 
 \begin{thebibliography}{99}

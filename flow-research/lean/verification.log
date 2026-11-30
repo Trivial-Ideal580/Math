@@ -1,0 +1,20 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+$ lake build Audit
+ℹ [883/884] Replayed Audit
+info: ././././Audit.lean:83:0: 'FlowAudit.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:84:0: 'FlowAudit.moment_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:85:0: 'FlowAudit.quadratic_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:86:0: 'FlowAudit.degree_two_extremizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:87:0: 'FlowAudit.fair_of_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Audit.lean:88:0: 'FlowAudit.six_pulse_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+$ lake env lean Audit.lean
+'FlowAudit.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowAudit.moment_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowAudit.quadratic_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowAudit.degree_two_extremizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowAudit.fair_of_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowAudit.six_pulse_moments' depends on axioms: [propext, Classical.choice, Quot.sound]

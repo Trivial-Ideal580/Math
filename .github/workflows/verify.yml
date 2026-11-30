@@ -45,3 +45,15 @@ jobs:
           test: false
           lint: false
           mk_all-check: false
+  flow-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: flow-research/lean
+          auto-config: false
+          build: true
+          test: false
+          lint: false
+          mk_all-check: false
