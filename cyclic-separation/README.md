@@ -97,6 +97,12 @@ Lean checks a selected set of local algebraic lemmas, symmetries, a four-vertex
 quadratic antipodal minimum, and the integer comparison step in the size
 threshold. Four broader claims are registered as proposition definitions.
 
+Of the 21 kernel-checked declarations, 7 carry a substantive inequality chain,
+2 are one-step estimates, and 12 are algebraic identities or rewrites that a
+single `ring` / `norm_num` / `simp` closes. `audit/coverage.md` classifies every
+declaration individually, so the count "21" is not read as "21 substantive
+lemmas".
+
 **The full manuscript is not formalized in Lean.** A successful build does not
 verify the general antipodal theorem, randomized rounding, the scalar phase
 reduction, the interval certificate's analytic reduction, any Gamma-convergence

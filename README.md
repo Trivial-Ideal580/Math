@@ -8,7 +8,7 @@
 
 | 方向 | 目录 | 内容 | 验证状态 |
 |---|---|---|---|
-| 有限循环群上的非局部分离约束变分问题 | [cyclic-separation](cyclic-separation/) | 中英文论文（30 个编号结果、各 25 页）、Lean 4 局部命题审计、精确有理区间证书、小实例数值核验 | 论文证明完整；Lean 内核检验 21 条局部结论、4 条一般命题仅登记；证书与 CI 通过 |
+| 有限循环群上的非局部分离约束变分问题 | [cyclic-separation](cyclic-separation/) | 中英文论文（30 个编号结果、各 25 页）、Lean 4 局部命题审计、精确有理区间证书、小实例数值核验 | 论文证明完整；Lean 内核检验 21 条（7 条实质不等式链、2 条一步估计、12 条代数恒等式或化简）、4 条一般命题仅登记；证书与 CI 通过 |
 | 向量场流的非交换性与 Lie 代数结构 | [flow-research](flow-research/) | 中英文论文（16 / 19 页）、独立审查报告（5 页）、精确 BCH 与矩证书、随机分裂实验、Lean 4 审计与验证日志 | 论文证明完整；精确 Python 检查通过；Lean 六条声明内核验证通过 |
 
 ## 仓库结构
@@ -29,7 +29,7 @@
 └── SHA256SUMS         目录内全部文件的校验和
 ```
 
-仓库根目录只放仓库级说明和 GitHub Actions 配置。工作流必须位于 `.github/workflows/`，因此各成果的 CI 作业在根目录统一声明，并以对应子目录为工作目录。
+仓库根目录只放仓库级说明、许可文件（`LICENSE`、`LICENSE-papers.md`）和 GitHub Actions 配置。工作流必须位于 `.github/workflows/`，因此各成果的 CI 作业在根目录统一声明，并以对应子目录为工作目录。
 
 ## 验证标注
 
@@ -44,12 +44,16 @@
 
 ## 持续集成
 
-根目录的 [`verify.yml`](.github/workflows/verify.yml) 在每次推送和拉取请求时运行：
+根目录的 [`verify.yml`](.github/workflows/verify.yml) 在每次推送和拉取请求时运行五个作业：
 
-- `certificate`：校验 `cyclic-separation` 的 `SHA256SUMS`，运行区间证书与源检查；
+- `sources`：扫描两个 Lean 工程，禁止 `sorry` / `admit` / `axiom` 声明 / `native_decide`；
+- `certificate`：校验 `cyclic-separation` 的 `SHA256SUMS`，运行区间证书、源检查与小实例数值核验；
 - `flow-checks`：校验 `flow-research` 的 `SHA256SUMS`，运行六阶 BCH 与符号检查；
-- `lean`：构建 `cyclic-separation` 的 Lean 工程并检查公理依赖；
-- `flow-lean`：构建 `flow-research` 的 Lean 工程并检查公理依赖。
+- `lean`：构建 `cyclic-separation` 的 Lean 工程，并逐条断言 `#print axioms` 的输出只含三条标准公理；
+- `flow-lean`：构建 `flow-research` 的 Lean 工程，同样断言六条声明的公理集。
+
+公理断言是刻意加的：`lake build` 成功并不能排除 `sorryAx`，只有检查打印出来的公理依赖才能。
+所有 Action 都按 commit SHA 固定，避免上游 tag 被移动。
 
 两个 Lean 工程都会在 CI 中构建；各项目 README 仍分别说明形式化覆盖的边界。
 
@@ -66,4 +70,12 @@ cd Math/cyclic-separation
 
 ## 作者与许可
 
-作者：Trivial-Ideal580。本仓库尚未声明开源许可证；如需引用或再利用，请先联系作者。
+作者：Trivial-Ideal580。
+
+- **代码**（`scripts/`、`lean/`、`Makefile`、CI 配置）：MIT，见 [LICENSE](LICENSE)。
+- **论文文稿**（`paper/` 下的 `.tex` 与 `.pdf`）与**验证报告**（`audit/` 下的 `.md` 与 `.txt`）：
+  CC BY 4.0，见 [LICENSE-papers.md](LICENSE-papers.md)。
+
+引用时请注明作者与来源仓库。仓库内的两份稿件按匿名稿保留：作者身份以本仓库与上述许可
+为准，如需正式署名版本（署名行、日期、单位）可以开 issue。
+
