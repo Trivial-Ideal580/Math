@@ -1,0 +1,20 @@
+python code/bch.py
+23 Lyndon coordinates; all 126 word slots agree.
+python code/review_checks.py
+126 independent rational chain-matrix coefficients matched.
+Chebyshev endpoint identities k=1..14; k=4 deficit 2*h^2 exactly.
+Six-stage symbolic cubic law and eight-stage pure word verified.
+20,000 paths per step size; seed 314159. All moment tests passed.
+
+Computation environment
+Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, SymPy 1.14.0.
+Comparison space: all 2+4+8+16+32+64=126 nonempty tensor words through degree six.
+The exact code uses Fraction in the primary generator and SymPy exact matrices and rational functions in the independent checks.
+Randomness: NumPy default_rng(314159), 20,000 independent order sequences for each of seven grid sizes. Finite bias, variance, and RMS formulas were also evaluated.
+Lean: not run. No installed Lean toolchain. Versions and commands are in lean/.
+Priority: unconfirmed. Proof audit is a separate self-review; no external peer review claimed.
+
+XeLaTeX two-pass builds: flows-zh: 16 pages, flows-en: 19 pages, flows-guide: 7 pages, flows-audit: 5 pages.
+28 matching Chinese and English labels. No unresolved references or overfull boxes.
+
+Language revision: Chinese and English papers retain only their respective abstracts and keywords. Expanded guide follows all nine paper sections. XeLaTeX builds: 16, 19, and 9 pages; first-page text and the two papers’ matching labels checked.

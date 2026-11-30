@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,geometry,tikz,hyperref}
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm}
+\setmainfont{Latin Modern Roman}
+\definecolor{ink}{HTML}{163D50}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{2pt}
+\linespread{1.10}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{tocdepth}{1}
+\begin{document}
+\begin{center}{\LARGE\bfseries\color{ink}Noncommutativity of Vector Field Flows and Lie Algebraic Structures\par}\vspace{7pt}{\large Higher-Order Commutators, BCH Expansions and Stochastic Effective Dynamics\par}\end{center}
+\smallskip\noindent\textbf{Abstract.}\quad We obtain a sharp two-derivative-bound propagation factor for local flows. In model filiform systems of arbitrary step, the central displacement is a top signed moment with all lower moments zero. We compute the minimum time, minimum axial pulse count and maximum variance rate. In the free cubic layer the optimal count is six off the two coordinate axes and eight on them. The bounded-Lipschitz distance of a normalized near-extremal pulse measure from its Chebyshev extremizer is bounded by a square root of the deficit, with sharp exponent for each $k\ge2$. We give a diffusion approximation for exactly inverted loops on a torus and an error variance and central limit law for random orderings of shears. Two exact algorithms verify BCH through degree six.\par
+\noindent\textbf{Keywords.}\quad Local flows, commutator, Chebyshev polynomial, optimal control, random splitting.
+\tableofcontents\clearpage
+\section{Introduction and choice of problem}
+Interchanging two motions gives three distinct quantitative problems. With the two times fixed, compare the endpoints. With total available time fixed, close all lower coordinates and maximize one prescribed component. With macroscopic observation time fixed, determine what survives repeated random loops. We treat these questions by variational equations, signed moments and Markov operators, respectively.
+
+Nonsmooth commutation and higher flow brackets have substantial precedents \cite{RS,RST,MM}. Recursive high-order product formulas are available \cite{CW}. Restriction to an explicit quotient algebra makes sharp optimization possible in every degree. Sub-Riemannian geodesics in jet space \cite{JM} and low-dimensional sub-Finsler time-optimal problems \cite{BBLS} give geometric context. The Chebyshev support and weights are closely related to optimal design and barycentric interpolation \cite{Studden,Trefethen}. The combination of exact lower-level closure, pulse count, near-equality rigidity and stochastic variance budget is the specific question for further priority checking.
+
+\section{From ordinary differential equations to local commutation}
+A smooth manifold is a Hausdorff, second-countable space covered by coordinates in open subsets of $\mathbb R^d$ with smooth changes of coordinates. A tangent vector differentiates functions along a curve through its base point. A vector field assigns such a vector smoothly to each point. In a chart $Xf=\sum_iX^i\partial_i f$, a derivation satisfying the Leibniz rule. Conversely, write $f(q)-f(p)=\sum_i(q^i-p^i)g_i(q)$ by integrating along a segment, so $g_i(p)=\partial_i f(p)$. The product rule gives $Df=\sum_i Dq^i\,\partial_i f(p)$ for a point derivation. Bump functions localize this argument to charts.
+
+For $\dot q=X(q),q(0)=p$, the map $u\mapsto p+\int_0^\cdot X(u(v))\,dv$ preserves a closed ball of curves and is a contraction for a sufficiently short interval. The unique solutions patch to a maximal interval $I_p$. Write $P_t p=\Phi_X^t(p)$. Uniqueness gives $P_{s+t}=P_s P_t$ on composable time intervals and $P_{-t}=P_t^{-1}$ on the corresponding image. Difference quotients satisfy integral variational equations and converge by Gronwall to $\dot J=DX(P_t p)J,\ J(0)=I$. Induction gives smooth dependence to the order afforded by the field. Completeness means $I_p=\mathbb R$ for every $p$. A finite chart cover gives uniform continuation times on a compact boundaryless manifold. The solution $\frac{p}{1-tp}$ of $\dot x=x^2$ illustrates finite escape.
+
+\begin{equation}\label{convention}
+P_t^* f=f\circ P_t,\quad (FG)^*=G^*F^*,\quad
+[X,Y]f=X(Yf)-Y(Xf),\quad [X,Y]=DY\,X-DX\,Y .
+\end{equation}
+The Hessian terms cancel by symmetry. Commutators of derivations are derivations. In the cyclic sum of double commutators each cubic word cancels with its opposite, proving Jacobi. Bilinearity and antisymmetry follow directly from multiplication. A diffeomorphism pushes a field forward by $F_*X(Fp)=DF_pX(p)$ and pulls it back by $F^*X=(F^{-1})_*X$. On functions pushforward conjugates derivations, so it preserves brackets. Since $\partial_tP_t^*f=P_t^*Xf$, the symbol $\exp(tX)$ on points denotes the solution flow, and on functions its pullback group, with formal Taylor coefficients $\frac{X^j}{j!}$. Smooth functions can be flat at the origin. A finite-dimensional Lie group is a manifold with smooth multiplication and inversion. Its exponential follows a left-invariant field from the identity for unit time.
+
+\begin{theorem}[Domain of commutation]\label{commute}
+Two $C^1$ fields on an open set have identically vanishing bracket if and only if their flows commute near each point for all sufficiently small pairs of times. Complete fields with zero bracket everywhere commute for all real times. Fields tangent to an embedded submanifold with bracket zero there have locally commuting restricted flows.
+
+\end{theorem}
+\begin{proof}
+The chain rule and variational equation yield $\partial_t(P_t^*Y)=P_t^*[X,Y]$. Vanishing bracket gives $DP_tY=Y\circ P_t$, so $P_tQ_s p$ and $Q_sP_t p$ solve the same initial value problem, where $Q_s=\Phi_Y^s$. Conversely differentiate first in $s$, then in $t$ at zero. The argument uses the intermediate trajectories on a full parameter rectangle. Completeness admits arbitrary rectangles. Restriction proves the submanifold assertion.
+
+\end{proof}
+Checking just the two endpoints can fail without completeness. Lift both translation fields to the universal cover of the punctured plane. Their bracket vanishes. Two edge paths around a rectangle enclosing the origin lift to endpoints differing by one winding. Even without domain issues, equality at a point is weak. For $X=\partial_x,Y=f(x)\partial_y$ the rectangular displacement from the origin is $(0,t(f(s)-f(0)))$. For $f=x^m$, $m\ge2$, the bracket vanishes at the origin and the leading term is $ts^m$. For $f(0)=0,\ f(x)=e^{-\frac{1}{x^2}}$ elsewhere, all jets of mixed brackets vanish there while arbitrarily small nondegenerate rectangles fail to close. Even analytically, one orbit cannot detect transverse variation: take $X=\partial_x,Y=xy\partial_x$. Their flows commute along $y=0$ while their bracket nearby is $y\partial_x$.
+
+\section{Two-sided infinitesimal estimates and a sharp propagation factor}
+\begin{equation}\label{phi}
+E_L(a)=\int_0^a e^{Lu}\,du,\qquad
+D=\sup_{p\in K}|Q_tP_s p-P_s Q_t p|,\qquad C=Q_{-t}P_{-s}Q_tP_s .
+\end{equation}
+\begin{theorem}\label{sharpflow}
+Let $K\Subset U\subset\mathbb R^d$. On a convex domain containing all intermediate trajectories below let $X,Y$ be $C^1$ with derivative operator norms at most $L_X,L_Y$ and bracket $B=[X,Y]$ bounded by $M$. Then
+\begin{equation}\label{finite}
+D\le M E_{L_X}(|s|)E_{L_Y}(|t|).
+\end{equation}
+The factor is sharp for each pair of nonnegative derivative bounds except the trivial case in which both vanish. As $s,t\to0$ through $st\ne0$, $\frac{D}{|st|}\to\|B\|_{C^0(K)}$. For locally $C^{1,1}$ fields (locally Lipschitz first derivatives), $C(p)=p+stB(p)+O(|st|(|s|+|t|))$ uniformly on $K$.
+
+\end{theorem}
+\begin{proof}
+First take $s,t\ge0$. Put $J_a=DP_a$ and $H_a(q)=Y(P_a q)-J_a(q)Y(q)$. Differentiation gives $\dot H=DX(P_aq)H+B(P_aq), H_0=0$. Variation of constants yields
+\[
+H_s(q)=\int_0^s DP_{s-a}(P_a q)\,B(P_a q)\,da .
+\]
+Set $q=Q_b p$. Differentiating $b\mapsto Q_{t-b}P_s Q_b p$ yields $-DQ_{t-b}(P_s q)H_s(q)$. Integration expresses $Q_tP_s-P_sQ_t$ as a double integral with the two indicated flow derivatives acting on $B(P_aQ_b p)$. The bound $\|DP_v\|\le e^{L_X|v|}$ proves \eqref{finite}. Reverse fields for negative times. On the line take $X(x)=L_Xx+c,Y(x)=L_Yx+d$. The bracket $L_Yc-L_Xd$ is constant and both propagation estimates are equalities; choose its magnitude to be $M$.
+
+On a common compact tube bound both speeds by $V$ and let $\omega$ be the modulus of continuity of $B$. Put $\rho=|s|+|t|,\ l=\max(L_X,L_Y)$. After division by $st$ the integral differs from $B(p)$ by at most $e^{l\rho}\omega(V\rho)+(e^{l\rho}-1)M$. This gives a finite-scale converse and the stated limit. Apply $(P_sQ_t)^{-1}$ to the endpoints. Its derivative differs from the identity by at most $e^{l\rho}-1$; integrate along the segment between them, reducing times to keep the inverse defined there. For Lipschitz $B$ use $\omega(u)\le L_Bu$. Under $C^{1,1}$ one may take $L_B\le V(\operatorname{Lip}DX+\operatorname{Lip}DY)+2L_XL_Y$.
+
+\end{proof}
+For $f(x)=|x|^{1+\alpha}$, $0<\alpha<1$, the shear remainder is exactly $t|s|^{1+\alpha}$. Taking $s=t\downarrow0$ rules out a cubic bound throughout $C^{1,\alpha}$. Individual rougher fields may still commute exactly. For $C^{m+2}$ fields on the tube differentiate the double integral up to $m$ times in space and use the variational equations for flow derivatives. The same remainder order holds in $C^m(K)$ with constants depending on tube $C^{m+2}$ bounds and the time window. For Lipschitz fields pointwise limits may fail at nondifferentiability points, as $f=|x|$ illustrates. Almost-everywhere and set-valued brackets give other formulations \cite{RS,RST}.
+
+In straightened coordinates with $X=\partial_1$ on a strip $|x_1|\le a$, setting $\bar Y(x_1,x')=Y(0,x')$ gives $[X,\bar Y]=0$ and $\|Y-\bar Y\|_\infty\le a\|[X,Y]\|_\infty$. Coordinate distortion and zeros of $X$ limit this local correction.
+
+
+\section{Optimal high-order motion under exact lower-level closure}\label{control}
+On $\mathbb R^{k+2}$ use coordinates $(x,z_0,\ldots,z_k)$, $k\ge1$. Consider the following polynomial fields and driftless system.
+
+\begin{equation}\label{jet}
+X=\partial_x,\quad Y=\sum_{j=0}^k\frac{x^j}{j!}\partial_{z_j},
+\qquad \dot q=u X+vY,\qquad q(0)=0 .
+\end{equation}
+An $X$ motion changes the effect of the next $Y$ pulse. Write $\operatorname{ad}_X Z=[X,Z]$. The coefficients of $\operatorname{ad}_X^iY$ are the $i$th derivatives of those of $Y$. All these vertical fields commute, and $\operatorname{ad}_X^kY=\partial_{z_k}$ is central, meaning it commutes with the generators. Length counts all generator occurrences in a bracket. This model retains a chain of length $k+1$ and kills brackets involving two $Y$'s. It realizes the model filiform algebra. Let $H=\int|u|,\ V=\int|v|$ over $[0,T]$ for integrable controls. Lower-level closure means $x(T)=z_0(T)=\cdots=z_{k-1}(T)=0$. An axial pulse is a single $X$ or $Y$ flow of signed duration, with consecutive same-axis segments merged.
+
+\begin{theorem}[Displacement, time and segments]\label{budget}
+Every lower-closed trajectory satisfies
+\begin{equation}\label{bound}
+ |z_k(T)|\le \frac{V H^k}{k!\,2^{3k-1}}.
+\end{equation}
+Equality is attained at every pair of positive budgets. A nonzero pure central displacement requires at least $2(k+1)$ axial pulses, and equality in \eqref{bound} can be realized with exactly that number. Under $|u|+|v|\le1$, the minimum time to $z_k=d$ is
+\begin{equation}\label{time}
+T_{\min}(d)=\left(\frac{k!\,2^{3k-1}(k+1)^{k+1}|d|}{k^k}\right)^{\frac{1}{k+1}} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Push $v(t)\,dt$ forward by $x(t)$ to a signed measure $\mu$, i.e.\ $\int g\,d\mu=\int_0^Tg(x(t))v(t)\,dt$ for continuous $g$. Its total variation $\|\mu\|_{\rm TV}$, the supremum over partitions of the sum of absolute masses, is at most $V$. The range $[a,b]$ of $x$ has width $R=b-a\le \frac{H}{2}$ because a closed path traverses the interval in both directions. Equation \eqref{jet} gives $\int x^j d\mu=0$ for $j<k$ and $k!z_k=\int x^k d\mu$.
+
+Let $T_k(\cos\theta)=\cos(k\theta)$. The recurrence $T_{k+1}=2xT_k-T_{k-1}$ gives leading coefficient $2^{k-1}$ for $k\ge1$. For $R>0$ the monic polynomial
+\[
+ p(x)=\frac{R^k}{2^{2k-1}}\,T_k\left(\frac{2x-a-b}{R}\right)
+\]
+differs from $x^k$ by a lower-degree polynomial. Thus $k!|z_k|\le V\|p\|_\infty$, proving \eqref{bound}. The case $R=0$ is immediate.
+
+Take $a=0,b=\frac{H}{2}$. Map $c_i=\cos(\frac{i\pi}{k}),\ 0\le i\le k$, affinely to $x_i\in[a,b]$. Put $w_i=(-1)^i \frac{d_i}{k}$, where $d_0=d_k=\frac{1}{2}$ and other $d_i=1$. Comparing leading coefficients in Lagrange interpolation gives $\sum_i \frac{g(c_i)}{\prod_{j\ne i}(c_i-c_j)}=0$ for $\deg g<k$. The reciprocal denominators are proportional to $w_i$: the node polynomial is proportional to $(x^2-1)T'_k(x)$, whose derivative at an endpoint has twice the interior modulus by the cosine formula. Hence $\sum|w_i|=1$ and $\sum w_iT_k(c_i)=1$. Visit the nodes monotonically from zero, apply vertical pulses $Vw_i$ at them, and return horizontally to zero. Every inequality is an equality. Reversing all vertical signs reverses displacement.
+
+Conversely, if there are only $q\le k$ distinct effective levels, the first $q$ vanishing moments form an invertible Vandermonde system, forcing all net pulses to vanish. At least $k+1$ vertical pulses are necessary. On the time circle, each change between consecutive distinct effective levels needs a horizontal segment. Compressing runs of identical levels in the cyclic list leaves at least as many changes as distinct levels. Thus at least $k+1$ horizontal segments are necessary. The construction has $k$ moves between successive nodes and one return. Finally maximize $(T-H)H^k$ at $H=\frac{kT}{k+1}$, giving \eqref{time}. Simultaneous controls obey the same bound; the unit-speed axial path attains it.
+
+\end{proof}
+Equality forces $R=\frac{H}{2},\|\mu\|_{\rm TV}=V$, and mass only where $|T_k|=1$, with sign aligned or antialigned with $T_k$. The $k$ lower moments on these nodes have a one-dimensional nullspace, so the budgets fix all net masses. This classifies net masses; ordering and splitting pulses can change the parametrized curve. On a fixed interval $T_0$ with energy $\int_0^{T_0}(|u|+|v|)^2dt$, Cauchy--Schwarz and constant-speed reparametrization give the minimum $\frac{T_{\min}(d)^2}{T_0}$.
+
+\subsection{Quantitative rigidity near equality}
+Normalize the interval to $[-1,1]$, orient the measure to make the top moment nonnegative and divide by $V$. We work with any such signed measure $\nu$. Put $S=\{c_0,\ldots,c_k\},\ \nu_*=\sum w_i\delta_{c_i}$. Define the bounded-Lipschitz dual norm $\|\sigma\|_{\rm BL}=\sup_{\|f\|_\infty\le1,\,\operatorname{Lip}(f)\le1}|\int f\,d\sigma|$.
+
+\begin{theorem}[Rigidity exponent]\label{rigidity}
+Suppose $\|\nu\|_{\rm TV}\le1$, all moments below degree $k$ vanish, and $\delta=1-\int T_k\,d\nu\in[0,1]$. Then the following holds, where $L_i$ are the cardinal Lagrange polynomials of the nodes $c_i$:
+\begin{equation}\label{stab}
+\|\nu-\nu_*\|_{\rm BL}\le\delta+
+\frac{\pi}{\sqrt{2}\,k}\left(1+\sum_{i=0}^k\|L'_i\|_\infty\right)\sqrt{\delta}.
+\end{equation}
+For each fixed $k\ge2$ the exponent $\frac{1}{2}$ is optimal. For $k=1$ one has the linear bound $\|\nu-\nu_*\|_{\rm BL}\le\delta$.
+
+\end{theorem}
+\begin{proof}
+Round $\theta=\arccos x$ to the nearest $\frac{i\pi}{k}$ and take its cosine, denoted $\pi_S(x)$. The inequalities $1-\cos u\ge\frac{2u^2}{\pi^2}$ for $0\le u\le\frac{\pi}{2}$ and $|\cos v-\cos w|\le |v-w|$ give
+\[
+\int |x-\pi_S(x)|^2\,d|\nu|(x)
+\le\frac{\pi^2}{2k^2}\int(1-|T_k|)\,d|\nu|
+\le\frac{\pi^2}{2k^2}\delta .
+\]
+For a test function take $I_k f=\sum_i f(c_i)L_i$. For every polynomial $p$ of degree at most $k$, lower-moment cancellation and comparison of leading coefficients give $\int p\,d\nu=(1-\delta)\int p\,d\nu_*$. The function $f-I_k f$ vanishes at the nodes and has Lipschitz constant at most $1+\sum_i\|L_i'\|_\infty$. Cauchy--Schwarz proves \eqref{stab}. For $k=1$, write $\nu=\nu^+-\nu^-$, both masses being $m\le\frac{1}{2}$. Send the positive mass to $+1$ and the negative mass to $-1$, at cost $2m-\int x\,d\nu$. The missing mass contributes at most $1-2m$ in testing, giving at most $\delta$ and the test $f(x)=x$ gives the matching lower bound.
+
+For $k\ge2$, move an interior node $c_j$ to $c_j+h$, taking the barycentric weights on the new nodes, normalized to unit total variation and positive orientation. The weights vary continuously and keep their signs. Lower moments still vanish exactly, while $\delta=|w_j(h)|(1-(-1)^j T_k(c_j+h))=\Theta(h^2)$ because $T'_k(c_j)=0$ and $T''_k(c_j)\ne0$. The test $f(x)=\min(1,\operatorname{dist}(x,S))$ gives a lower bound $|w_j(h)|\,|h|$. Any exponent larger than $\frac{1}{2}$ fails.
+
+\end{proof}
+The measure estimate also detects wasted physical budget. For $\Delta=1-\frac{k!2^{3k-1}|z_k|}{VH^k}$ the top-moment ratio is $(\frac{2R}{H})^k(1-\delta)$. Hence $1-\frac{2R}{H}\le1-(1-\Delta)^{\frac{1}{k}}$ and $\delta\le\Delta$. This does not determine waiting times or the order of visits.
+
+
+\section{Formal BCH, free Lie algebras and matrices}
+The free associative algebra on $A,B$ has words as basis and concatenation as product. Completion by degree allows infinite sums with finitely many operations for each coefficient. Put $G=e^Ae^B$ and $Z=\log G=\sum_{j\ge1}\frac{(-1)^{j+1}(G-1)^j}{j}$. The free Lie algebra is generated by letters and commutators, subject only to identities following from bilinearity, antisymmetry and Jacobi. Set $\Delta A=A\otimes1+1\otimes A$ and similarly for $B$, extending multiplicatively. This coproduct records how letters are assigned to two tensor factors and defines the relevant Hopf structure. As different tensor factors commute, $\Delta G=G\otimes G$ and $\Delta Z=Z\otimes1+1\otimes Z$. By the primitive-element theorem for the free tensor algebra \cite{Reut}, the homogeneous primitive elements are exactly the Lie elements. Equivalently the Dynkin map sending $a_1\cdots a_n$ to $[\cdots[[a_1,a_2],a_3],\dots,a_n]$ acts as multiplication by $n$ on degree-$n$ primitives \cite{Reut}. This gives the explicit formula
+\[
+ Z_n=\frac{1}{n}\sum_{|w|=n}\mathcal D(w)
+ \sum_{j=1}^{n}\frac{(-1)^{j+1}}{j}
+ \sum_{\substack{w=A^{p_1}B^{q_1}\cdots A^{p_j}B^{q_j}\\p_i+q_i>0}}
+ \prod_{i=1}^j\frac{1}{p_i!q_i!}.
+\]
+For an independent recurrence take $G(t)=e^{tA}e^{tB}=e^{Z(t)}$. Termwise differentiation of the exponential followed by right multiplication by its inverse gives
+\[
+ G'G^{-1}=\int_0^1 e^{u\operatorname{ad}_Z} Z'\,du
+ = A+ e^{t\operatorname{ad}_A}B,\qquad
+ Z'=\sum_{j\ge0}\frac{B_j}{j!}\operatorname{ad}_Z^j
+ (A+e^{t\operatorname{ad}_A}B).
+\]
+Here $\frac{z}{e^z-1}=\sum B_j \frac{z^j}{j!}$, in particular $B_1=-\frac{1}{2}$. Since $Z(0)=0$, the coefficient of $t^{n-1}$ on the right uses only $Z_1,\ldots,Z_{n-1}$; division by $n$ gives $Z_n$. This also independently proves that each degree is a Lie combination. In the reverse direction Zassenhaus successively strips homogeneous errors after $e^Ae^B$ from $e^{A+B}$; the first correcting factor on the right is $\exp(-\frac{[A,B]}{2})$.
+
+Order $A<B$ lexicographically. A Lyndon word is strictly smaller than every nonempty proper suffix. Its standard bracketing is $P_w=[P_u,P_v]$ for $w=uv$ with $v$ the longest proper Lyndon suffix, and letters bracket to themselves. Its leading word is $w$ with coefficient one, enabling lexicographic elimination. Table \ref{bchtab} includes the zero coordinates and specifies the complete expansion $Z_{\le6}=\sum c_wP_w$. For instance $P_{AABB}=[A,[[A,B],B]]=-[B,[A,[A,B]]]$, consistent with the usual fourth-degree sign. Conversion to another Hall basis proceeds by expanding into words and solving in the new basis.
+
+\begin{table}[htbp]\centering\caption{Standard Lyndon coordinates through degree six}\label{bchtab}
+\renewcommand{\arraystretch}{1.48}\begin{tabular}{crr@{\qquad}crr@{\qquad}crr}\toprule
+$n$ & $w$ & $c_w$ & $n$ & $w$ & $c_w$ & $n$ & $w$ & $c_w$\\ \midrule
+1 & \texttt{A} & $1$ & 5 & \texttt{AAAAB} & $-\frac{1}{720}$ & 6 & \texttt{AAABAB} & $\frac{1}{720}$\\
+1 & \texttt{B} & $1$ & 5 & \texttt{AAABB} & $\frac{1}{180}$ & 6 & \texttt{AAABBB} & $\frac{1}{360}$\\
+2 & \texttt{AB} & $\frac{1}{2}$ & 5 & \texttt{AABAB} & $\frac{1}{360}$ & 6 & \texttt{AABABB} & $\frac{1}{240}$\\
+3 & \texttt{AAB} & $\frac{1}{12}$ & 5 & \texttt{AABBB} & $\frac{1}{180}$ & 6 & \texttt{AABBAB} & $0$\\
+3 & \texttt{ABB} & $\frac{1}{12}$ & 5 & \texttt{ABABB} & $\frac{1}{120}$ & 6 & \texttt{AABBBB} & $-\frac{1}{1440}$\\
+4 & \texttt{AAAB} & $0$ & 5 & \texttt{ABBBB} & $-\frac{1}{720}$ & 6 & \texttt{ABABBB} & $0$\\
+4 & \texttt{AABB} & $\frac{1}{24}$ & 6 & \texttt{AAAAAB} & $0$ & 6 & \texttt{ABBBBB} & $0$\\
+4 & \texttt{ABBB} & $0$ & 6 & \texttt{AAAABB} & $-\frac{1}{1440}$ &  &  & \\
+\bottomrule\end{tabular}\end{table}
+For $m$ letters write $\ell_r$ for the degree-$r$ dimension. The enveloping algebra is the tensor algebra. The ordered PBW monomials give $(1-mt)^{-1}=\prod_{r\ge1}(1-t^r)^{-\ell_r}$. Taking logarithms gives $m^n=\sum_{r\mid n} r\ell_r$. Möbius inversion yields $\ell_r=\frac{1}{r}\sum_{d\mid r}\mu(d)m^{\frac{r}{d}}$, with the arithmetic Möbius function $\mu$. For two letters the dimensions are $2,1,2,3,6,9$. In general they grow as $\frac{m^r}{r}$ for $m>1$; evaluations may have extra relations. The lower central series $G_1=L,\ G_{r+1}=[L,G_r]$ detects nilpotence by eventual vanishing. The derived series $D_{r+1}=[D_r,D_r],D_0=L$ detects solvability. Quotienting by degrees above $r$ gives the free step-$r$ nilpotent quotient. The displayed denominators refer to this basis; precise common denominators for associative-word coefficients are studied in \cite{Hof}. Degree six alone cannot predict asymptotic growth.
+
+\subsection{Convergence, embedding and finite-dimensional closed forms}
+In a unital Banach algebra with submultiplicative norm and $\|1\|=1$, let $a=\|A\|+\|B\|<\log 2$. Then $\|G-I\|\le e^a-1<1$. Evaluating the absolute scalar majorant at any $r>1$ with $ra<\log2$ bounds the homogeneous tail after degree $N$ by $r^{-(N+1)}[-\log(2-e^{ra})]$. This sufficient radius need not be exact. In finite-dimensional real or complex Lie groups the exponential is locally invertible and the exponential differential equation gives the local analytic BCH series in the compatible analytic structure. BCH terminates at degree $k$ in step-$k$ nilpotent algebras, and exponential coordinates are global on the simply connected nilpotent group.
+
+For smooth fields use test functions and bound finite-order remainders on compact tubes via $P_h^*f=\sum_{j=0}^m \frac{h^j X^j f}{j!}+\frac{1}{m!}\int_0^h(h-u)^mP_u^*X^{m+1}f\,du$. Even analyticity need not give autonomous embedding. On $\mathbb R/\mathbb Z$ let $R(x)=x+\frac{1}{n}$ and let $F$ be the unit-time flow of $e^{-n^2}\sin(2\pi n x)\partial_x$. They commute and $G=RF$ tends to the identity in each $C^m$. For large $n$, $G$ has no fixed point, yet $G^n=F^n$ has isolated fixed points and nonfixed points. A zero-free autonomous circle field is conjugate to uniform rotation by the coordinate $y=c\int \frac{dx}{X(x)}$, so one periodic point would make all points periodic with the same period. A zero of the field would fix a point of $G$. Thus even this analytic composition is not autonomously embeddable.
+
+For the linear point fields $X_A(x)=Ax$, \eqref{convention} gives $[X_A,X_B](x)=(BA-AB)x$. Matrices use $[A,B]=AB-BA$. Commutation of exponentials for all small parameters is equivalent to matrix commutation by mixed differentiation and, conversely, power series. At fixed time take $A=2\pi\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ and $B=\operatorname{diag}(1,0)$, so $e^A=I$. A matrix with no spectrum on the nonpositive real axis has a unique principal logarithm with spectrum in $|\Im z|<\pi$ \cite{Higham}. If $A,B$ have spectra in that strip, applying principal logarithms preserves commutation by analytic functional calculus or Hermite polynomial interpolation. Hermitian matrices exponentiate to positive definite matrices and are recovered by the unique Hermitian logarithm. Normality alone does not prevent spectral aliasing by $2\pi i$.
+
+For a matrix splitting bound differentiate $F(u)=e^{(1-u)(A+B)}e^{uA}e^{uB}$. The middle factor is $e^{uA}B-Be^{uA}=\int_0^u e^{(u-v)A}[A,B]e^{vA}\,dv$. Two integrations give $\|e^Ae^B-e^{A+B}\|\le\frac{1}{2} e^{\|A\|+\|B\|}\|[A,B]\|$. Scaling by $h$ shows that the quadratic coefficient $\frac{1}{2}$ is asymptotically sharp.
+
+Low-dimensional calculations use group multiplication followed by a local logarithm. For a product $G$ near the identity in $SL_2$, put $\tau=\frac{\operatorname{tr}G}{2},\ D=G-\tau I$. Cayley--Hamilton gives $D^2=(\tau^2-1)I$, hence $\log G=\frac{\operatorname{arccosh}\tau}{\sqrt{\tau^2-1}}D$ on the analytic branch with limit $1$ for the scalar factor at $\tau=1$. In $SU(2)$ unit quaternions $(c,v)$ multiply by $(c,v)(d,w)=(cd-v\cdot w,cw+dv+v\times w)$. The local logarithm of the resulting quaternion is $\operatorname{atan2}(|v|,c)\frac{v}{|v|}$. For $SO(3)$ use half-angles and double the output angle; the axis choice is ambiguous at angle $\pi$. For $SE(d),d=2,3$, pairs multiply by $(R,a)(S,b)=(RS,a+Rb)$. The exponential of $(\Omega,v)$ is $(e^\Omega,J(\Omega)v)$ with $J(\Omega)=\int_0^1e^{u\Omega}du$; recover $v$ after choosing a rotation logarithm with invertible $J$. These formulas follow from constant-coefficient linear equations.
+
+If $K=[A,B]=\alpha A+\beta B$, all further brackets lie in $\mathbb RK$. A closed formula is $Z=A+B+f(\alpha,\beta)K$ \cite{VV}, where
+\[
+ f(u,v)=\frac{(u-v)e^{u+v}-(ue^u-ve^v)}{uv(e^u-e^v)}
+\]
+with removable singularities taken by limits on the logarithm branch near identity. For a central bracket $Z=A+B+\frac{K}{2}$, the Heisenberg case. Semisimplicity by itself does not truncate BCH.
+
+
+\section{Bracket directions, integral leaves and splitting}
+A nonzero Lie monomial $W$ of length $r$ can be realized using signed elementary flows. For a generator use $\Phi_X^\varepsilon$. If point maps $F,G$ realize $U,V$, take $G^{-1}F^{-1}GF$. For pullbacks $P=F^*,Q=G^*$ we have $PQP^{-1}Q^{-1}-I=(PQ-QP)P^{-1}Q^{-1}$. If the leading increments are $\varepsilon^aU,\varepsilon^bV$, the leading term of $PQ-QP=[P-I,Q-I]$ is $\varepsilon^{a+b}[U,V]$. Apply Taylor's integral remainder on a common compact tube to coordinate functions through degree $a+b+1$ to get $O_{C^m}(\varepsilon^{a+b+1})$ for any fixed $m$ with sufficiently many bounded derivatives. The recursive length bound is $N([U,V])=2(N(U)+N(V))$, $N(X_i)=1$. An inverse loop reverses order and signs. Positive controls can force a coordinate to be monotone and forbid loops. Scaled reflected copies can remove errors: for even $r$, $F_{\frac{\varepsilon}{2^{\frac{1}{r}}}}F_{-\frac{\varepsilon}{2^{\frac{1}{r}}}}$ preserves the leading term and cancels degree $r+1$.
+
+Brackets of length at most $r$ span $V_r$ at a point. A length-$r$ bracket depends only on the $(r-1)$-jets by successive differentiation, and coordinate changes act by invertible tangent maps, so $\dim V_r$ is invariant. In \eqref{jet} the dimensions everywhere are $2,3,\ldots,k+2$ by triangularity of the differentiated coefficients. For a planar shear $f(x)\partial_y$ with $f(0)=0$ and first nonzero derivative of order $m\ge1$, the first $m$ ranks are one, the next is two, and the rectangular leading term is $\frac{ts^mf^{(m)}(0)}{m!}$. This classifies first growth within this family. However $\partial_x,e^x\partial_y$ span the plane immediately with nonzero bracket, while the coordinate fields have identical ranks and commute. Ranks alone do not classify contact.
+
+A distribution assigns tangent subspaces; a smooth constant-rank distribution has local smooth frames. An integral leaf is an immersed submanifold tangent precisely to those subspaces. Here is the local Frobenius argument \cite{Lee}. For rank $r$, select an invertible coordinate minor and normalize a frame to $E_i=\partial_i+\sum_{\alpha>r}a_{i\alpha}\partial_\alpha$. Under involutivity (closure of sections under brackets) the bracket $[E_i,E_j]$ is in the distribution with its first $r$ entries zero, hence vanishes. Apply the commuting flows of Theorem \ref{commute} from a transversal; the inverse function theorem gives a chart in which fixing the transverse coordinates yields a leaf. The converse follows in leaf coordinates. At variable rank, the tangent space of a Sussmann orbit is spanned by pushed-forward generators under finite flow words \cite{Suss}. The flat shear has pointwise Lie rank one at the origin but a two-dimensional orbit: move away, translate vertically and return.
+
+The reachable set consists of endpoints attainable in positive time. Small-time local controllability means that for every $T>0$ the set attainable within $T$ contains a neighborhood of the initial point. Merely having nonempty interior is weaker. For driftless systems with symmetric bounded controls containing a neighborhood of zero, the everywhere bracket-generating condition gives horizontal connectivity on a connected manifold and small-time local controllability by Chow--Rashevskii \cite{Jean}. The drift system $\dot x=1,\dot y=u$ has independent drift and control but cannot move backwards. The sub-Riemannian distance is the infimum of horizontal lengths for a chosen inner product; a general norm gives a sub-Finsler distance. A regular point has locally constant ranks at all levels; other points are singular. In adapted privileged coordinates the weight $w_i$ is the first layer adding the direction, and nilpotent approximation retains lowest weighted terms. Near regular points the Ball--Box theorem bounds a small ball between coordinate boxes $|q_i|\le(cT)^{w_i}$ and $|q_i|\le(CT)^{w_i}$ \cite{Jean}. Model \eqref{jet} is already homogeneous under $x\mapsto hx,z_j\mapsto h^{j+1}z_j$, so the central scaling here is exact.
+
+The Heisenberg fields $X=\partial_x-\frac{y\partial_z}{2},\ Y=\partial_y+\frac{x\partial_z}{2}$ satisfy $[X,Y]=\partial_z$. Horizontal curves obey $dz=\frac{x\,dy-y\,dx}{2}$; a closed planar rectangle gives exactly its signed area $st$ as height. The form $\theta=dz-\frac{x\,dy-y\,dx}{2}$ annihilates the horizontal plane and $\theta\wedge d\theta$ never vanishes, defining a three-dimensional contact structure. The change $z\mapsto z+\frac{xy}{2}$ gives model \eqref{jet} at $k=1$.
+
+\begin{theorem}[Finite-order contact of all flow words at one point]\label{jettest}
+Fix $q\ge2$, smooth fields $X,Y$ and a point $p$. The following are equivalent. (i) Every Lie monomial of lengths $2$ through $q$ vanishes at $p$. (ii) For every fixed signed elementary flow word, its endpoint and the endpoint obtained by running the total $X$ time followed by the total $Y$ time have identical $q$-jets at the origin of all segment times. The number of stages can depend on the word. For (i) it suffices to test a Lyndon basis at each degree.
+
+\end{theorem}
+\begin{proof}
+Expand the pullback acting on an arbitrary smooth test $f$. Coefficients through total degree $q$ are products of at most $q$ derivations. Interchanging adjacent distinct letters changes a coefficient by a term of the form $U[X,Y]Vf$ up to sign, with prefix and suffix words $U,V$. Move the bracket to the far left by $DZ=ZD+[D,Z]$. The leftmost factor of each resulting term is a Lie bracket of length between two and $q$; at $p$ it annihilates every function. Thus letters may be freely reordered in each word evaluation. Collecting equal letters by the binomial theorem combines their segment times, proving (ii), in particular for coordinate functions. Conversely for a monomial $W$ choose the recursive loop above; its total times in each generator vanish for length at least two. Restricting to segment times $\pm\varepsilon$, (ii) gives endpoint defect $O(\varepsilon^{q+1})$. Its leading term $\varepsilon^{|W|}W(p)$ forces $W(p)=0$. Testing a basis suffices by the spanning property in each free Lie degree.
+
+\end{proof}
+Thus the least length of a nonvanishing mixed bracket is the first order at which the entire family of words can detect loss of contact. This classifies contact strata rather than full jets up to changes of coordinates. For analytic fields, (i) at every order implies equality of the two analytic endpoint functions near zero parameters for each fixed word. The initial point is fixed; the $xy\partial_x$ example in Section 2 illustrates the possible change at nearby initial points.
+
+\subsection{Minimum pulse counts in the free cubic layer}
+Six segments can realize $\operatorname{ad}_X^2Y$ in the quotient model. Keeping the other cubic direction changes the minimum. Each stage here is $\exp(\varepsilon cX)$ or $\exp(\varepsilon cY)$ with fixed real $c$, and direct access to $X+Y$ is excluded. Words are written in chronological pullback order. General constructions and factor-count questions for Lie polynomials have precedents \cite{JK,CW}.
+
+\begin{theorem}[Free cubic layer]\label{cubic}
+Require zero degrees one and two and cubic logarithm $m[X,[X,Y]]+n[Y,[Y,X]]$, $(m,n)\ne(0,0)$. The minimum is six stages if $mn\ne0$ and eight stages if $mn=0$. This concerns universal leading terms in the free algebra.
+
+\end{theorem}
+\begin{proof}
+Draw the axial input polygon with coordinates $(x,y)$ at $\varepsilon=1$. Degree one vanishes precisely for closure, degree two for $\oint x\,dy=0$ on a closed path. Multiplying stage exponentials gives the word coefficient of $XXY$ as $\frac{1}{2}\oint x^2dy$, since the prefix $XX$ coefficient before the final $Y$ is $\frac{x^2}{2}$. Similarly $YYX$ has coefficient $\frac{1}{2}\oint y^2dx$. With lower degrees zero the cubic log and product agree; these two words extract $m,n$ in the stated basis. Cyclic shifts conjugate the product and preserve its leading cubic term. Merge adjacent same-axis stages cyclically and delete zeros. The remaining count is even, so words of at most seven stages reduce to at most six. Two stages cannot close nontrivially.
+
+A nondegenerate four-stage rectangle has nonzero area. In six stages start at the first vertical pulse, at levels $x=0,a,b$ successively. The three nonzero horizontal increments $a,b-a,-b$ give $ab(b-a)\ne0$. Vertical closure and zero area force the vertical pulses to be $\tau(b-a),-\tau b,\tau a$. Horizontal segments then have $y$-levels $\tau(b-a),-\tau a,0$. Substitution gives
+\[
+ m=\frac{\tau}{2}ab(b-a),\qquad n=\frac{\tau^2}{2}ab(b-a).
+\]
+Both coordinates are therefore nonzero for every nontrivial six-stage solution. Conversely for any $mn\ne0$, choose $\tau=\frac{n}{m},a=\sqrt[3]{\frac{m}{\tau}},b=2a$. For the pure $m=1$ direction execute in time order
+\[
+  +X,+Y,-X,-Y,\quad -X,+Y,+X,-Y .
+\]
+The two rectangles have opposite areas, $\oint x^2dy=2$ and $\oint y^2dx=0$. Exchanging axes gives the pure $n$ direction; scaling all segments by a real cube root produces any nonzero coefficient.
+
+\end{proof}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,x=1.3cm,y=.66cm]
+\begin{scope}
+\draw[->,gray](-.3,0)--(2.6,0)node[right]{$x$};
+\draw[->,gray](0,-1.45)--(0,1.75)node[above]{$y$};
+\draw[ink,very thick](0,0)--(0,1)--(1,1)--(1,-1)--(2,-1)--(2,0)--(0,0);
+\draw[ink,thick,->](.25,1)--(.7,1);
+\draw[ink,thick,->](1,-.1)--(1,-.6);
+\fill (0,0)circle(1.8pt);
+\node at (1,-2){$(m,n)=(1,1)$};
+\end{scope}
+\begin{scope}[shift={(5,0)}]
+\draw[->,gray](-1.55,0)--(1.65,0)node[right]{$x$};
+\draw[->,gray](0,-1.45)--(0,1.75)node[above]{$y$};
+\draw[ink,very thick](0,0)--(1,0)--(1,1)--(0,1)--(0,0);
+\draw[red!65!black,very thick,dashed](0,0)--(-1,0)--(-1,1)--(0,1)--(0,0);
+\draw[ink,thick,->](1,.2)--(1,.72);
+\draw[red!65!black,thick,->](-1,.2)--(-1,.72);
+\fill (0,0)circle(1.8pt);
+\node at (0,-2){$(m,n)=(1,0)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Under the same zero-area constraint the six-stage word excites both cubic directions. The eight-stage word cancels the second coordinate by adjacent rectangles of opposite orientation. Dots mark the starting points.}\label{fig:cubic}
+\end{figure}
+\subsection{Splitting order and minimal stages in the quotient}
+The point step $P_hQ_h$ pulls back to $e^{hY}e^{hX}$ with quadratic log term $-\frac{h^2[X,Y]}{2}$. The symmetric pullback is palindromic; two BCH substitutions give
+\[
+ \log(e^{\frac{hX}{2}}e^{hY}e^{\frac{hX}{2}})=
+ h(X+Y)-\frac{h^3}{24}[X,[X,Y]]-\frac{h^3}{12}[Y,[X,Y]]+O(h^5).
+\]
+Here the logarithm is formal. On a compact tube finite Taylor formulas on coordinates give local errors $O(h^2)$ and $O(h^3)$, respectively. With Lipschitz factor $e^{Lh}$ and one-step error $\le Ch^{p+1}$, $nh\le T$, the recurrence $e_{j+1}\le e^{Lh}e_j+Ch^{p+1}$ gives $e_n\le CT e^{LT}h^p$. Hence the global orders are one and two. General order conditions match free Lie coordinates through degree $p$. Symmetric logarithms have only odd degrees. The general positive-coefficient order barrier and hypotheses requiring negative stages are reviewed in \cite{Split}. Dividing the formal logarithm by $h$ and truncating gives modified fields matching any fixed finite order on a common tube and fixed interval. Symplectic flows preserve a symplectic two-form; a Hamiltonian field is determined by a function and a closed nondegenerate two-form. Composition of Hamiltonian subflows preserves the form exactly, and brackets are again Hamiltonian. Long-time energy bounds require further backward-error hypotheses, including analyticity, bounded trajectories and stepsize control \cite{Split}.
+
+\begin{theorem}[Optimal positive order for shears]\label{gauss}
+For all smooth shears $X=\partial_x,Y=f(x)\partial_z$, take total horizontal time $h$ and vertical pulses $b_i h$ at relative levels $c_i$. Allow $m$ real nodes with fixed weights and nodes independent of $h$. The local order conditions giving global order $p$ are $\sum b_i c_i^j=\frac{1}{j+1}$ for $0\le j<p$. Maximum order is $2m$, attained only by the nodes and weights of Gaussian quadrature on $[0,1]$, up to permutation.
+
+\end{theorem}
+\begin{proof}
+The increment is $h\sum b_i f(x+c_i h)$ versus the exact $h\int_0^1 f(x+sh)ds$. Taylor with remainder and monomial tests prove necessity and sufficiency of the local conditions. With $Q(s)=\prod_i(s-c_i)$, quadrature gives zero on $Q^2$ while its integral is positive, so polynomial exactness cannot exceed $2m-1$. At equality $\int Qv=0$ for every $\deg v<m$, uniquely determining the monic orthogonal polynomial. It has $m$ simple interior roots: otherwise the product of interior sign-changing factors gives a lower-degree $v$ with $Qv$ of constant sign and nonzero integral. Lagrange interpolation gives the weights. Dividing any degree-$2m-1$ polynomial by $Q$ shows exactness by orthogonality. Testing squares of the cardinal functions gives $b_i=\int L_i^2>0$. Increasing node order gives positive horizontal stages too. For $m=1$ this is the midpoint; for $m=2$ one obtains $c_i=\frac{1}{2}\pm\frac{\sqrt3}{6}, b_i=\frac{1}{2}$. Each component in \eqref{jet} is the same quadrature; it is exact if $2m-1\ge k$. The relation to Gaussian quadrature in near-integrable splitting has precedents \cite{McL}.
+
+\end{proof}
+\subsection{Nonautonomous products}
+For $\dot U=A(t)U$, exponential differentiation gives $\Omega'=\sum_{j\ge0}\frac{B_j}{j!}\operatorname{ad}_\Omega^j A(t)$. Sorting by degree in $A$ gives
+\[
+ \Omega_1=\int_0^t A(s)ds,\quad
+ \Omega_2=\frac{1}{2}\int_{s_1>s_2}[A(s_1),A(s_2)]\,ds_2ds_1 ,
+\]
+\[
+ \Omega_3=\frac{1}{6}\int_{s_1>s_2>s_3}
+ ([A_1,[A_2,A_3]]+[A_3,[A_2,A_1]])\,ds_3ds_2ds_1 ,
+\]
+where all times are in $(0,t)$ and $A_i=A(s_i)$. Two constant pieces, $A$ then $B$, give $e^{t_2B}e^{t_1A}$, the time-ordered BCH. If $a=\int_0^t\|A(s)\|ds$, the degree-$n$ iterated integral is bounded by $\frac{a^n}{n!}$. Thus $a<\log2$ implies absolute convergence with the previous majorant tail. For the matrix spectral norm $a<\pi$ suffices \cite{Mag}. Put $S(t)=\int_0^t A$. Differentiate $e^{S(t)}$ and compare by variation of constants to obtain
+\[
+ \|U(t)-e^{S(t)}\|\le\frac{e^a}{2}
+ \int_0^t\int_0^s\|[A(v),A(s)]\|\,dv\,ds .
+\]
+Indeed the derivative defect integrand is $(e^{(1-u)S}A-Ae^{(1-u)S})e^{uS}$. A further Duhamel integral contributes $1-u$, integrating to $\frac{1}{2}$. For period $P$ choose a complex logarithm $P B$ of the monodromy; then $U(t)e^{-tB}$ is $P$-periodic (Floquet factorization). A four-piece zero-mean cycle produces a second-degree bracket over one period, first order per unit time when the period is small. The logarithm branch and time scaling matter.
+
+
+\section{Random order, loop orientation and diffusion budgets}
+Brownian motion $B_t$ starts at zero, is continuous and has independent increments on disjoint intervals with law $N(0,t)$ over time $t$. Strong error below means terminal root mean square error against the exact solution with the same initial condition. Weak error tests differences of expectations on smooth functions. Convergence in law of paths only tests bounded continuous path functionals. Three different averages are the Euclidean barycenter of points, the mean pullback $Pf(x)=\mathbb E f(Fx)$, and an average of locally chosen logarithms. Even for scalar equiprobable $Z=\pm h$, $\mathbb E e^Z=\cosh h$ while $e^{\mathbb E Z}=1$.
+
+\subsection{Leading random-order terms and an exact error law}
+For independent fair orderings the quadratic term in the mean pullback is $\frac{(X+Y)^2}{2}$, while a single sample has a signed $\frac{h^2[X,Y]}{2}$ defect. For smooth fields on a compact torus write $P_h$ for the mean and $E_h$ for the exact pullback. For $0\le nh\le T$, $P_h^n-E_h^n=\sum_{j=0}^{n-1}P_h^j(P_h-E_h)E_h^{n-1-j}$, Markov contractivity and bounded third derivatives of $E_tf$ give weak error $O_T(h^2)\|f\|_{C^3}$. For periodic Euclidean lifts the mean point step $\bar F$ differs from the exact step by $O(h^3)$; the random deviation has conditional mean zero and size $O(h^2)$. Given past error $e$, the deterministic part has length at most $(1+Ch)|e|+Ch^3$. Applying $2ab\le ha^2+\frac{b^2}{h}$ gives $\mathbb E|e_{j+1}|^2\le(1+Ch)\mathbb E|e_j|^2+Ch^4$, hence terminal RMS $O_T(h^{\frac{3}{2}})$. Uniform pathwise improvement fails: taking the same ordering every time recovers the first-order method.
+
+\begin{theorem}[Shear variance and central limit]\label{variance}
+Let $X=\partial_x,Y=f(x)\partial_z$, $x(0)=z(0)=0$, $h=\frac{T}{n}$, $x_i=ih$ and $f\in C^3[0,T]$. Let $E_n$ denote the terminal vertical numerical error with independent fair orders. Then
+\begin{align}
+ \mathbb E E_n&=\frac{h^2}{12}(f'(T)-f'(0))+O_T(h^3),\label{bias}\\
+ \operatorname{Var} E_n&=\frac{h^2}{4}\sum_{i=0}^{n-1}(f(x_{i+1})-f(x_i))^2,\qquad
+ h^{-\frac{3}{2}}(E_n-\mathbb E E_n)\ \Longrightarrow\
+ N\left(0,\frac{1}{4}\int_0^T f'(x)^2 dx\right).\label{var}
+\end{align}
+\end{theorem}
+\begin{proof}
+An exact step integrates $f$ over its cell. A numerical step uses $h$ times either endpoint value. With independent signs $\eta_i=\pm1$, the total error equals the composite trapezoidal bias plus $\sum_i\eta_i \frac{h(f(x_{i+1})-f(x_i))}{2}$. Cellwise integration of Taylor's formula gives bias $\frac{h^3 f''(x_i)}{12}+O(h^4\|f'''\|_\infty)$. A Riemann sum gives \eqref{bias}. Independence gives the variance, which divided by $h^3$ tends to the integral of $\frac{(f')^2}{4}$. Rescaled summands are $O(\sqrt h)$. The characteristic function is a product of cosines; use $\log\cos v=-\frac{v^2}{2}+O(v^4)$, whose fourth-order errors sum to zero in the limit. Constant $f$ gives the degenerate limit. For $f=e^x$ both bias and variance coefficients are nonzero, exhibiting sharp weak order two and strong order $\frac{3}{2}$.
+
+\end{proof}
+If the first of two fixed orderings has probability $p$, universal cancellation of the quadratic mean term forces $2p-1=0$. In the Heisenberg example enforcing opposite orders in successive pairs cancels the central error exactly. Independence matters for the variance theorem. Deterministic Strang splitting has global order two and no sampling variance. Random product orders and concentration in matrix norms have precedents \cite{Random}.
+
+\subsection{A limit theorem for exactly inverted loops}
+Use the flat torus $\mathbb T^d$ with near-identity periodic lifts. Choose finitely many smooth loops $F_{\varepsilon,i}$ of the same leading order $r\ge2$, for example from the bracket recursion. Put $a=\varepsilon^r$, $0<\varepsilon<1$, and suppose for each fixed $m$ that $\|F_{\varepsilon,i}-I-aW_i\|_{C^m}\le C_m a\varepsilon$, with smooth fields $W_i$. A negative loop is the exact inverse map. One macroscopic step lasts $\Delta=a^2$. Select type $i$ independently with probability $p_i$, then choose signs with conditional probabilities $\frac{1\pm a b_i}{2}$ for fixed real $b_i$ and small enough $\varepsilon$.
+
+\begin{theorem}[Markov limit for microloops]\label{limit}
+For a fixed initial point the step chain in $D([0,T],\mathbb T^d)$ converges in law to a continuous diffusion with generator
+\begin{equation}\label{generator}
+ L=\sum_i p_i\left(b_iW_i+\frac{1}{2} W_i^2\right).
+\end{equation}
+For $f\in C^\infty$ the terminal weak error at matching times $n\Delta\le T$ is $O_{f,T}(\varepsilon)$, without a claim of sharpness.
+
+\end{theorem}
+\begin{proof}
+Write $Uf=f\circ F$ (omit the type index) and $D=\frac{U-I}{a}$. Taylor's integral formula on a segment and the chain rule give $\|(D-W)f\|_{C^m}\le C_m\varepsilon\|f\|_{C^{m+2}}$ and $\|Df\|_{C^m}\le C_m\|f\|_{C^{m+1}}$. The inverse obeys corresponding estimates via $F^{-1}-I=-(F-I)\circ F^{-1}$ and implicit differentiation. The identities
+\[
+\frac{U+U^{-1}-2I}{a^2}=U^{-1}D^2,\qquad
+\frac{U-U^{-1}}{a}=(I+U^{-1})D
+\]
+give $\|\frac{(P-I)f}{\Delta}-Lf\|_\infty\le C\varepsilon\|f\|_{C^4}$. Retaining the exact inverse before averaging avoids dividing an individual $O(a\varepsilon)$ defect by $a^2$. A lifted jump has size $\le Ca$, conditional second moment $\le C\Delta$ and mean $\le C\Delta$ by localized coordinate tests. Subtract the conditional mean to obtain martingale differences. Over a bounded stopping time followed by an interval of length $\theta$ the martingale second moment is $\le C(\theta+\Delta)$ and the drift norm is $\le C(\theta+\Delta)$. Chebyshev and Aldous' criterion give tightness; vanishing jumps force continuous limits. The discrete martingale $f(Z_n)-f(Z_0)-\sum_{j<n}(P-I)f(Z_j)$ passes to the martingale problem for $L$ by uniform generator convergence and bounded-time Riemann sums. Smooth periodic coefficients give a unique global strong Stratonovich solution with drift $\sum p_i b_i W_i$ and fields $\sqrt{p_i}W_i$, and its martingale problem is well posed \cite{EK,FH}. This identifies the full limit.
+
+Let $S_t$ be its expectation semigroup. On compact time intervals $\sup_{t\le T}\|S_tf\|_{C^4}\le C_T\|f\|_{C^4}$: differentiate the solution flow up to four times and bound moments of its linear variational stochastic equations recursively by Itô's formula and Gronwall. Two applications of Dynkin's formula give $\|S_\Delta g-g-\Delta Lg\|\le \frac{\Delta^2}{2}\|L^2g\|_\infty$. Telescoping $P^n-S_{n\Delta}$ gives $C_T(\varepsilon+\Delta)\|f\|_{C^4}$.
+
+\end{proof}
+For a fixed nonzero mean orientation the time step $a$ gives deterministic drift: the step mean is $a\sum p_i\mathbb E(\eta\mid i)W_i+O(a\varepsilon)$ and the accumulated martingale second moment is $O_T(a)$. Comparison to Euler steps for the drift ODE and discrete Gronwall give uniform convergence in probability using Doob's maximal inequality. With the same fixed bias at time step $a^2$, the first-order generator term generally diverges. The macroscopic clock differs from the physical duration of the pulses.
+
+\begin{corollary}[Budget for pure central diffusion]\label{diffbudget}
+In \eqref{jet} suppose each random loop closes the lower coordinates exactly and has budgets at most $\varepsilon H,\varepsilon V$. Suppose the i.i.d.\ normalized central increments $\xi=\varepsilon^{-(k+1)}\Delta z_k$ have a centered law independent of $\varepsilon$. At time step $\varepsilon^{2(k+1)}$ the central process converges to Brownian motion of variance rate $\mathbb E\xi^2$, and
+\begin{equation}\label{maxvariance}
+ \mathbb E\xi^2\le D_k^2,\qquad D_k=\frac{VH^k}{k!\,2^{3k-1}} .
+\end{equation}
+For positive budgets equality holds exactly for endpoint law $\mathbb P(\xi= D_k)=\mathbb P(\xi=-D_k)=\frac{1}{2}$. Both orientations of the minimum-segment extremal pulse attain this law.
+
+\end{corollary}
+\begin{proof}
+Theorem \ref{budget} gives $|\xi|\le D_k$ pathwise. Equality forces $\xi^2=D_k^2$ almost surely and centering fixes the probabilities. Central translations add exactly. The functional central limit theorem for bounded centered i.i.d.\ increments gives the process limit, or one can repeat the Taylor and stopping-time argument of Theorem \ref{limit}.
+
+\end{proof}
+There is a joint statement for nonzero means and near-maximal variance. Write $U=\xi/D_k\in[-1,1]$, $m=\mathbb EU$, and let $\lambda_m$ assign mass $\frac{1\pm m}{2}$ to $\pm1$. Then
+\begin{equation}\label{couple}
+ \operatorname{Var}U\le 1-m^2,\qquad
+ W_1(\mathcal L(U),\lambda_m)\le
+ (1-m^2)-\operatorname{Var}U .
+\end{equation}
+Here $W_1$ is the infimum of $\mathbb E|U-S|$ over couplings with the given marginals. Given $U=u$, choose $S=\pm1$ with probabilities $\frac{1\pm u}{2}$. Its marginal is $\lambda_m$ and its conditional transportation cost is $1-u^2$. Taking expectations proves \eqref{couple}. For $U=0$ identically both distance and deficit equal one, proving sharpness of the constant. For each mean, equality in the variance bound characterizes $\lambda_m$. Let $H,V>0$ be budget ceilings. For a random pulse realizing $U$, normalize space by its own range, mass by the common vertical budget and orientation by its top moment, writing $\nu_U$ for the result. Use the zero measure for a zero-width loop. As $|U|=(\frac{2R}{H})^k(1-\delta)$ in dimensionless budgets and the first factor is at most one, $\delta\le1-|U|\le1-U^2$. Theorem \ref{rigidity} and Jensen give
+\[
+ \mathbb E\|\nu_U-\nu_*\|_{\rm BL}
+ \le \mathcal E+C_k\sqrt{\mathcal E},\qquad
+ \mathcal E=1-\mathbb EU^2,\qquad
+ C_k=\frac{\pi}{\sqrt2\,k}\left(1+\sum_i\|L_i'\|_\infty\right).
+\]
+Thus near saturation of the variance budget controls both the endpoint law and the internal pulses, at linear and square-root scales respectively. At a nonzero fixed mean the diffusively rescaled walk must be centered by its accumulated mean.
+
+
+\section{Stochastic differential equations and path signatures}
+An Itô integral is the mean-square limit of adapted left-endpoint sums for square-integrable integrands. In the smooth semimartingale setting Stratonovich integration uses symmetric endpoint sums converging in probability. Squared Brownian increments sum to elapsed time in the limit; thus $dZ=X_0dt+\sum X_i\circ dB^i$ with independent standard Brownian motions acquires the additional coordinate drift $\frac{1}{2}\sum DX_i\,X_i$ in Itô form, with generator $X_0+\frac{1}{2}\sum X_i^2$. This correction comes from same-component quadratic variation. Antisymmetric cross-component integrals have a different effect. For a smooth path $\gamma$, write $I_{ij}=\int_{s<t}d\gamma_s^i d\gamma_t^j$; then $I_{ij}+I_{ji}=\Delta\gamma_i\Delta\gamma_j$ and $\mathcal A_{ij}=\frac{I_{ij}-I_{ji}}{2}$ is oriented area. The antisymmetric portion of the quadratic Taylor term $\sum I_{ij}X_iX_j f$ is $\sum_{i<j}\mathcal A_{ij}[X_i,X_j]f$. The Stratonovich chain rule preserves the calculation. The Brownian counterpart of the antisymmetric iterated integral is Lévy area. Smooth random approximations with extra area or higher-level anomalies may introduce iterated-bracket drifts \cite{FO}. The starred passages in the unspecified lecture notes were not available; the analysis here concerns the explicitly defined models.
+
+The parabolic Hörmander condition starts with diffusion fields $X_i,\ i\ge1$, and repeatedly takes brackets with original fields including the drift, requiring full span at every point. For smooth coefficients on the compact torus under this condition the positive-time transition law has a smooth density \cite{Hairer}. The strong version uses brackets of diffusion fields alone. Counting the drift itself as noise would be incorrect: $dX=dt,dY=dB$ has a deterministic first coordinate. The Malliavin covariance is a Gram matrix of terminal responses to perturbations of the Brownian path; nondegeneracy and inverse-moment bounds allow integration by parts in the noise, yielding derivatives of the density. For $dV=dB,\ dQ=Vdt$ from zero the bracket of $\partial_v$ and $v\partial_q$ is $\partial_q$. Direct integration of $\mathbb E B_sB_t=\min(s,t)$ gives the covariance of $(V,Q)$:
+\[
+ \begin{pmatrix}t&\frac{t^2}{2}\\[2pt]\frac{t^2}{2}&\frac{t^3}{3}\end{pmatrix},
+ \qquad \det=\frac{t^4}{12}>0\quad(t>0).
+\]
+The joint law is a nondegenerate Gaussian with an explicit smooth density. Support and smoothness are separate questions.
+
+For a continuous bounded-variation path (variation is the supremum of polygonal chord-length sums), its degree-$r$ signature is a time-ordered $r$-fold Riemann--Stieltjes integral tensor. In $S=1+\sum I_{i_1\ldots i_r}e_{i_1}\cdots e_{i_r}$ each degree is finite, bounded in projective tensor norm by $\frac{V^r}{r!}$ in terms of total variation $V$. Splitting the simplex by the number of times before a concatenation point gives Chen's identity $S(\gamma*\eta)=S(\gamma)S(\eta)$. Partitioning products of simplices into all order-preserving interleavings gives the shuffle identities, equivalently the group-like property. The log signature is therefore primitive, and logarithms compose by BCH. A square loop and a constant path have the same first increment, but in Heisenberg space their terminal heights differ by the enclosed area.
+
+If two driving paths share signatures through degree $r$, have variation $\le V$ and the same initial state, then their terminal test values differ by at most $\frac{2M V^{r+1}}{(r+1)!}$. Use driving $\ell^1$ variation and bound all length-$(r+1)$ derivatives $X_{i_1}\cdots X_{i_{r+1}}f$ along both trajectories by $M$, with fields and tests sufficiently smooth. Iterate $df=\sum X_i f\,d\gamma^i$ through $r+1$ integrals; the lower terms cancel and product variation measures bound the residual simplex. For left-invariant fields in a simply connected step-$r$ nilpotent group, endpoints factor exactly through the truncated signature, by truncated BCH for polygonal paths followed by approximation.
+
+A rough path augments an irregular path by iterated integrals in a topology controlling increments at each level. For instance a geometric $p$-rough path, $2<p<3$, belongs to the closure of smooth lifts for a metric using $p$-variation at level one and $\frac{p}{2}$-variation at level two. The $p$-variation uses partition sums of increment norms to the $p$th power. Lyons continuity makes the solution map continuous for $\operatorname{Lip}^{\gamma}$ fields, $\gamma>p$, under the usual boundedness assumptions \cite{FH}; our smooth fields with bounded derivatives suffice. Polygonal Brownian lifts converge to the Stratonovich lift in the corresponding rough topology, yielding Wong--Zakai approximation. First-level uniform convergence by itself need not control area anomalies.
+
+\section{Computations, conclusions and scope}
+Table \ref{numtab} uses $f(x)=e^x,T=1$, $20000$ independent fair paths per step size and fixed pseudorandom seed $314159$. Exact RMS uses the finite trapezoidal bias behind \eqref{bias} and the variance sum \eqref{var}. For the matrices $A=E_{12},B=E_{21}$ at $h=2^{-9}$, the Lie local spectral-norm error divided by $h^2$ is about $0.5000003$, and the Strang error divided by $h^3$ about $0.1666667$. These matrix experiments verify a single example. Figure \ref{fig:loop} shows the optimal fourth-moment input-plane path and convergence data.
+
+\begin{table}[htbp]\centering\caption{Random endpoint splitting errors}\label{numtab}
+\begin{tabular}{rrrr}\toprule
+Steps & Bias & Exact RMS & Sample RMS\\\midrule
+8 & 0.00223676 & 0.03953231 & 0.03965377\\
+16 & 0.00055930 & 0.01397240 & 0.01390105\\
+32 & 0.00013983 & 0.00493861 & 0.00489410\\
+64 & 0.00003496 & 0.00174577 & 0.00175292\\
+128 & 0.00000874 & 0.00061716 & 0.00062075\\
+256 & 0.00000218 & 0.00021819 & 0.00021858\\
+512 & 0.00000055 & 0.00007714 & 0.00007796\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=1.9cm,y=5.5cm]
+\draw[->,gray](-1.15,0)--(1.26,0) node[right]{$x$};
+\draw[->,gray](-1.1,-.23)--(-1.1,.27) node[above]{$z_0$};
+\draw[very thick,ink] (-1,0)--(-1,.125)--(-.7071,.125)--(-.7071,-.125)--(0,-.125)--(0,.125)--(.7071,.125)--(.7071,-.125)--(1,-.125)--(1,0);
+\draw[thick,red!65!black,dashed,<-](-1,0)--(1,0);
+\node[below] at (-1,-.15){$-1$};\node[below] at (1,-.15){$1$};
+\end{scope}
+\begin{scope}[shift={(4.2,-1.0)},x=1.05cm,y=.87cm]
+\draw[->,gray](0,0)--(3.4,0)node[right]{$h$};
+\draw[->,gray](0,0)--(0,3.6)node[above]{RMS};
+\draw[thin,dashed,red!70!black](0,.12)--(3,3.12);
+\draw[ink,thick] plot[mark=*,mark size=1.3pt] coordinates {(3.00000,3.11453) (2.50000,2.61045) (2.00000,2.10842) (1.50000,1.61466) (1.00000,1.11543) (0.50000,0.61347) (0.00000,0.11770)};
+\node[below] at (0,0){$2^{-9}$};\node[below] at (3,0){$2^{-3}$};
+\node[left] at (0,.67){$2^{-12}$};\node[left] at (0,2.67){$2^{-6}$};
+\node[right] at (1.35,.8){$h^{\frac{3}{2}}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, projection of the optimal $k=4$ loop onto the input plane. Solid lines show pulses and the dashed segment the return. Right, sample RMS and reference slope.}\label{fig:loop}\end{figure}
+The two BCH algorithms use exact rationals: one takes a tensor logarithm and one solves the exponential differential recurrence. They agree on every one of the $126$ word slots in degrees one through six. Re-expansion after Lyndon elimination leaves zero residual. Existing computations go far beyond degree six \cite{CM}; this is a reproducible coefficient audit. Perturbing the middle node for $k=4$ by $h=\frac{1}{8}$ or $\frac{1}{64}$ gives deficits $0.03125$ and $0.00048828125$ and test lower bounds about $0.03175$ and $0.003907$. These illustrate the analytically proved exponent in Theorem \ref{rigidity}.
+
+The analytic results include Theorems \ref{sharpflow}, \ref{budget}, \ref{rigidity}, \ref{jettest}, \ref{cubic}, \ref{gauss}, \ref{variance}, \ref{limit} and Corollary \ref{diffbudget}. Flow commutation, algebraic expansions, quadrature and diffusion approximation have classical foundations. The combination to check for priority is the common-model equality theory in \eqref{bound}--\eqref{stab} and \eqref{maxvariance} with this precise cost. Priority has not been established. Minimal pulses for arbitrary free Lie monomials, complete classification of general flow jets, globally optimal correlated random orderings, and uniform long-time weak errors on noncompact spaces remain untreated here. These are limitations of this study without any claim about the wider status of the questions.
+
+
+\subsection{Leading constant of the worst near-equality distance}
+Let $B_k(d)$ be the supremum of the BL distance to $\nu_*$ over measures obeying the moment and variation constraints in Theorem \ref{rigidity}, with $0\le\delta\le d$. We ask whether there is a definite leading term on the square-root scale.
+\begin{theorem}\label{modulus}
+For every fixed $k\ge2$ there is a positive real algebraic number $\beta_k$ such that $B_k(d)=\beta_k\sqrt d+o(\sqrt d)$ as $d\downarrow0$. For every $0\le d\le1$ a measure with at most $k+3$ atoms attains the supremum.
+\end{theorem}
+\begin{proof}
+Fix an admissible test $f$, and put $v_f(x)=(1,x,\ldots,x^{k-1},T_k(x),f(x))\in\mathbb R^{k+2}$. Its vector integral lies in the closed convex hull of the compact set $\{0\}\cup\{\pm v_f(x):-1\le x\le1\}$: integrate positive and negative parts separately, put unused variation at zero, and approximate the integral by finite sums. In $\mathbb R^{k+2}$ each finite convex combination reduces to at most $k+3$ points. Indeed an affine dependence among any larger collection lets one vary weights preserving the barycenter and total weight until one vanishes; iterate. Compactness of the product of the compact set and a finite weight simplex now gives closedness of the hull. Thus at most $k+3$ atoms suffice to preserve simultaneously all lower moments, the deficit, and the tested integral.
+Next optimize jointly over the test and measure. Write $x_i$ for atomic locations and $a_i$ for signed weights, with $\sum|a_i|\le1$. Only the test values at $x_i$ and the fixed nodes $c_j$ enter. Denote these combined locations by $t_i$ and their values by $y_i$. Feasibility is exactly $|y_i|\le1$ and $|y_i-y_j|\le|t_i-t_j|$: equal locations have equal values, and sorted data extend by linear interpolation with constant extension at both ends. The two suprema thus equal a maximum of $\left|\sum a_i f(x_i)-\sum w_j f(c_j)\right|$ on a compact finite-dimensional set. The atom bound is independent of $f$.
+A semialgebraic set is a finite Boolean combination of polynomial equalities and inequalities. Feasibility, the attained value and the absence of a larger feasible value are polynomial conditions with finitely many real quantifiers and real algebraic coefficients: the $c_j=\cos(\frac{j\pi}{k})$ are real parts of roots of unity and the $w_j$ are rational. Tarski--Seidenberg elimination \cite{Coste} makes the graph of $B_k$ semialgebraic over the real algebraic numbers. So is $g(d)=\frac{B_k(d)}{\sqrt d}$. Theorem \ref{rigidity} bounds $g$ above near zero and below by a positive constant: set the interior-node perturbation $h=c\sqrt d$ with fixed sufficiently small $c>0$, achieving deficit at most $d$ and distance bounded below by a positive multiple of $\sqrt d$.
+If the lower and upper limits differed, some rational $s$ between them would give infinitely many alternations of $\{d:g(d)>s\}$ and its complement at zero. A semialgebraic subset of the line is a finite union of intervals and points since finitely many nonzero polynomials have finitely many zeros. The limit $\beta_k$ therefore exists. Its singleton is described by the usual quantified limit definition over real algebraic coefficients. Eliminating quantifiers once more, a singleton must be a root of a nonzero polynomial in the resulting description, since otherwise the signs would persist in a neighborhood. Thus $\beta_k$ is real algebraic. The proof gives existence and an elimination procedure; explicit values for general $k$ remain to be computed.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Lee} J. M. Lee. \emph{Introduction to Smooth Manifolds}. 2nd ed., Springer, 2013. \doi{10.1007/978-1-4419-9982-5}.
+\bibitem{RS} F. Rampazzo and H. J. Sussmann. Commutators of flow maps of nonsmooth vector fields. \emph{J. Differential Equations} 232 (2007), 134--175. \doi{10.1016/j.jde.2006.04.016}.
+\bibitem{RST} C. Rigoni, E. Stepanov and D. Trevisan. Lie brackets of nonsmooth vector fields and commutation of their flows. \emph{J. London Math. Soc.} 106 (2022), 1232--1256. \doi{10.1112/jlms.12597}. \arx{2011.07351}.
+\bibitem{MM} M. Mauhart and P. W. Michor. Commutators of flows and fields. \emph{Arch. Math. (Brno)} 28 (1992), 229--236. \arx{math/9204221}.
+\bibitem{CW} A. M. Childs and N. Wiebe. Product formulas for exponentials of commutators. \emph{J. Math. Phys.} 54 (2013), 062202. \arx{1211.4945}.
+\bibitem{JK} F. Jean and P.-V. Koseleff. Elementary approximation of exponentials of Lie polynomials. In \emph{Applied Algebra, Algebraic Algorithms and Error-Correcting Codes}, Springer, 1997. \doi{10.1007/3-540-63163-1_14}. \href{https://perso.ensta-paris.fr/~fjean/aaecc_jea97.pdf}{Author manuscript}.
+\bibitem{Suss} H. J. Sussmann. Orbits of families of vector fields and integrability of distributions. \emph{Trans. Amer. Math. Soc.} 180 (1973), 171--188. \doi{10.1090/S0002-9947-1973-0321133-2}.
+\bibitem{Jean} F. Jean. \emph{Control of Nonholonomic Systems: From Sub-Riemannian Geometry to Motion Planning}. Springer, 2014. \doi{10.1007/978-3-319-08690-3}.
+\bibitem{JM} A. Bravo-Doddoli and R. Montgomery. Geodesics in jet space. \emph{Regular and Chaotic Dynamics} 27 (2022), 151--182. \doi{10.1134/S1560354722020034}.
+\bibitem{BBLS} D. Barilari, U. Boscain, E. Le Donne and M. Sigalotti. Sub-Finsler structures from the time-optimal control viewpoint for some nilpotent distributions. Preprint, 2015. \arx{1506.04339}.
+\bibitem{Studden} W. J. Studden. Optimal designs on Tchebycheff points. \emph{Ann. Math. Statist.} 39 (1968), 1435--1447. \doi{10.1214/aoms/1177698123}.
+\bibitem{Trefethen} J.-P. Berrut and L. N. Trefethen. Barycentric Lagrange interpolation. \emph{SIAM Rev.} 46 (2004), 501--517. \doi{10.1137/S0036144502417715}.
+\bibitem{Reut} C. Reutenauer. \emph{Free Lie Algebras}. Oxford University Press, 1993. \href{https://academic.oup.com/book/53911}{Publisher record}.
+\bibitem{CM} F. Casas and A. Murua. An efficient algorithm for computing the Baker--Campbell--Hausdorff series and some of its applications. \emph{J. Math. Phys.} 50 (2009), 033513. \doi{10.1063/1.3078418}.
+\bibitem{Hof} H. Hofstätter. Smallest common denominators for the homogeneous components of the Baker--Campbell--Hausdorff series. Preprint, 2020. \arx{2012.03818}.
+\bibitem{Higham} N. J. Higham. \emph{Functions of Matrices: Theory and Computation}. SIAM, 2008. \doi{10.1137/1.9780898717778}.
+\bibitem{VV} A. Van-Brunt and M. Visser. Special-case closed form of the Baker--Campbell--Hausdorff formula. \emph{J. Phys. A} 48 (2015), 225207. \doi{10.1088/1751-8113/48/22/225207}.
+\bibitem{Split} S. Blanes, F. Casas and A. Murua. Splitting methods for differential equations. \emph{Acta Numerica} 33 (2024), 1--161. \doi{10.1017/S0962492923000077}.
+\bibitem{McL} R. I. McLachlan. Composition methods in the presence of small parameters. \emph{BIT} 35 (1995), 258--268. \href{https://www.massey.ac.nz/~rmclachl/bit95.pdf}{Author copy}.
+\bibitem{Mag} S. Blanes, F. Casas, J. A. Oteo and J. Ros. The Magnus expansion and some of its applications. \emph{Physics Reports} 470 (2009), 151--238. \arx{0810.5488}.
+\bibitem{Random} A. M. Childs, A. Ostrander and Y. Su. Faster quantum simulation by randomization. \emph{Quantum} 3 (2019), 182. \doi{10.22331/q-2019-09-02-182}.
+\bibitem{EK} S. N. Ethier and T. G. Kurtz. \emph{Markov Processes: Characterization and Convergence}. Wiley, 1986. \doi{10.1002/9780470316658}.
+\bibitem{FO} P. Friz and H. Oberhauser. Rough path limits of the Wong--Zakai type with a modified drift term. \emph{J. Funct. Anal.} 256 (2009), 3236--3256. \doi{10.1016/j.jfa.2009.02.010}.
+\bibitem{Hairer} M. Hairer. On Malliavin's proof of Hörmander's theorem. 2011. \arx{1103.1998}.
+\bibitem{FH} P. K. Friz and M. Hairer. \emph{A Course on Rough Paths}. 2nd ed., Springer, 2020. \doi{10.1007/978-3-030-41556-3}.
+\bibitem{Coste} M. Coste. \emph{An Introduction to Semialgebraic Geometry}. Lecture notes. \href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{Author copy}.
+\end{thebibliography}
+
+\end{document}

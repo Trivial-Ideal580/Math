@@ -9,18 +9,19 @@
 | 方向 | 目录 | 内容 | 验证状态 |
 |---|---|---|---|
 | 有限循环群上的非局部分离约束变分问题 | [cyclic-separation](cyclic-separation/) | 中英文论文（30 个编号结果、各 25 页）、Lean 4 局部命题审计、精确有理区间证书、小实例数值核验 | 论文证明完整；Lean 内核检验 21 条局部结论、4 条一般命题仅登记；证书与 CI 通过 |
+| 向量场流的非交换性与 Lie 代数结构 | [flow-research](flow-research/) | 中英文论文（16 / 19 页）、独立审查报告（5 页）、精确 BCH 与矩证书、随机分裂实验、Lean 审计源码 | 论文证明完整；精确 Python 检查通过；Lean 审计待内核验证 |
 
 ## 仓库结构
 
-每个成果遵循同一布局：
+每个成果大体遵循同一布局，细节以各目录 README 为准：
 
 ```
 <project>/
 ├── README.md          项目做了什么、取得了什么成果、如何复现
-├── paper/             论文 PDF 与 LaTeX 源码
+├── paper/ 或根目录     论文 PDF 与 LaTeX 源码
 ├── lean/              可选：Lean 形式化工程
-├── scripts/           证书、检查与数值脚本
-├── audit/             覆盖表、验证报告、运行日志
+├── scripts/ 或 code/  证书、检查与数值脚本
+├── audit/ 或根目录     验证报告、覆盖表与日志
 └── SHA256SUMS         目录内全部文件的校验和
 ```
 
@@ -41,8 +42,11 @@
 
 根目录的 [`verify.yml`](.github/workflows/verify.yml) 在每次推送和拉取请求时运行：
 
-- `certificate`：校验 `SHA256SUMS`，运行区间证书与源检查；
-- `lean`：构建 Lean 工程并检查公理依赖。
+- `certificate`：校验 `cyclic-separation` 的 `SHA256SUMS`，运行区间证书与源检查；
+- `flow-checks`：校验 `flow-research` 的 `SHA256SUMS`，运行六阶 BCH 与符号检查；
+- `lean`：构建 `cyclic-separation` 的 Lean 工程并检查公理依赖。
+
+`flow-research` 的 Lean 审计源码随包提供，尚未接入 CI。
 
 新增成果时，在同一个工作流中增加对应作业，并把工作目录指向该成果的子目录。
 

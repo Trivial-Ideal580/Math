@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,geometry,tikz,hyperref}
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm}
+\newfontfamily\cjk{Noto Serif CJK SC}
+\setmainfont[ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=0.13}]{Noto Serif CJK SC}
+\definecolor{ink}{HTML}{163D50}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{2pt}
+\linespread{1.10}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{corollary}[theorem]{推论}
+\setcounter{tocdepth}{1}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.12em
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\begin{document}
+\begin{center}{\LARGE\bfseries\color{ink} 数学证明审查与原创性核查报告}\par
+\medskip{\large 向量场流, 高阶交换子与随机有效动力学}\end{center}
+\section{审查对象与证据等级}
+本报告独立于论文正文给出复算路线, 由本项目撰写者完成, 尚无外部审稿人签署. A 指有解析证明, 可使用明确引用的标准定理. B 指有严格界的有限计算证书, 此处采用精确算术, 舍入误差为零. C 指可复现的浮点实验. D 指尚未证明的猜想, 本版未保留 D 类条目, E 是项目边界. 证明状态与是否首创是两条不同的判断轴.
+\begin{center}\small
+\begin{tabular}{p{.08\linewidth}p{.48\linewidth}p{.32\linewidth}}
+\toprule 类别 & 可核查的对象 & 核查方式\\\midrule
+A & 双时间传播因子, 极限反推, 正则性反例 & 一维仿射流直接取等\\
+A & 纯中心位移, 最少段数, 时间和固定时长能量 & 矩问题对偶界及显式脉冲\\
+A & 有界 Lipschitz 刚性指数与端点方差缺口 & 节点扰动与显式耦合\\
+A & 自由三阶层的六段与八段完整分类 & 循环合并与两个三阶矩积分\\
+A & 任意流词的单点接触判据 & 向左移括号及反向递归回路\\
+A & 剪切族最优阶段, 随机排序方差, 中心极限 & Gaussian 求积, 梯形求积及独立和\\
+A & 环面确切逆回路弱极限和终点弱误差 & 中心差分恒等式, 停时矩界\\
+B & BCH 至六阶的 $126$ 个字坐标与 $23$ 个基坐标 & 有理字运算, 独立链矩阵\\
+B & $k=4$ 内部节点扰动的缺口恒等式 & 有理函数精确化简\\
+C & 矩阵误差常数, $20000$ 路径抽样均方根 & 固定种子, 保留结果表\\
+A & 固定 $k$ 的 BL 首项常数存在且为实代数数 & 有限原子化与实量词消去\\
+E & 自由代数的全体最短词, 完整喷射模空间及长时随机最优设计 & 超出本文定理的覆盖范围\\
+\bottomrule\end{tabular}\end{center}
+\section{独立复算与反例检查}
+\paragraph{一维场直接复算传播因子.}
+设 $X(x)=L_X x+c,Y(x)=L_Y x+d$. 直接积分出 $P_s(x)=e^{L_Xs}x+cE_{L_X}(s)$, $Q_t$ 同理. 相减给出 $(L_Yc-L_Xd)E_{L_X}(s)E_{L_Y}(t)$ (取 $Q_tP_s-P_sQ_t$). 该检验无需使用论文的双积分. 两个导数界皆为零时括号必为零, 无从在该退化类辨认最优常数. 对给定绝对时间可改变场的符号. 单点逆推用的是趋零的非退化时间对. 圆周转过整圈就是固定时间失去信息的实例.
+\paragraph{从最少点数重新求脉冲.}
+若恰有 $k+1$ 个有效高度 $x_i$, 闭合约束矩阵为 $k$ 行的 Vandermonde 矩阵. 其核向量由余子式计算, 正比于 $b_i=\frac{1}{\prod_{j\ne i}(x_i-x_j)}$. 插值首系数公式给 $\sum b_i x_i^k=1$. 因此固定节点时单位竖直预算的最大最高矩为 $\frac{1}{\sum |b_i|}$. 将任一首一多项式代入 $\sum b_i p(x_i)=1$ 又得 $\frac{1}{\sum|b_i|}\le\|p\|_\infty$. 取首一 Chebyshev 多项式恢复正文上界; 在极值节点逐项同号, 上界取等. 这条复算路线从最短回路出发. 正文对可积控制的上界覆盖无限次切换, 因此有限回路给出的最优值也是全类最优值.
+\paragraph{低维归一化.}
+$k=1$ 时预算上界为 $\frac{VH}{4}$, 等时间最优水平和竖直预算各为 $\frac{T}{2}$, 最大面积为 $\frac{T^2}{16}$. $k=2$ 时为 $\frac{VH^2}{64}$, 高度 $0,1,2$ 的脉冲 $1,-2,1$ 给出 $H=V=4$ 和 $z_2=1$. 这里 $\dot z_2=\frac{x^2}{2}v$. 去掉阶乘会使时间常数改变.
+\paragraph{近等号指数的第二条证书.}
+取 $k=4$, 五个节点为 $-1,-\frac{\sqrt2}{2},h,\frac{\sqrt2}{2},1$, 且 $|h|$ 足够小. 令 $b_i$ 为重心权重并以绝对值之和归一化. 共同符号取最高矩为正. 化简得到
+\[
+ b_{\rm mid}=\frac{1}{4(1-h^2)},\qquad 1-8\sum_i b_i x_i^4=2h^2 .
+\]
+测试 $f(x)=\min(1,\operatorname{dist}(x,S))$ 的差为 $\frac{|h|}{4(1-h^2)}$. 因而任意 $\alpha>\frac{1}{2}$ 的 $\delta^\alpha$ 上界在此已不成立. 程序在代数数系数的有理函数域中精确验证两式; 正文以 $T_k$ 内部极值的二阶导数推广到每个 $k\ge2$. 对 $k=1$ 没有内部节点, 直接将正负质量运输到相应端点, 测试 $f=x$ 又给下界, 距离正好为 $\delta$. 原子平移的总变差差不会随位移趋零, 因而不能随意替换 BL 范数.
+\paragraph{扩散预算的复算.}
+在纯中心模型中同一回路从任意中心位置出发的增量相同. 归一化中心坐标就是有界随机游走. 若标准化终点为 $U\in[-1,1]$, 均值为 $m$, 则 $1-m^2-\operatorname{Var}U=\mathbb E(1-U^2)$. 给定 $u$ 抛一枚均值 $u$ 的符号硬币, 到两端点的平均运输费用为 $1-u^2$. $U=0$ 同时证明运输常数不能小于 $1$. 对不同非中心方向没有可加性, 正文另用生成元法.
+\paragraph{扩散时间尺度的脆弱点.}
+若把 $F_\pm(x)=x\pm a+a\varepsilon$ 当作方向相反的两步, 在 $\Delta=a^2,\ a=\varepsilon^r$ 下, 条件平均速度为 $\varepsilon^{1-r}$. 反向步须是严格逆或另有足够强的抵消条件. 单步 $O(a\varepsilon)$ 不能直接按绝对值累加 $a^{-2}$ 次. 证明在除以 $a^2$ 前使用 $U^{-1}(U-I)^2$. 停时二阶矩界控制紧性, 唯一鞅问题辨识极限, 半群求和只给固定时间测试函数误差. 最佳速度或路径强耦合均未从此得出.
+\paragraph{自由三阶与商三阶的区别.}
+六段闭合零面积词的三个横坐标可写成 $0,a,b$, 三个竖直脉冲正比于 $b-a,-b,a$. 对 $XXY,YYX$ 逐段取字系数, 其比由脉冲比例决定, 二者必同时非零. 首尾同轴的七段词可以循环合并, 共轭对三阶首项无影响. 对八段词分别检查两个矩形的 $XXY,YYX$ 系数给 $(1,0)$. Jean 与 Koseleff 的工作直接涉及有限因子上界及某些短词求解 \cite{JK}. 此处只对特定固定实系数, 无低阶项的自由三阶问题作最小性断言.
+\paragraph{接触判据的量词.}
+喷射指每个固定流词在其各段时间零点的多元导数. 逆向使用递归构造的一整族回路. 只观察一个矩形的一条对角参数线未必看到所有 Lie 字, 更不能由单点数据恢复邻近初值上的场. 光滑平坦函数与解析横向因子给出两种不同的反例.
+\paragraph{BCH 独立链矩阵.}
+固定长度为 $n$ 的字 $w$. 在一条 $n+1$ 点的链上, 按 $w$ 的第 $i$ 个字母把矩阵元 $E_{i,i+1}$ 放入矩阵 $A$ 或 $B$. 长度 $n$ 的乘积在 $(1,n+1)$ 处只有正确的字才为 $1$, 其余为零. 因而比较 $\log(e^Ae^B)$ 和 Lyndon 表作用于这对矩阵的对应元素, 对所有字遍历, 能捕捉任一该阶字系数的符号或分母错误. 严格上三角使指数和对数均为有限和. \texttt{review\_checks.py} 与主生成脚本无导入关系, 已核对六阶以内全部 $126$ 个字.
+\section{文献查新与原创边界}
+检索包括期刊和出版社页面, 大学作者稿库及 arXiv. 分别按对象, 方法和近义模型检索, 包括 model filiform, jet space, sub-Finsler central displacement, Chebyshev signed moments, optimal designs, minimal numerical differentiation, higher flow commutator, random order splitting, Wong--Zakai modified drift. 未进行 MathSciNet 或 zbMATH 的穷尽式引文追踪.
+\begin{center}\small
+\begin{tabular}{p{.30\linewidth}p{.59\linewidth}}\toprule
+已查资料 & 与本文的重合及边界\\\midrule
+Mauhart--Michor; Rampazzo--Sussmann; Rigoni 等 \cite{MM,RS,RST}
+& 高阶流词主项及非光滑交换性已有直接工作. 本文用仿射场检验常数, 不主张交换子估计首创.\\
+Casas--Murua; Reutenauer; Hofstätter \cite{CM,Reut,Hof}
+& 规范基, 高阶 BCH 与分母均有专门文献. 六阶表属审计数据.\\
+Bravo-Doddoli--Montgomery; Barilari 等 \cite{JM,BBLS}
+& Jet 群与低维次 Finsler 时间最优已有研究. 接近的定理须对齐控制范数, 中心端点及段数条件.\\
+Studden; Berrut--Trefethen \cite{Studden,Trefethen}
+& Chebyshev 支持与重心权重有经典来源. 本文将其用于净脉冲, 稳定性同时利用消矩与插值.\\
+McLachlan; Blanes 等 \cite{McL,Split,Mag}
+& 分裂, Gaussian 求积及 Magnus 对数已有成熟理论. 本文剪切族最优阶直接化为求积.\\
+Childs 等; Friz--Oberhauser; Friz--Hairer \cite{Random,FO,FH}
+& 排序平均和高阶面积异常已有研究. 本文指定独立硬币, 确切逆回路和闭合预算.\\
+\bottomrule\end{tabular}\end{center}
+Davydov 与 Schaback 研究满足多项式精确性并最小化权重半范数的微分公式. 其固定节点问题与上面的矩阵核复算直接相关. \href{https://num.math.uni-goettingen.de/schaback/research/papers/MNDF.pdf}{作者稿: Minimal Numerical Differentiation Formulas}.
+最值得进一步查新的主线是模型 filiform 群指定生成元的 $\ell^1$ 时间预算, 任意层纯中心距离及最少段数, 加上 BL 缺口指数和最大扩散率的刚性. 已查文献中未确认有资料逐项给出整个组合. 这不足以确立其优先权. 首一多项式的等振性, 方差上界和随机游走中心极限均不宜单独作为投稿的新意.
+\section{未决问题和形式化状态}\label{limits}
+\textbf{A 类补充.} 正文已证明最坏近等号距离有严格为正的代数首项常数 $\beta_k$. 固定测试函数后, 须同时保留 $k$ 个低次矩, 一个 $T_k$ 矩和一个测试值, 故凸几何的原子数上界为 $k+3$. 再把测试函数在有限个位置上的值作为变量, 两点 Lipschitz 约束充要, 所得联合优化为紧半代数问题. 仅有平方根上下界不足以自动排除振荡, 消去定理及一维半代数集有限分支性补足了这一步. 消去得出的系数域是实代数数域. 尚待计算 $\beta_k$ 的显式表达及其随 $k$ 的渐近增长. 
+\par\textbf{E1.} 若保留含多个 $Y$ 的自由括号, 同一脉冲词同时激发其他层. 特定自由 Lie 单项式的最少段数及误差消除仍待研究.
+\par\textbf{E2.} 单点定理给出有限个消失判据, 不能由它确定微分同胚作用下的完整喷射分类, 也不能由局部整直得到全局近交换逼近.
+\par\textbf{E3.} 分裂的自适应策略, 一般受限阶段数的最优概率分布, 相关随机切换或无限时间下的 Lyapunov 指数未解决. 最优弱收敛速度依赖模型与测试函数.
+\par\textbf{形式化.} 项目提供 Lean 4.19.0 与 mathlib v4.19.0 的版本声明, 以及矩形回路, 任意有限权重的对偶上界, 二次 Chebyshev 证书, 三点消矩和两点中心律的源代码. 本地未找到 Lean, Lake 或可用工具链, 本次未经 Lean 内核检查. 代码无 \texttt{sorry} 或附加公理. 全阶插值刚性, 完整 ODE 和随机极限未被形式化. 精确 Python 检查与 Lean 检查分别记载.
+\par\textbf{材料边界.} 未收到带星号的原始讲义. 本文的随机模型均有独立定义, 没有将任何结论归于讲义作者.
+
+\begin{thebibliography}{99}
+\bibitem{Lee} J. M. Lee. \emph{Introduction to Smooth Manifolds}. 2nd ed., Springer, 2013. \doi{10.1007/978-1-4419-9982-5}.
+\bibitem{RS} F. Rampazzo and H. J. Sussmann. Commutators of flow maps of nonsmooth vector fields. \emph{J. Differential Equations} 232 (2007), 134--175. \doi{10.1016/j.jde.2006.04.016}.
+\bibitem{RST} C. Rigoni, E. Stepanov and D. Trevisan. Lie brackets of nonsmooth vector fields and commutation of their flows. \emph{J. London Math. Soc.} 106 (2022), 1232--1256. \doi{10.1112/jlms.12597}. \arx{2011.07351}.
+\bibitem{MM} M. Mauhart and P. W. Michor. Commutators of flows and fields. \emph{Arch. Math. (Brno)} 28 (1992), 229--236. \arx{math/9204221}.
+\bibitem{CW} A. M. Childs and N. Wiebe. Product formulas for exponentials of commutators. \emph{J. Math. Phys.} 54 (2013), 062202. \arx{1211.4945}.
+\bibitem{JK} F. Jean and P.-V. Koseleff. Elementary approximation of exponentials of Lie polynomials. In \emph{Applied Algebra, Algebraic Algorithms and Error-Correcting Codes}, Springer, 1997. \doi{10.1007/3-540-63163-1_14}. \href{https://perso.ensta-paris.fr/~fjean/aaecc_jea97.pdf}{Author manuscript}.
+\bibitem{Suss} H. J. Sussmann. Orbits of families of vector fields and integrability of distributions. \emph{Trans. Amer. Math. Soc.} 180 (1973), 171--188. \doi{10.1090/S0002-9947-1973-0321133-2}.
+\bibitem{Jean} F. Jean. \emph{Control of Nonholonomic Systems: From Sub-Riemannian Geometry to Motion Planning}. Springer, 2014. \doi{10.1007/978-3-319-08690-3}.
+\bibitem{JM} A. Bravo-Doddoli and R. Montgomery. Geodesics in jet space. \emph{Regular and Chaotic Dynamics} 27 (2022), 151--182. \doi{10.1134/S1560354722020034}.
+\bibitem{BBLS} D. Barilari, U. Boscain, E. Le Donne and M. Sigalotti. Sub-Finsler structures from the time-optimal control viewpoint for some nilpotent distributions. Preprint, 2015. \arx{1506.04339}.
+\bibitem{Studden} W. J. Studden. Optimal designs on Tchebycheff points. \emph{Ann. Math. Statist.} 39 (1968), 1435--1447. \doi{10.1214/aoms/1177698123}.
+\bibitem{Trefethen} J.-P. Berrut and L. N. Trefethen. Barycentric Lagrange interpolation. \emph{SIAM Rev.} 46 (2004), 501--517. \doi{10.1137/S0036144502417715}.
+\bibitem{Reut} C. Reutenauer. \emph{Free Lie Algebras}. Oxford University Press, 1993. \href{https://academic.oup.com/book/53911}{Publisher record}.
+\bibitem{CM} F. Casas and A. Murua. An efficient algorithm for computing the Baker--Campbell--Hausdorff series and some of its applications. \emph{J. Math. Phys.} 50 (2009), 033513. \doi{10.1063/1.3078418}.
+\bibitem{Hof} H. Hofstätter. Smallest common denominators for the homogeneous components of the Baker--Campbell--Hausdorff series. Preprint, 2020. \arx{2012.03818}.
+\bibitem{Higham} N. J. Higham. \emph{Functions of Matrices: Theory and Computation}. SIAM, 2008. \doi{10.1137/1.9780898717778}.
+\bibitem{VV} A. Van-Brunt and M. Visser. Special-case closed form of the Baker--Campbell--Hausdorff formula. \emph{J. Phys. A} 48 (2015), 225207. \doi{10.1088/1751-8113/48/22/225207}.
+\bibitem{Split} S. Blanes, F. Casas and A. Murua. Splitting methods for differential equations. \emph{Acta Numerica} 33 (2024), 1--161. \doi{10.1017/S0962492923000077}.
+\bibitem{McL} R. I. McLachlan. Composition methods in the presence of small parameters. \emph{BIT} 35 (1995), 258--268. \href{https://www.massey.ac.nz/~rmclachl/bit95.pdf}{Author copy}.
+\bibitem{Mag} S. Blanes, F. Casas, J. A. Oteo and J. Ros. The Magnus expansion and some of its applications. \emph{Physics Reports} 470 (2009), 151--238. \arx{0810.5488}.
+\bibitem{Random} A. M. Childs, A. Ostrander and Y. Su. Faster quantum simulation by randomization. \emph{Quantum} 3 (2019), 182. \doi{10.22331/q-2019-09-02-182}.
+\bibitem{EK} S. N. Ethier and T. G. Kurtz. \emph{Markov Processes: Characterization and Convergence}. Wiley, 1986. \doi{10.1002/9780470316658}.
+\bibitem{FO} P. Friz and H. Oberhauser. Rough path limits of the Wong--Zakai type with a modified drift term. \emph{J. Funct. Anal.} 256 (2009), 3236--3256. \doi{10.1016/j.jfa.2009.02.010}.
+\bibitem{Hairer} M. Hairer. On Malliavin's proof of Hörmander's theorem. 2011. \arx{1103.1998}.
+\bibitem{FH} P. K. Friz and M. Hairer. \emph{A Course on Rough Paths}. 2nd ed., Springer, 2020. \doi{10.1007/978-3-030-41556-3}.
+\end{thebibliography}
+
+
+\end{document}

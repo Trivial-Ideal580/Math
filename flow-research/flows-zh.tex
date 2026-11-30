@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,geometry,tikz,hyperref}
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm}
+\newfontfamily\cjk{Noto Serif CJK SC}
+\setmainfont[ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=0.13}]{Noto Serif CJK SC}
+\definecolor{ink}{HTML}{163D50}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{2pt}
+\linespread{1.10}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{corollary}[theorem]{推论}
+\setcounter{tocdepth}{1}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.12em
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\begin{document}
+\begin{center}{\LARGE\bfseries\color{ink}向量场流的非交换性与 Lie 代数结构\par}\vspace{7pt}{\large 高阶交换子, BCH 展开及随机有效动力学\par}\end{center}
+\smallskip\noindent{\cjk\bfseries 摘要}\quad{\cjk\XeTeXlinebreaklocale "zh" 对局部流给出由两个导数界决定的尖锐传播因子. 在一族任意幂零步数的模型 filiform 控制系统上, 将纯中心位移表示为低次矩消失的有符号测度的最高矩, 求出总时间, 最少脉冲数及最大方差率的精确值. 在双生成元自由三阶层中, 双坐标非零时最少六段, 纯坐标方向最少八段. 证明归一化近最优脉冲测度向 Chebyshev 极值分布的有界 Lipschitz 距离受缺口平方根控制, 并证明对每个 $k\ge2$ 指数尖锐. 在紧环面上给出确切逆回路的扩散逼近, 在剪切族中计算随机排序误差的方差和中心极限. 两种精确算法核对六阶 BCH 系数.\par}
+\smallskip\noindent{\cjk\textbf{关键词}\quad 局部流, 交换子, Chebyshev 多项式, 最优控制, 随机分裂.}\par
+\tableofcontents\clearpage
+\section{引言与问题的选择}
+一次交换运动所留下的位移有三个不同的量级问题. 第一个问题固定两个时间, 比较两种次序的终点. 第二个问题固定可支配的总时间, 要求所有较低层位移严格归零, 尽量放大一个指定方向. 第三个问题固定宏观观测时间, 比较大量随机微回路的累积. 本文分别用变分方程, 有符号矩与 Markov 算子处理这三个问题.
+
+非光滑流的交换性与高阶流括号已有系统理论 \cite{RS,RST,MM}. 高阶乘积公式有通用递推 \cite{CW}. 我们把最优实现限制于一个明确的商代数, 在此允许对任意阶数给出尖锐常数. Jet 空间的次黎曼测地线 \cite{JM} 和若干低维次 Finsler 时间最优问题 \cite{BBLS} 是相关几何背景. Chebyshev 支持点及其权重与最优设计及重心插值直接相关 \cite{Studden,Trefethen}. 本文的查新线索是把低阶闭合, 最少脉冲, 近等号刚性及随机扩散预算放在同一个模型中.
+
+\section{从常微分方程到局部交换性}
+流形是局部能用 $\mathbb R^d$ 的开集作坐标, 且坐标变换光滑的空间 (本文还要求 Hausdorff 及第二可数). 切向量是沿过点曲线对函数求导的算子. 一组光滑变化的切向量构成向量场. 在开集上, 若 $X=(X^1,\dots,X^d)$, 则 $Xf=\sum_i X^i\partial_i f$. 它满足 Leibniz 法则. 反之, 对点导子 $D$, 写 $f(q)-f(p)=\sum_i(q^i-p^i)g_i(q)$, 其中 $g_i(p)=\partial_i f(p)$ (沿线段积分). 乘积法则给出 $Df=\sum_iDq^i\,\partial_i f(p)$. 用截断函数局部化即可把证明移到坐标卡.
+
+给定 $\dot q=X(q), q(0)=p$, 对足够短的区间, 积分映射 $u\mapsto p+\int_0^\cdot X(u(v))\,dv$ 在闭球内保持且为压缩, 因而有唯一解. 拼接所有延拓得到最大时间区间 $I_p$. 记解为 $P_t p=\Phi_X^t(p)$. 唯一性给出 $P_{s+t}=P_s P_t$ 于可拼接的区间, $P_{-t}=P_t^{-1}$ 于对应像上. 差商满足积分型变分方程, 由 Gronwall 不等式收敛到 $\dot J=DX(P_t p)J,\ J(0)=I$. 迭代微分给出与向量场相应阶的光滑依赖. 完备意指每个 $I_p=\mathbb R$; 紧致无边界流形上的光滑场完备, 因有限坐标覆盖给出一致延拓时间. 反例 $\dot x=x^2$ 的解为 $\frac{p}{1-tp}$.
+
+\begin{equation}\label{convention}
+P_t^* f=f\circ P_t,\quad (FG)^*=G^*F^*,\quad
+[X,Y]f=X(Yf)-Y(Xf),\quad [X,Y]=DY\,X-DX\,Y .
+\end{equation}
+最后一式由二阶偏导对称消去得到. 两个导子的交换子仍为导子, 展开三个双重交换子后每个三次单词成对抵消, 得 Jacobi 恒等式. 双线性和反对称性直接来自乘法. 微分同胚 $F$ 推前 $X$ 为 $F_*X(Fp)=DF_pX(p)$, 拉回为 $F^*X=(F^{-1})_*X$. 推前在函数上的作用是导子的共轭, 故与括号交换. 解算子满足 $\partial_t P_t^* f=P_t^*Xf$. 因而 $\exp(tX)$ 对点表示解流, 对函数表示拉回的一参数群, 其在零点的形式 Taylor 系数为 $\frac{X^j}{j!}$. 光滑函数在零点可以平坦, 不能由其 Taylor 级数恢复. 有限维 Lie 群是乘法及取逆光滑的流形, 其指数是左不变场从单位元出发的时间一终点.
+
+\begin{theorem}[交换的定义域]\label{commute}
+在开集上, $C^1$ 场的括号恒零当且仅当每一点附近两流对充分小的两参数交换. 完备且括号处处为零时对一切实参数交换. 若两场切于嵌入子流形, 括号沿子流形为零给出限制流的局部交换.
+\end{theorem}
+\begin{proof}
+微分链式法则与变分方程给出
+$\partial_t(P_t^*Y)=P_t^*[X,Y]$. 括号为零使 $DP_tY=Y\circ P_t$, 故 $P_t Q_s p$ 与 $Q_s P_t p$ 解同一初值问题, 其中 $Q_s=\Phi_Y^s$. 逆向对交换式先对 $s$ 后对 $t$ 在零点求导. 局部证明要求整块参数矩形的中间轨道位于定义域. 完备时矩形任意, 切于子流形时可在子流形上重复论证. 
+\end{proof}
+非完备时仅检查矩形两个终点可能失效. 在穿孔平面的万有覆盖上提升两个平移坐标场, 其括号为零. 绕原点的矩形的两条折线均可提升, 但终点相差一次绕行. 即使定义域问题完全消失, 单点条件也很弱. 取 $X=\partial_x,Y=f(x)\partial_y$, 矩形回路给出 $(0,t(f(s)-f(0)))$ 的位移. 若 $f=x^m,\ m\ge2$, 原点括号为零且首项为 $ts^m$. 对 $f(0)=0,\ f(x)=e^{-\frac{1}{x^2}}$ ($x\ne0$), 所有混合括号的喷射在原点为零, 任意小的非退化矩形仍不闭合. 即使解析, 单条轨道也无法辨别横向变化, 如 $X=\partial_x,Y=xy\partial_x$, 沿 $y=0$ 的流交换, 邻域内括号为 $y\partial_x$.
+
+\section{双向估计与最优传播因子}
+\begin{equation}\label{phi}
+E_L(a)=\int_0^a e^{Lu}\,du,\qquad
+D=\sup_{p\in K}|Q_tP_s p-P_s Q_t p|,\qquad C=Q_{-t}P_{-s}Q_tP_s .
+\end{equation}
+\begin{theorem}\label{sharpflow}
+设 $K\Subset U\subset\mathbb R^d$. 在包含下述全部中间轨道的凸域内, $X,Y$ 为 $C^1$, 导数算子范数界分别为 $L_X,L_Y$, 括号 $B=[X,Y]$ 的上界为 $M$. 则
+\begin{equation}\label{finite}
+D\le M E_{L_X}(|s|)E_{L_Y}(|t|).
+\end{equation}
+该系数对每一对非负导数界都最优, 两界皆为零时仅有平凡括号. 当 $s,t\to0$ 且 $st\ne0$, $\frac{D}{|st|}\to\|B\|_{C^0(K)}$. 若两场局部 $C^{1,1}$ (一阶导数 Lipschitz), 则紧集上一致有 $C(p)=p+st B(p)+O(|st|(|s|+|t|))$.
+
+\end{theorem}
+\begin{proof}
+先令 $s,t\ge0$. 记 $J_a=DP_a$,
+$H_a(q)=Y(P_aq)-J_a(q)Y(q)$. 对 $a$ 微分得 $\dot H=DX(P_a q)H+B(P_aq), H_0=0$. 变参数公式给出
+\[
+H_s(q)=\int_0^s DP_{s-a}(P_a q)\,B(P_a q)\,da .
+\]
+置 $q=Q_b p$. 对 $b\mapsto Q_{t-b}P_s Q_b p$ 求导得 $-DQ_{t-b}(P_s q)H_s(q)$. 积分给出 $Q_tP_s-P_s Q_t$ 等于双重积分, 核为依次作用于 $B(P_aQ_b p)$ 的上述两个流导数. 由 $\|DP_v\|\le e^{L_X|v|}$ 即得式 \eqref{finite}. 负时间时更换场的符号. 在实线上取 $X(x)=L_X x+c,Y(x)=L_Y x+d$, 则 $B=L_Yc-L_Xd$ 为常数, 两个传播因子均取等号, 可使 $|B|=M$.
+
+在一致的紧管上设两场速度至多 $V$, $B$ 的连续模为 $\omega$. 记 $\rho=|s|+|t|,\ l=\max(L_X,L_Y)$. 双积分除以 $st$ 后与 $B(p)$ 的差至多 $e^{l\rho}\omega(V\rho)+(e^{l\rho}-1)M$. 这是有限尺度下的反向估计, 也证明极限. 对两个终点施加 $(P_sQ_t)^{-1}$, 其导数与恒等之差至多 $e^{l\rho}-1$, 在二者间的线段上积分即得回路公式 (缩短时间使逆映射在该线段上有定义). 若 $B$ 为 Lipschitz, 代入 $\omega(u)\le L_Bu$. $C^{1,1}$ 确保这一点, 例如 $L_B\le V(\operatorname{Lip}DX+\operatorname{Lip}DY)+2L_XL_Y$.
+
+\end{proof}
+若 $f(x)=|x|^{1+\alpha}$, $0<\alpha<1$, 剪切例的余项恰为 $t|s|^{1+\alpha}$. 取 $s=t\downarrow0$ 可见 $C^{1,\alpha}$ 类不能统一保证三阶误差. $C^{1,1}$ 只是充分条件, 个别较粗糙的场仍可能完全交换. 对 $C^{m+2}$ 场在紧管上对双积分求至 $m$ 次空间导数, 以变分方程估计流导数, 给出相同的 $C^m(K)$ 余项阶, 常数依赖管上 $C^{m+2}$ 界及时间窗. Lipschitz 场在不可微点未必有单值点态极限, 如 $f=|x|$. 几乎处处的括号或集合值括号给出不同意义的定理 \cite{RS,RST}.
+
+局部整直坐标中若 $X=\partial_1$, 在条带 $|x_1|\le a$ 以 $\bar Y(x_1,x')=Y(0,x')$ 替换 $Y$, 则 $[X,\bar Y]=0$ 且 $\|Y-\bar Y\|_\infty\le a\|[X,Y]\|_\infty$. 坐标畸变与零点使之无法直接给出全局修正定理.
+
+\section{低阶闭合约束下的最优高阶运动}\label{control}
+在 $\mathbb R^{k+2}$ 中使用坐标 $(x,z_0,\dots,z_k)$, $k\ge1$. 取以下多项式向量场和无漂移系统.
+\begin{equation}\label{jet}
+X=\partial_x,\quad Y=\sum_{j=0}^k\frac{x^j}{j!}\partial_{z_j},
+\qquad \dot q=u X+vY,\qquad q(0)=0 .
+\end{equation}
+沿 $X$ 移动改变下一次 $Y$ 脉冲的作用. 记 $\operatorname{ad}_X Z=[X,Z]$. 则 $\operatorname{ad}_X^iY$ 的系数是 $Y$ 的系数对 $x$ 的 $i$ 阶导数. 这些竖直场两两交换, $\operatorname{ad}_X^kY=\partial_{z_k}$ 为中心元 (与所有生成元交换). 长度指括号中生成元的总个数. 此模型保留一条长度 $k+1$ 的括号链, 消去含两个 $Y$ 的括号. 这是模型 filiform 代数的坐标实现. 定义 $H=\int|u|,\ V=\int|v|$, 积分均在 $[0,T]$ 上, 控制可积. 称 $x(T)=z_0(T)=\cdots=z_{k-1}(T)=0$ 为低阶闭合. 单轴脉冲为一段单独的 $X$ 或 $Y$ 流, 时间可正可负, 相邻同轴段先行合并.
+
+\begin{theorem}[位移, 时间与段数]\label{budget}
+所有低阶闭合轨道满足
+\begin{equation}\label{bound}
+ |z_k(T)|\le \frac{V H^k}{k!\,2^{3k-1}}.
+\end{equation}
+每对正预算均可取等. 任一非零纯中心位移至少需要 $2(k+1)$ 段单轴脉冲, 达到式 \eqref{bound} 的轨道可恰用这么多段. 在 $|u|+|v|\le1$ 下, 达到 $z_k=d$ 的最短时间为
+\begin{equation}\label{time}
+T_{\min}(d)=\left(\frac{k!\,2^{3k-1}(k+1)^{k+1}|d|}{k^k}\right)^{\frac{1}{k+1}} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+把有符号量 $v(t)\,dt$ 按 $x(t)$ 的取值合并为测度 $\mu$: 对连续 $g$, $\int g\,d\mu=\int_0^T g(x(t))v(t)\,dt$. 其总变差 $\|\mu\|_{\rm TV}$ 是所有分割上各块质量绝对值之和的上确界, 至多 $V$. 支持区间 $[a,b]$ 为 $x$ 的值域, 宽 $R=b-a\le \frac{H}{2}$, 因闭合曲线要往返两端. 由式 \eqref{jet}, 对 $j<k$ 有 $\int x^j d\mu=0$, 且 $k!z_k=\int x^k d\mu$.
+
+令 $T_k(\cos\theta)=\cos(k\theta)$. 由递推 $T_{k+1}=2xT_k-T_{k-1}$, $k\ge1$ 时首项系数为 $2^{k-1}$. 在 $R>0$ 时首一多项式
+\[
+ p(x)=\frac{R^k}{2^{2k-1}}\,T_k\left(\frac{2x-a-b}{R}\right)
+\]
+与 $x^k$ 的差是低次多项式. 故 $k!|z_k|\le V\|p\|_\infty$, 得式 \eqref{bound}; $R=0$ 时直接成立.
+取 $a=0,b=\frac{H}{2}$, 将 $c_i=\cos(\frac{i\pi}{k}),\ 0\le i\le k$, 仿射映到 $x_i\in[a,b]$. 归一化权重 $w_i=(-1)^i \frac{d_i}{k}$, 其中 $d_0=d_k=\frac{1}{2}$, 其余为 $1$. 对次数 $<k$ 的多项式 $g$, Lagrange 插值公式两端比较 $x^k$ 系数给出 $\sum_i \frac{g(c_i)}{\prod_{j\ne i}(c_i-c_j)}=0$. 分母倒数与 $w_i$ 成比例: 节点多项式与 $(x^2-1)T'_k(x)$ 成比例, 代入余弦公式在内部及端点求导, 得分母绝对值在端点为内部的二倍. 因此 $\sum|w_i|=1,\ \sum w_i T_k(c_i)=1$. 从零单调访问各节点, 在每点施加 $V w_i$ 的竖直脉冲, 再水平回零. 所有不等式同时取等, 改变竖直符号实现相反方向.
+
+反之, 若只有 $q\le k$ 个互异有效高度, $q$ 个最低矩构成可逆 Vandermonde 系统, 净脉冲均为零. 故至少有 $k+1$ 个竖直段. 在闭合的时间圆上, 任意两相继的不同有效高度之间必须有水平段. 把各次访问按圆周次序列出, 压缩相邻相同高度后, 环上高度变化次数至少为互异高度数. 故水平段也至少 $k+1$. 构造恰含 $k$ 次相邻节点移动与一次返程. 最后固定 $H+V=T$, 最大化 $(T-H)H^k$, 得 $H=\frac{kT}{k+1}$, 代入即得式 \eqref{time}. 允许同时运动仍服从同一测度上界, 单轴轨道以单位速度达到下界.
+
+\end{proof}
+等号强制 $R=\frac{H}{2},\|\mu\|_{\rm TV}=V$, 且绝对质量仅在 $|T_k|=1$ 处, 符号与 $T_k$ 的值一致或完全相反. 节点上的 $k$ 个低次矩的核为一维, 因此这些净质量由预算唯一确定. 在达到相同端点的轨迹之间, 此结论只分类净质量, 对称换序和拆分均可能改变参数化. 若固定时长 $T_0$ 而以 $\int_0^{T_0}(|u|+|v|)^2dt$ 定义能量, Cauchy--Schwarz 和匀速重参数给出最小值 $\frac{T_{\min}(d)^2}{T_0}$.
+
+\subsection{近等号的定量刚性}
+把区间归一化为 $[-1,1]$, 给测度选取使最高矩非负的方向并除以 $V$. 下面直接研究任意这样的有符号测度 $\nu$. 记 $S=\{c_0,\ldots,c_k\},\ \nu_*=\sum w_i\delta_{c_i}$. 定义有界 Lipschitz 对偶范数 $\|\sigma\|_{\rm BL}=\sup_{\|f\|_\infty\le1,\,\operatorname{Lip}(f)\le1}|\int f\,d\sigma|$.
+
+\begin{theorem}[刚性指数]\label{rigidity}
+若 $\|\nu\|_{\rm TV}\le1$, 低于 $k$ 次的矩均为零, $\delta=1-\int T_k\,d\nu\in[0,1]$, 则下式成立. $L_i$ 表示节点 $c_i$ 上的 Lagrange 基函数.
+
+\begin{equation}\label{stab}
+\|\nu-\nu_*\|_{\rm BL}\le\delta+
+\frac{\pi}{\sqrt{2}\,k}\left(1+\sum_{i=0}^k\|L'_i\|_\infty\right)\sqrt{\delta}.
+\end{equation}
+固定每个 $k\ge2$, 指数 $\frac{1}{2}$ 均最优. 对 $k=1$ 则有线性估计 $\|\nu-\nu_*\|_{\rm BL}\le \delta$.
+\end{theorem}
+\begin{proof}
+把 $\theta=\arccos x$ 舍入到最近的 $\frac{i\pi}{k}$, 再取余弦得 $\pi_S(x)$. 由 $1-\cos u\ge \frac{2u^2}{\pi^2}$ ($0\le u\le\frac{\pi}{2}$) 和余弦的 Lipschitz 性,
+\[
+\int |x-\pi_S(x)|^2\,d|\nu|(x)
+\le\frac{\pi^2}{2k^2}\int(1-|T_k|)\,d|\nu|
+\le\frac{\pi^2}{2k^2}\delta .
+\]
+对测试函数 $f$ 取插值 $I_k f=\sum_i f(c_i)L_i$. 对所有次数至多 $k$ 的 $p$, 消矩及最高次系数比较给出 $\int p\,d\nu=(1-\delta)\int p\,d\nu_*$. 函数 $f-I_k f$ 在节点为零, Lipschitz 常数至多 $1+\sum_i\|L_i'\|_\infty$. Cauchy--Schwarz 即得式 \eqref{stab}. 当 $k=1$ 时, 将 $\nu$ 写成 $\nu^+-\nu^-$, 二者质量同为 $m\le\frac{1}{2}$. 正质量送往 $+1$, 负质量送往 $-1$, 运输代价 $2m-\int x\,d\nu$, 补齐缺失质量的测试误差至多 $1-2m$, 合计至多 $\delta$, 取测试函数 $f(x)=x$ 又给出下界 $\delta$, 故实际恰为等号.
+
+对 $k\ge2$, 将一个内部节点 $c_j$ 移至 $c_j+h$, 取新节点的重心权重, 按总变差一及正方向归一化. 权重连续且保持原符号. 低次矩仍精确消失, $\delta=|w_j(h)|(1-(-1)^jT_k(c_j+h))=\Theta(h^2)$, 因 $T'_k(c_j)=0$ 且 $T''_k(c_j)\ne0$. 测试 $f(x)=\min(1,\operatorname{dist}(x,S))$ 给出下界 $|w_j(h)|\,|h|$. 任何大于 $\frac{1}{2}$ 的指数均矛盾.
+
+\end{proof}
+该测度界也控制物理预算的损失. 对 $\Delta=1-\frac{k!2^{3k-1}|z_k|}{VH^k}$, 最高矩之比是 $(\frac{2R}{H})^k(1-\delta)$. 故 $1-\frac{2R}{H}\le1-(1-\Delta)^{\frac{1}{k}}$ 且 $\delta\le\Delta$. 它不控制等待时间或回路的访问顺序.
+
+\section{形式 BCH, 自由 Lie 代数与矩阵}
+字母 $A,B$ 的自由结合代数以单词为基, 乘法是拼接. 按长度完备化意指允许各阶形式求和, 每个固定系数只需有限次运算. 令 $G=e^Ae^B$, $Z=\log G=\sum_{j\ge1}\frac{(-1)^{j+1}(G-1)^j}{j}$. 自由 Lie 代数是由字母和交换子生成的子代数, 它只满足由双线性, 反对称性及 Jacobi 推出的恒等式. 对线性项定义余乘法 $\Delta A=A\otimes1+1\otimes A$, $B$ 同理, 按乘法延拓. 这给出记录一个字如何分到两个张量因子的 Hopf 代数结构. 因不同张量因子交换, $\Delta G=G\otimes G$, 故 $\Delta Z=Z\otimes 1+1\otimes Z$. 自由张量代数的本原元定理 \cite{Reut} 表明满足此式的齐次元恰是 Lie 元. 也可用 Dynkin 投影: 在长度 $n$ 的本原元上把 $a_1\cdots a_n$ 换成 $[\cdots[[a_1,a_2],a_3],\dots,a_n]$ 的算子等于乘 $n$ \cite{Reut}. 因此得到显式公式
+\[
+ Z_n=\frac{1}{n}\sum_{|w|=n}\mathcal D(w)
+ \sum_{j=1}^{n}\frac{(-1)^{j+1}}{j}
+ \sum_{\substack{w=A^{p_1}B^{q_1}\cdots A^{p_j}B^{q_j}\\p_i+q_i>0}}
+ \prod_{i=1}^j\frac{1}{p_i!q_i!}.
+\]
+独立递推取 $G(t)=e^{tA}e^{tB}=e^{Z(t)}$. 逐项微分指数并在右侧乘逆, 或展开下式的积分, 得
+\[
+ G'G^{-1}=\int_0^1 e^{u\operatorname{ad}_Z} Z'\,du
+ = A+ e^{t\operatorname{ad}_A}B,\qquad
+ Z'=\sum_{j\ge0}\frac{B_j}{j!}\operatorname{ad}_Z^j
+ (A+e^{t\operatorname{ad}_A}B).
+\]
+这里 $\frac{z}{e^z-1}=\sum B_j \frac{z^j}{j!}$, 特别 $B_1=-\frac{1}{2}$. $Z(0)=0$ 使右边 $t^{n-1}$ 次只依赖 $Z_1,\ldots,Z_{n-1}$, 除以 $n$ 即得 $Z_n$. 此推导也独立说明每阶都是括号组合. Zassenhaus 分解按相反方向把 $e^{A+B}$ 逐次剥去 $e^Ae^B$ 后的齐次误差, 首个右修正因子为 $\exp(-\frac{[A,B]}{2})$.
+
+取字典序 $A<B$. Lyndon 字严格小于每个非空真后缀, 其标准括号 $P_w=[P_u,P_v]$, 其中 $v$ 为最长真 Lyndon 后缀且 $w=uv$, 单字母取自身. 标准基的首字是 $w$, 首系数 $1$, 因此可按字典序消元. 表 \ref{bchtab} 包含零坐标, 并定义完整的六阶展开 $Z_{\le6}=\sum c_wP_w$. 例如 $P_{AABB}=[A,[[A,B],B]]=-[B,[A,[A,B]]]$, 与通常的四阶符号一致. 更换 Hall 基可先展开为字再对另一基解线性系统.
+
+\begin{table}[htbp]\centering\caption{至六阶的标准 Lyndon 坐标}\label{bchtab}
+\renewcommand{\arraystretch}{1.48}\begin{tabular}{crr@{\qquad}crr@{\qquad}crr}\toprule
+$n$ & $w$ & $c_w$ & $n$ & $w$ & $c_w$ & $n$ & $w$ & $c_w$\\ \midrule
+1 & \texttt{A} & $1$ & 5 & \texttt{AAAAB} & $-\frac{1}{720}$ & 6 & \texttt{AAABAB} & $\frac{1}{720}$\\
+1 & \texttt{B} & $1$ & 5 & \texttt{AAABB} & $\frac{1}{180}$ & 6 & \texttt{AAABBB} & $\frac{1}{360}$\\
+2 & \texttt{AB} & $\frac{1}{2}$ & 5 & \texttt{AABAB} & $\frac{1}{360}$ & 6 & \texttt{AABABB} & $\frac{1}{240}$\\
+3 & \texttt{AAB} & $\frac{1}{12}$ & 5 & \texttt{AABBB} & $\frac{1}{180}$ & 6 & \texttt{AABBAB} & $0$\\
+3 & \texttt{ABB} & $\frac{1}{12}$ & 5 & \texttt{ABABB} & $\frac{1}{120}$ & 6 & \texttt{AABBBB} & $-\frac{1}{1440}$\\
+4 & \texttt{AAAB} & $0$ & 5 & \texttt{ABBBB} & $-\frac{1}{720}$ & 6 & \texttt{ABABBB} & $0$\\
+4 & \texttt{AABB} & $\frac{1}{24}$ & 6 & \texttt{AAAAAB} & $0$ & 6 & \texttt{ABBBBB} & $0$\\
+4 & \texttt{ABBB} & $0$ & 6 & \texttt{AAAABB} & $-\frac{1}{1440}$ &  &  & \\
+\bottomrule\end{tabular}\end{table}
+对 $m$ 个字母, 令 $\ell_r$ 为 $r$ 次 Lie 空间维数. 包络代数是张量代数, Poincaré--Birkhoff--Witt 定理给出有序基单项式, 故 $(1-mt)^{-1}=\prod_{r\ge1}(1-t^r)^{-\ell_r}$. 取对数并比较系数得 $m^n=\sum_{r\mid n}r\ell_r$. Möbius 反演得 $\ell_r=\frac{1}{r}\sum_{d\mid r}\mu(d)m^{\frac{r}{d}}$, $\mu$ 为数论 Möbius 函数. 对两字母依次为 $2,1,2,3,6,9$. 一般数量约为 $\frac{m^r}{r}$ ($m>1$), 具体模型可有额外关系. 下中心列 $G_1=L,\ G_{r+1}=[L,G_r]$ 最终为零即幂零; 导出列 $D_{r+1}=[D_r,D_r],D_0=L$ 最终为零即可解. 截去长度大于 $r$ 的单词得到自由 $r$ 步幂零商. 表中的分母属于所选基, 关于结合字系数公分母的精细结果见 \cite{Hof}. 六阶数据不足以推断渐近增长.
+
+\subsection{收敛, 嵌入与有限维闭式}
+在含幺 Banach 代数中, 取次乘性范数及 $\|1\|=1$. 若 $a=\|A\|+\|B\|<\log 2$, 则 $\|G-I\|\le e^a-1<1$. 对任意 $r>1$ 满足 $ra<\log 2$, 用绝对系数的标量优级数在 $r$ 处估计, $N$ 阶齐次尾的范数至多 $r^{-(N+1)}[-\log(2-e^{ra})]$. 这是充分半径, 随矩阵或方向而异的实际奇点可更远. 有限维实或复 Lie 群局部存在指数逆, 由指数微分方程得到局部解析 BCH (在对应解析结构中). 步 $k$ 幂零代数的 BCH 超过 $k$ 阶恒零, 单连通幂零群中指数还是全局坐标.
+
+一般光滑场的有限阶展开应作用在测试函数上, 用 $P_h^*f=\sum_{j=0}^m \frac{h^j X^j f}{j!}+\frac{1}{m!}\int_0^h(h-u)^mP_u^*X^{m+1}f\,du$ 估计紧管上的余项. 即使解析, 自治嵌入也可能失败. 在 $\mathbb R/\mathbb Z$ 上令 $R(x)=x+\frac{1}{n}$, $F$ 为 $e^{-n^2}\sin(2\pi n x)\partial_x$ 的时间一流. 两映射交换, $G=RF$ 任意 $C^m$ 意义趋近恒等. 对大 $n$, $G$ 无不动点, $G^n=F^n$ 却有孤立不动点和非不动点. 圆上无零点的自治场经过坐标 $y=c\int \frac{dx}{X(x)}$ 共轭于匀速转动, 有一个周期点便所有点有同一周期. 自治场有零点又会给 $G$ 不动点. 故 $G$ 不可嵌入, 单是解析性也不够.
+
+在线性点流 $X_A(x)=Ax$ 上, 式 \eqref{convention} 给出 $[X_A,X_B](x)=(BA-AB)x$. 矩阵按通常乘法用 $[A,B]=AB-BA$. 对所有小参数指数交换当且仅当矩阵交换, 必要性取混合偏导, 充分性用幂级数. 固定参数反例取 $A=2\pi\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right),B=\operatorname{diag}(1,0)$. 此时 $e^A=I$. 无非正实特征值的矩阵有唯一谱位于 $|\Im z|<\pi$ 的主对数 \cite{Higham}. 在此带中 $A=\log e^A$, $B$ 同理, 故指数交换推出对数交换 (解析函数演算, 或 Hermite 插值成矩阵多项式). Hermite 矩阵的指数正定, 唯一 Hermite 对数恢复原矩阵. 正规性本身不排除相差 $2\pi i$ 的谱混叠.
+
+矩阵分裂误差可用精确积分界. 对 $F(u)=e^{(1-u)(A+B)}e^{uA}e^{uB}$ 求导, 中间因子 $e^{uA}B-Be^{uA}=\int_0^u e^{(u-v)A}[A,B]e^{vA}\,dv$. 两次积分给出 $\|e^Ae^B-e^{A+B}\|\le\frac{1}{2} e^{\|A\|+\|B\|}\|[A,B]\|$. 缩放 $A,B$ 为 $hA,hB$ 给出二次首系数 $\frac{1}{2}$, 此系数渐近最优.
+
+低维计算可统一用群乘法再取局部对数. 对 $SL_2$ 中近单位元的乘积 $G$, 令 $\tau=\frac{\operatorname{tr}G}{2}$, $D=G-\tau I$. Cayley--Hamilton 给出 $D^2=(\tau^2-1)I$, 所以 $\log G=\frac{\operatorname{arccosh}\tau}{\sqrt{\tau^2-1}}D$, 取在 $1$ 处极限为 $1$ 的解析分支. 在 $SU(2)$ 把单位四元数写成 $(c,v)$, 乘积为 $(cd-v\cdot w,cw+dv+v\times w)$, 其局部对数是 $\operatorname{atan2}(|v|,c)\frac{v}{|v|}$ (在乘积上取值). $SO(3)$ 由同一公式取半角再倍增, 转角 $\pi$ 处轴的选择不唯一. 对 $SE(d),d=2,3$, 一对 $(R,a)$ 的乘法为 $(RS,a+Rb)$. 对代数元 $(\Omega,v)$ 指数为 $(e^\Omega,J(\Omega)v)$, $J(\Omega)=\int_0^1e^{u\Omega}du$; 选定旋转对数且 $J$ 可逆便可恢复 $v$. 这些公式来自相应常系数线性方程.
+
+若 $K=[A,B]=\alpha A+\beta B$, 两次括号仍落在 $\mathbb RK$. 更一般的闭式为 $Z=A+B+f(\alpha,\beta)K$ \cite{VV}, 其中
+\[
+ f(u,v)=\frac{(u-v)e^{u+v}-(ue^u-ve^v)}{uv(e^u-e^v)}
+\]
+在可去奇点取极限, 并选单位元附近的对数. 中心括号时 $Z=A+B+\frac{K}{2}$, 这就是 Heisenberg 情形. 半单性本身不使 BCH 截断.
+\section{括号方向, 积分叶与分裂}
+一个长度为 $r$ 的非零 Lie 单项式 $W$ 可由带符号基础流实现. 对生成元取 $\Phi_X^\varepsilon$. 若 $U,V$ 已由点映射 $F,G$ 实现, 取 $G^{-1}F^{-1}GF$. 对拉回 $P=F^*,Q=G^*$ 有 $PQP^{-1}Q^{-1}-I=(PQ-QP)P^{-1}Q^{-1}$. 若首阶分别为 $\varepsilon^a U,\varepsilon^b V$, 则 $PQ-QP=[P-I,Q-I]$ 的首阶为 $\varepsilon^{a+b}[U,V]$. 光滑场在公共紧管上作用于坐标函数, 用带积分余项的 Taylor 公式算至 $a+b+1$ 即给 $O_{C^m}(\varepsilon^{a+b+1})$ (每个固定 $m$, 足够多阶光滑界). 递推段数上界 $N([U,V])=2(N(U)+N(V))$, $N(X_i)=1$. 逆回路须按相反次序并反转各时间. 若所有正向控制使某坐标单调, 则回路可能根本不存在. 若 $r$ 的奇偶性合适, 复合正反符号的缩放副本可消去下一误差: 例如偶数 $r$, 取 $F_{\frac{\varepsilon}{2^{\frac{1}{r}}}} F_{-\frac{\varepsilon}{2^{\frac{1}{r}}}}$, 首项不变且奇次 $r+1$ 消去.
+
+长度至多 $r$ 的括号在点处张成 $V_r$. 长度 $r$ 的括号只依赖两个场的 $r-1$ 阶喷射 (逐层求导), 而坐标变换在切空间上给出可逆线性作用, 故 $\dim V_r$ 是不变量. 对式 \eqref{jet}, 全部点的维数依次为 $2,3,\ldots,k+2$, 因导数给出三角系数矩阵. 对平面剪切 $f(x)\partial_y$, 若原点首个非零导数为第 $m\ge1$ 阶且 $f(0)=0$, 则前 $m$ 层秩一, 第 $m+1$ 层秩二, 矩形首项 $\frac{ts^mf^{(m)}(0)}{m!}$. 在该子族中阶数完整刻画首次增秩. 一般而言, $\partial_x,e^x\partial_y$ 的第一层已满秩而括号非零, 同样满秩的两坐标场却交换, 故增长向量不能分类流的接触阶数.
+
+分布给每点一个切子空间, 常秩光滑分布局部有光滑基. 积分叶是处处以分布为切空间的浸入子流形. Frobenius 定理 \cite{Lee} 的局部证明如下. 在常秩 $r$ 处选 $r$ 个坐标投影使一子式可逆, 把局部基归一为 $E_i=\partial_i+\sum_{\alpha>r}a_{i\alpha}\partial_\alpha$. 若分布对合 (截面括号仍为截面), 则 $[E_i,E_j]$ 的前 $r$ 个分量为零且仍在分布内, 故为零. 用定理 \ref{commute} 从横截面依次施加这 $r$ 个流, 逆函数定理给坐标, 固定横坐标即得叶. 反向在叶坐标中直接算括号. 在变秩时, Sussmann 轨道的切空间由沿有限流复合推前的生成场张成 \cite{Suss}; 平坦剪切原点的逐点 Lie 秩仅一, 却可先移到别处再竖移并返回, 轨道是二维的.
+
+从一点正时间可达的终点组成可达集. 小时间局部可控指每个 $T>0$ 内的可达集含初值的邻域, 仅有非空内部称为较弱的可达性性质. 无漂移, 对称有界控制集含零的邻域, 处处括号生成切空间时, Chow--Rashevskii 定理给连通流形上任意两点的水平连通, 且局部小时间可控 \cite{Jean}. 漂移例 $\dot x=1,\dot y=u$ 有独立漂移和控制方向却不能后退. 次黎曼距离是水平曲线在给定内积下长度的下确界; 用一般范数即次 Finsler 距离. 正则点是各层秩在邻域恒定的点, 其余为奇异点. 在适配特权坐标中, 权重 $w_i$ 是新方向首次增长的层数, 幂零近似保留加权最低次项. 正则点附近 Ball--Box 定理用两只坐标盒 $|q_i|\le(cT)^{w_i}$ 与 $|q_i|\le(CT)^{w_i}$ 夹住小球 \cite{Jean}. 式 \eqref{jet} 在伸缩 $x\mapsto hx,z_j\mapsto h^{j+1}z_j$ 下已是齐次模型, 因而这里的中心尺度是精确的.
+
+Heisenberg 场 $X=\partial_x-\frac{y\partial_z}{2},\ Y=\partial_y+\frac{x\partial_z}{2}$ 有 $[X,Y]=\partial_z$. 水平曲线满足 $dz=\frac{x\,dy-y\,dx}{2}$, 故闭合平面矩形的高度恰为有向面积 $st$. 一形式 $\theta=dz-\frac{x\,dy-y\,dx}{2}$ 的核是水平平面, $\theta\wedge d\theta$ 处处非零; 这就是三维接触结构. 映射 $z\mapsto z+\frac{xy}{2}$ 将此系统变为式 \eqref{jet} 的 $k=1$ 模型.
+
+\begin{theorem}[所有流词在一点的有限阶接触]\label{jettest}
+固定 $q\ge2$, 光滑场 $X,Y$ 及点 $p$. 下列条件等价. (i) 所有长度 $2$ 至 $q$ 的 Lie 单项式在 $p$ 处为零. (ii) 对每个固定的带符号基础流词, 将其终点与先走总 $X$ 时间再走总 $Y$ 时间的终点比较, 在所有段时间为零处的 $q$ 阶 Taylor 喷射相等. 测试所有词时, 段数可随词而异. 性质 (i) 可只检查每个齐次层的 Lyndon 基. 
+\end{theorem}
+\begin{proof}
+展开作用在任意光滑测试函数 $f$ 上的拉回. 总次数至多 $q$ 的系数是长度至多 $q$ 的导子乘积. 交换其中相邻不同字母造成差 $U[X,Y]Vf$, $U,V$ 是前后单词 (次序反转时取负). 用 $DZ=ZD+[D,Z]$ 把括号逐步移到最左. 每个所得项最左是一个长度介于 $2$ 与 $q$ 的 Lie 括号, 在 $p$ 处作用于任何函数均为零. 故每一单词的字母可任意重排. 对同类字母用二项式定理合并各段时间, 即得条件 (ii), 特别对坐标函数成立. 反之, 对给定单项式 $W$ 取前述递归回路, 其两种总时间均为零 (长度至少二). 将时间限制到各段等于 $\pm\varepsilon$ 的直线, 条件 (ii) 使终点差为 $O(\varepsilon^{q+1})$. 递推主项 $\varepsilon^{|W|}W(p)$ 迫使 $W(p)=0$. 基测试来自各阶自由 Lie 空间的线性张成性. 
+\end{proof}
+因此首次非零混合括号的长度正是全体流词能首次检测到的接触破坏阶数. 定理分类的是接触阶层, 并不分类坐标共轭下的全部喷射. 对解析场, 若 (i) 对所有 $q$ 成立, 每个固定流词的两个解析终点函数在参数零点的邻域相等. 该结论固定初值 $p$; 如第 2 节的 $xy\partial_x$ 例所示, 邻近初值可以有不同表现.
+
+\subsection{双生成元自由三阶层的最短段数}
+商模型中六段可实现 $\operatorname{ad}_X^2Y$. 若不允许消去另一个三阶方向, 最少段数会改变. 这里每段必须为 $\exp(\varepsilon c X)$ 或 $\exp(\varepsilon cY)$, $c$ 为固定实数, 不允许直接使用 $X+Y$. 以作用在函数上的时间顺序写词. 探索一般 Lie 多项式的构造和因子数已有 \cite{JK,CW}.
+
+\begin{theorem}[自由三阶层]\label{cubic}
+要求一阶与二阶为零, 三阶对数为 $m[X,[X,Y]]+n[Y,[Y,X]]$, $(m,n)\ne(0,0)$. 若 $mn\ne0$, 最少为六段. 若 $mn=0$, 最少为八段. 这是自由代数中的普适主项结论.
+
+\end{theorem}
+\begin{proof}
+把单轴词画成输入平面内的折线, 在 $\varepsilon=1$ 下记坐标为 $(x,y)$. 一阶消失等价于闭合, 二阶消失等价于 $\oint x\,dy=0$. 按指数逐段相乘, 字 $XXY$ 的系数为 $\frac{1}{2}\oint x^2dy$, 因最后一个 $Y$ 以前的 $XX$ 系数为 $\frac{x^2}{2}$. 同理 $YYX$ 的系数为 $\frac{1}{2}\oint y^2dx$. 低阶为零时对数与乘积的三阶相同, 这两个字分别在上述两基元中给出坐标 $m,n$. 循环移位只对乘积作共轭, 三阶首项不变. 可在圆周上合并同轴相邻段并去掉零段, 得偶数段. 因而至多七段时只需考虑四段及六段 (两段不能闭合成非平凡词).
+
+四段非退化矩形的面积非零. 对六段, 从第一个竖脉冲起记其三个高度 $x=0,a,b$, 其间的三个非零水平增量为 $a,b-a,-b$, 由此 $ab(b-a)\ne0$. 竖直闭合与零面积迫使三个竖脉冲为 $\tau(b-a),-\tau b,\tau a$. 在水平段上的 $y$ 值依次为 $\tau(b-a),-\tau a,0$. 代入上述两个积分得
+\[
+ m=\frac{\tau}{2}ab(b-a),\qquad n=\frac{\tau^2}{2}ab(b-a).
+\]
+故非平凡六段的两坐标均非零. 反之任给 $mn\ne0$, 取 $\tau=\frac{n}{m},a=\sqrt[3]{\frac{m}{\tau}},b=2a$ 即可. 要得纯 $m=1$ 方向, 按时间执行
+\[
+  +X,+Y,-X,-Y,\quad -X,+Y,+X,-Y .
+\]
+两个相反面积的矩形令总面积为零, $\oint x^2dy=2$, $\oint y^2dx=0$. 交换轴实现纯 $n$ 方向, 用实立方根缩放各段即可给任意非零系数. 
+\end{proof}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,x=1.3cm,y=.66cm]
+\begin{scope}
+\draw[->,gray](-.3,0)--(2.6,0)node[right]{$x$};
+\draw[->,gray](0,-1.45)--(0,1.75)node[above]{$y$};
+\draw[ink,very thick](0,0)--(0,1)--(1,1)--(1,-1)--(2,-1)--(2,0)--(0,0);
+\draw[ink,thick,->](.25,1)--(.7,1);
+\draw[ink,thick,->](1,-.1)--(1,-.6);
+\fill (0,0)circle(1.8pt);
+\node at (1,-2){$(m,n)=(1,1)$};
+\end{scope}
+\begin{scope}[shift={(5,0)}]
+\draw[->,gray](-1.55,0)--(1.65,0)node[right]{$x$};
+\draw[->,gray](0,-1.45)--(0,1.75)node[above]{$y$};
+\draw[ink,very thick](0,0)--(1,0)--(1,1)--(0,1)--(0,0);
+\draw[red!65!black,very thick,dashed](0,0)--(-1,0)--(-1,1)--(0,1)--(0,0);
+\draw[ink,thick,->](1,.2)--(1,.72);
+\draw[red!65!black,thick,->](-1,.2)--(-1,.72);
+\fill (0,0)circle(1.8pt);
+\node at (0,-2){$(m,n)=(1,0)$};
+\end{scope}
+\end{tikzpicture}
+\caption{相同的零总面积约束下, 六段词同时激发两个三阶方向. 八段词以相邻的反向矩形消去第二个坐标. 圆点为起点.}\label{fig:cubic}
+\end{figure}
+\subsection{分裂阶数及商代数上的最少阶段}
+点格式 $P_hQ_h$ 的拉回为 $e^{hY}e^{hX}$. 其对数二次项为 $-\frac{h^2[X,Y]}{2}$. 对称格式的拉回回文不变; 两次代入 BCH 得
+\[
+ \log(e^{\frac{hX}{2}}e^{hY}e^{\frac{hX}{2}})=
+ h(X+Y)-\frac{h^3}{24}[X,[X,Y]]-\frac{h^3}{12}[Y,[X,Y]]+O(h^5).
+\]
+这里对数是形式对象. 在紧管上光滑场的坐标局部误差分别为 $O(h^2)$ 与 $O(h^3)$, 由带余项的拉回展开保证. 若步映射 Lipschitz 界为 $e^{Lh}$, 一步误差 $\le Ch^{p+1}$, $nh\le T$, 则递推 $e_{j+1}\le e^{Lh}e_j+Ch^{p+1}$ 给出 $e_n\le CT e^{LT}h^p$. 全局阶分别一与二. 一般阶条件是自由 Lie 基中至 $p$ 阶坐标匹配; 对称格式的形式对数只有奇次项. 通用实正系数分裂的二阶障碍及须引入负系数的条件见 \cite{Split}. 将形式对数除以 $h$ 再截断得到修正向量场, 在固定紧管及有限时间下可匹配指定有限阶. 辛流是保持辛二形式的流, Hamilton 场由闭的非退化二形式与 Hamilton 函数确定. Hamilton 子流的每次复合精确保辛, 括号仍为 Hamilton 场. 长时间能量控制需要解析正则性, 有界轨道及步长条件等后向误差假设 \cite{Split}.
+
+\begin{theorem}[剪切族的正系数最优阶]\label{gauss}
+对 $X=\partial_x,Y=f(x)\partial_z$ 的全体光滑剪切, 一步总水平时间为 $h$, 在相对高度 $c_i$ 处施加 $b_i h$ 竖直流. 允许 $m$ 个实节点, 权重与 $h$ 无关. 一致达到全局阶 $p$ 的局部阶条件为 $\sum b_ic_i^j=\frac{1}{j+1}$, $0\le j<p$. 最高可能阶为 $2m$, 达到者的有效节点和权重唯一, 除排列外即 $[0,1]$ 上的 Gauss 规则.
+
+\end{theorem}
+\begin{proof}
+数值增量为 $h\sum b_i f(x+c_i h)$, 精确值为 $h\int_0^1 f(x+sh)ds$. Taylor 带余项及逐次测试单项式证明局部条件充要. 对 $Q(s)=\prod_i(s-c_i)$, $Q^2$ 的数值积分为零而精确积分为正, 故精度次数至多 $2m-1$. 极值时对所有 $\deg v<m$ 有 $\int Qv=0$, 正定内积下唯一首一正交多项式决定 $Q$. 它必有 $m$ 个区间内部的单根, 否则以内部变号根之积为 $v$ 使 $Qv$ 同号且非零. 权重由 Lagrange 插值得到. 最高 $2m-1$ 次多项式除以 $Q$ 后商的积分贡献为零, 故均精确. 以各基函数的平方为测试得到 $b_i=\int L_i^2>0$. 节点按递增序访问时水平步亦均为正. 特别 $m=1$ 为中点, $m=2$ 为 $c_i=\frac{1}{2}\pm\frac{\sqrt3}{6}, b_i=\frac{1}{2}$. 式 \eqref{jet} 逐分量是同一求积, 当 $2m-1\ge k$ 时一步精确. 此与近可积系统分裂和 Gaussian 求积的已知联系相符 \cite{McL}.
+
+\end{proof}
+\subsection{非自治复合}
+对 $\dot U=A(t)U$, 由指数微分公式得 $\Omega'=\sum_{j\ge0}\frac{B_j}{j!}\operatorname{ad}_\Omega^j A(t)$. 按 $A$ 的次数计算,
+\[
+ \Omega_1=\int_0^t A(s)ds,\quad
+ \Omega_2=\frac{1}{2}\int_{s_1>s_2}[A(s_1),A(s_2)]\,ds_2ds_1 ,
+\]
+\[
+ \Omega_3=\frac{1}{6}\int_{s_1>s_2>s_3}
+ ([A_1,[A_2,A_3]]+[A_3,[A_2,A_1]])\,ds_3ds_2ds_1 ,
+\]
+其中各时刻在 $(0,t)$, $A_i=A(s_i)$. 两段常矩阵先 $A$ 后 $B$ 给 $e^{t_2B}e^{t_1A}$, 即时间有序 BCH. 令 $a=\int_0^t\|A(s)\|ds$, 迭代积分第 $n$ 阶至多 $\frac{a^n}{n!}$, 因此 $a<\log2$ 下对数的绝对收敛与上述尾界相同. 矩阵谱范数有更强充分条件 $a<\pi$ \cite{Mag}. 以 $S(t)=\int_0^t A$, 对 $e^{S(t)}$ 用指数微分公式, 再用变参数比较精确解, 得
+\[
+ \|U(t)-e^{S(t)}\|\le\frac{e^a}{2}
+ \int_0^t\int_0^s\|[A(v),A(s)]\|\,dv\,ds .
+\]
+具体地, 导数残差的被积项是 $(e^{(1-u)S}A-Ae^{(1-u)S})e^{uS}$, 再作一次 Duhamel 积分产生 $1-u$, 积分为 $\frac{1}{2}$. 若 $A$ 周期为 $P$, 选单周期矩阵的一个复对数 $P B$, 则 $U(t)e^{-tB}$ 周期为 $P$ (Floquet 分解). 四段零均值周期驱动在单周期产生二阶括号, 每单位时间为一阶小量; 周期对数的分支与时间缩放均须指定.
+
+\section{随机次序, 回路方向与扩散预算}
+先说明概率对象. Brown 运动 $B_t$ 从零出发, 连续, 不交叠区间的增量独立, 长度 $t$ 的增量服从 $N(0,t)$. 本节的强误差是终点与同一初值精确解之差的均方根, 弱误差是在光滑测试函数下的期望差. 过程的依分布收敛只要求有界连续路径泛函的期望收敛. 以下三种平均各有含义: 欧氏空间点的重心, 拉回算子的平均 $Pf(x)=\mathbb E f(Fx)$, 及选定局部对数的平均. 即使实标量 $Z=\pm h$ 等概率, $\mathbb E e^Z=\cosh h$ 而 $e^{\mathbb E Z}=1$.
+
+\subsection{随机排序的首项与精确误差律}
+对独立公平的正反排序, 单步平均拉回的二阶项恰为 $\frac{(X+Y)^2}{2}$, 而单次采样有带随机符号的 $\frac{h^2[X,Y]}{2}$. 对紧环面上的光滑场, $P_h$ 为平均算子, $E_h$ 为精确拉回. 对 $0\le nh\le T$, 恒等式 $P_h^n-E_h^n=\sum_{j=0}^{n-1}P_h^j(P_h-E_h)E_h^{n-1-j}$, Markov 压缩性及 $E_t f$ 的一致三阶导数界给出弱误差 $O_T(h^2)\|f\|_{C^3}$. 欧氏周期提升下, 对一步点映射取中值映射 $\bar F$, 距精确步 $O(h^3)$, 随机偏离条件均值为零且模 $O(h^2)$. 给定过去误差 $e$, 确定部分长度至多 $(1+Ch)|e|+Ch^3$, 所以用 $2ab\le h a^2+\frac{b^2}{h}$ 得 $\mathbb E|e_{j+1}|^2\le(1+Ch)\mathbb E|e_j|^2+Ch^4$. 故均方根为 $O_T(h^{\frac{3}{2}})$. 不存在逐路径统一的同阶估计: 每步取相同次序退化为一阶方法.
+
+\begin{theorem}[剪切的方差与中心极限]\label{variance}
+取 $X=\partial_x,Y=f(x)\partial_z$, $x(0)=z(0)=0$, $h=\frac{T}{n}$, $x_i=ih$, $f\in C^3[0,T]$. 记 $E_n$ 为独立公平次序的数值终点减精确终点的竖直差. 则
+\begin{align}
+ \mathbb E E_n&=\frac{h^2}{12}(f'(T)-f'(0))+O_T(h^3),\label{bias}\\
+ \operatorname{Var} E_n&=\frac{h^2}{4}\sum_{i=0}^{n-1}(f(x_{i+1})-f(x_i))^2,\qquad
+ h^{-\frac{3}{2}}(E_n-\mathbb E E_n)\ \Longrightarrow\
+ N\left(0,\frac{1}{4}\int_0^T f'(x)^2 dx\right).\label{var}
+\end{align}
+\end{theorem}
+\begin{proof}
+每步精确增量为区间积分, 数值增量随机取左端或右端函数值乘 $h$. 以 $\eta_i=\pm1$ 表示独立符号, 总误差为复合梯形偏差加 $\sum_i\eta_i \frac{h(f(x_{i+1})-f(x_i))}{2}$. 对每格 Taylor 积分得偏差 $\frac{h^3 f''(x_i)}{12}+O(h^4\|f'''\|_\infty)$, Riemann 和给式 \eqref{bias}. 独立性给方差式, 除以 $h^3$ 后为 $\frac{(f')^2}{4}$ 的 Riemann 和. 每个标准尺度的增量为 $O(\sqrt h)$; 特征函数是余弦之积, 用 $\log\cos v=-\frac{v^2}{2}+O(v^4)$, 四次项之和趋零, 得极限. 常数函数导致退化零极限. 对 $f=e^x$, 偏差和方差极限系数均非零, 弱阶二与强阶 $\frac{3}{2}$ 同时尖锐.
+
+\end{proof}
+两种固定次序若取第一种的概率为 $p$, 普适消去二阶均值要求 $2p-1=0$. Heisenberg 例中两步采用强制相反次序则每对中心误差精确为零. 这说明独立性是方差结论的实质条件; 确定性 Strang 的全局阶二且无抽样方差. 随机矩阵乘积中的排序与集中已有不同范数下的研究 \cite{Random}.
+
+\subsection{确切逆回路的极限定理}
+令状态空间为平坦环面 $\mathbb T^d$, 点映射取其近恒等的周期提升. 选有限个光滑回路 $F_{\varepsilon,i}$, 首项阶相同为 $r\ge2$. 控制几何中的递推可构造这些回路. 写 $a=\varepsilon^r,\ 0<\varepsilon<1$, 假设对每个固定 $m$,
+$\|F_{\varepsilon,i}-I-a W_i\|_{C^m}\le C_m a\varepsilon$, 各 $W_i$ 光滑. 严格的逆映射是所用负回路. 宏观一步取 $\Delta=a^2$, 独立选择类型 $i$ 的概率为 $p_i$, 条件正负概率为 $\frac{1\pm a b_i}{2}$, 其中 $b_i$ 为固定实数并取充分小的 $\varepsilon$.
+
+\begin{theorem}[微回路 Markov 极限]\label{limit}
+对固定初值, 阶梯插值的链在 $D([0,T],\mathbb T^d)$ 上依分布收敛到生成元如下的扩散, 极限路径连续.
+\begin{equation}\label{generator}
+ L=\sum_i p_i\left(b_iW_i+\frac{1}{2} W_i^2\right).
+\end{equation}
+对 $f\in C^\infty$, $n\Delta\le T$ 的终点弱误差为 $O_{f,T}(\varepsilon)$, 比较时间取 $n\Delta$. 该界没有断言最优.
+\end{theorem}
+\begin{proof}
+令 $U f=f\circ F$ (暂略指标), $D=\frac{U-I}{a}$. 由线段 Taylor 公式及链式法则,
+$\|(D-W)f\|_{C^m}\le C_m\varepsilon\|f\|_{C^{m+2}}$, $\|Df\|_{C^m}\le C_m\|f\|_{C^{m+1}}$. 逆映射由 $F^{-1}-I=-(F-I)\circ F^{-1}$ 满足相应界, 导数由隐式求导控制. 代数恒等式
+\[
+\frac{U+U^{-1}-2I}{a^2}=U^{-1}D^2,\qquad
+\frac{U-U^{-1}}{a}=(I+U^{-1})D
+\]
+给出 $\|\frac{(P-I)f}{\Delta}-Lf\|_\infty\le C\varepsilon\|f\|_{C^4}$. 这一步在相加前保留确切逆, 不需要把单个近似回路的 $O(a\varepsilon)$ 误差除以 $a^2$. 每步提升增量大小 $\le Ca$, 条件二阶矩 $\le C\Delta$, 条件均值 $\le C\Delta$ (在有限组坐标截断函数上用生成元界). 扣除条件均值得鞅差. 对有界停时和其后长度 $\theta$ 的区间, 鞅的二阶矩至多 $C(\theta+\Delta)$, 漂移模至多 $C(\theta+\Delta)$. 由 Chebyshev 不等式及 Aldous 紧性判据得到紧性, 跳幅趋零保证极限连续. 离散鞅 $f(Z_n)-f(Z_0)-\sum_{j<n}(P-I)f(Z_j)$ 的极限满足 $L$ 的鞅问题 (由一致生成元界及有界时间 Riemann 和). 光滑周期系数的 Stratonovich 方程漂移 $\sum p_i b_i W_i$, 扩散场 $\sqrt{p_i}W_i$ 有唯一全局强解, 对应鞅问题适定 \cite{EK,FH}, 故全序列收敛.
+
+令 $S_t$ 为该扩散的期望算子. 在紧时间上 $\sup_{t\le T}\|S_tf\|_{C^4}\le C_T\|f\|_{C^4}$: 对解流求至四阶导数, 所得线性变分随机方程的各阶矩用 Itô 公式与 Gronwall 逐次估计. 两次 Dynkin 公式给 $\|S_\Delta g-g-\Delta Lg\|\le \frac{\Delta^2}{2}\|L^2g\|_\infty$. 对 $P^n-S_{n\Delta}$ 作伸缩求和得 $C_T(\varepsilon+\Delta)\|f\|_{C^4}$. 证毕.
+
+\end{proof}
+非零固定平均方向在时间步 $a$ 下给确定漂移: 一步均值 $a\sum p_i \mathbb E(\eta\mid i)W_i+O(a\varepsilon)$, 累计鞅二阶矩 $O_T(a)$. 与漂移 ODE 的 Euler 步比较并用离散 Gronwall 得概率一致收敛 (Doob 最大不等式控制鞅). 同样方向偏差若在时间步 $a^2$ 下保持固定, 则生成元的一阶项一般发散. 宏观时钟是观测约定, 与执行脉冲的物理耗时不同.
+
+\begin{corollary}[纯中心扩散的预算]\label{diffbudget}
+在模型 \eqref{jet} 中每个随机回路低阶精确闭合, 水平和竖直预算至多 $\varepsilon H,\varepsilon V$. 独立同分布的归一化中心增量 $\xi=\varepsilon^{-(k+1)}\Delta z_k$ 若均值为零且分布与 $\varepsilon$ 无关, 则在时间步 $\varepsilon^{2(k+1)}$ 下中心极限为方差率 $\mathbb E\xi^2$ 的 Brown 运动, 且
+\begin{equation}\label{maxvariance}
+ \mathbb E\xi^2\le D_k^2,\qquad D_k=\frac{VH^k}{k!\,2^{3k-1}} .
+\end{equation}
+正预算下等号成立当且仅当端点律为 $\mathbb P(\xi=\pm D_k)=\frac{1}{2}$ (每个符号各占一半). 两种方向的最短段数最优脉冲实现此律.
+\end{corollary}
+\begin{proof}
+定理 \ref{budget} 逐路径给 $|\xi|\le D_k$. 等号强制 $\xi^2=D_k^2$ 几乎必然, 中心化确定两侧概率. 中心方向是平移, 各步精确可加. 有界独立中心增量的函数中心极限定理给过程极限; 也可按定理 \ref{limit} 的二阶测试展开与停时估计直接证明. 
+\end{proof}
+实际上可同时处置非零均值与近最优律. 写 $U=\xi/D_k\in[-1,1],\ m=\mathbb EU$, 令 $\lambda_m$ 在 $\pm1$ 处的质量分别为 $\frac{1\pm m}{2}$. 则
+\begin{equation}\label{couple}
+ \operatorname{Var}U\le 1-m^2,\qquad
+ W_1(\mathcal L(U),\lambda_m)\le
+ (1-m^2)-\operatorname{Var}U .
+\end{equation}
+$W_1$ 是所有具有给定边缘分布的耦合中 $\mathbb E|U-S|$ 的下确界. 给定 $U=u$, 取 $S=\pm1$ 的概率为 $\frac{1\pm u}{2}$. 则 $S$ 的边缘律是 $\lambda_m$, 条件运输费为 $1-u^2$. 取期望即证式 \eqref{couple}. $U=0$ 恒定时距离和缺口皆为 $1$, 因而常数 $1$ 不能缩小. 任意给定均值的方差等号恰由 $\lambda_m$ 取得. 设 $H,V>0$ 为预算上界, 对实现 $U$ 的随机脉冲按各自值域归一化空间, 按共同竖直预算归一化测度并按最高矩取向, 记为 $\nu_U$. 零宽度回路约定取零测度. 由于 $|U|=(\frac{2R}{H})^k(1-\delta)$ (在无量纲预算上使用 $R$), 因子不超过一, 有 $\delta\le1-|U|\le1-U^2$. 定理 \ref{rigidity} 及 Jensen 不等式给出
+\[
+ \mathbb E\|\nu_U-\nu_*\|_{\rm BL}
+ \le \mathcal E+C_k\sqrt{\mathcal E},\qquad
+ \mathcal E=1-\mathbb EU^2,\qquad
+ C_k=\frac{\pi}{\sqrt2\,k}\left(1+\sum_i\|L_i'\|_\infty\right).
+\]
+因此方差接近预算上限, 同时强迫端点律接近两点律, 并强迫内部脉冲测度接近 Chebyshev 分布. 这两个结论分别用线性缺口和平方根缺口控制. 给定非零均值时, 扩散时间尺度上的随机游走须扣除累积均值才有中心极限.
+
+\section{随机微分方程与路径签名的解释}
+Itô 积分是左端取值的适应随机和的均方极限, Stratonovich 积分在光滑半鞅情形采用对称端点和依概率取极限. Brown 增量平方和趋于时间, 因而对 $dZ=X_0dt+\sum X_i\circ dB^i$ (独立标准 Brown 运动), 改为 Itô 时坐标漂移增加 $\frac{1}{2}\sum DX_i\,X_i$, 生成元是 $X_0+\frac{1}{2}\sum X_i^2$. 这一修正来自同一分量的二次变差. 两个交叉分量的反对称迭代积分给出另一效果. 对光滑路径 $\gamma$, 令 $I_{ij}=\int_{s<t} d\gamma_s^i d\gamma_t^j$, 则 $I_{ij}+I_{ji}=\Delta\gamma_i\Delta\gamma_j$, 有向面积为 $\mathcal A_{ij}=\frac{I_{ij}-I_{ji}}{2}$. 二次 Taylor 项 $\sum I_{ij} X_iX_j f$ 的反对称部分为 $\sum_{i<j}\mathcal A_{ij}[X_i,X_j]f$. Stratonovich 链式法则保留此计算, Brown 迭代积分的对应反对称部分称 Lévy 面积. 随机平滑近似额外引入面积或更高层异常时, 漂移可含迭代括号 \cite{FO}. 教材中带星号的段落尚无原文, 本文仅研究上述明确定义的随机模型.
+
+Hörmander 的抛物型条件可以表述为从扩散场 $X_i,\ i\ge1$ 起步, 反复同含漂移在内的原始场取括号, 在各点张成空间. 在紧环面上取光滑系数且此条件处处成立, 正时转移律有光滑密度 \cite{Hairer}. 强条件只用扩散场的括号. 单独将漂移当作噪声方向会给错误结论: $dX=dt,dY=dB$ 的第一坐标确定. Malliavin 协方差是终点对 Brown 路径扰动的一阶响应的 Gram 矩阵; 非退化及逆矩的矩估计允许在噪声变量上分部积分, 从而把导数转移到概率密度. 低维例 $dV=dB,\ dQ=Vdt$ 从零出发, 扩散 $\partial_v$ 与漂移 $v\partial_q$ 的括号为 $\partial_q$. 对 $(V,Q)$ 直接由 $\mathbb E B_s B_t=\min(s,t)$ 积分得协方差
+\[
+ \begin{pmatrix}t&\frac{t^2}{2}\\[2pt]\frac{t^2}{2}&\frac{t^3}{3}\end{pmatrix},
+ \qquad \det=\frac{t^4}{12}>0\quad(t>0).
+\]
+联合律是非退化 Gaussian, 可直接写出光滑密度. 支持问题与平滑性是不同命题.
+对有界变差路径 ($1$-变差即折线弦长和的上确界), $r$ 阶签名是时间有序的 $r$ 重 Riemann--Stieltjes 积分张量. 级数 $S=1+\sum I_{i_1\ldots i_r} e_{i_1}\cdots e_{i_r}$ 在每阶有限, 以总变差 $V$ 控制时在投影张量范数下第 $r$ 阶至多 $\frac{V^r}{r!}$ (连续有界变差路径). 将拼接路径的积分单纯形按分割点前有几个时间变量拆开, 得 Chen 恒等式 $S(\gamma*\eta)=S(\gamma)S(\eta)$. 积分乘积按全部保序交错分区, 即 shuffle 恒等式, 等价于签名为群状元. 故对数签名本原, 路径拼接的对数为 BCH. 这一事实解释同一增量的两条路径何以有不同流作用: 正方形回路与常路径增量均零, Heisenberg 高度相差面积.
+
+若两条驱动路径至 $r$ 阶签名相同且变差均 $\le V$, 初值相同, 则测试函数终点差至多 $\frac{2M V^{r+1}}{(r+1)!}$. 此处用驱动的 $\ell^1$ 变差, $M$ 界住两条轨道上所有长度 $r+1$ 的 $X_{i_1}\cdots X_{i_{r+1}}f$, 各场及函数足够光滑. 证明是迭代代入 $df=\sum X_i f\,d\gamma^i$ 至 $r+1$ 次, 前 $r$ 级逐项相消, 用全变差积测度估计剩余单纯形. 左不变场在单连通 $r$ 步幂零群中使终点精确通过截断签名因子化, 因群乘法由截断 BCH 给出, 分段线性近似后取极限即可.
+
+粗糙路径为低正则路径补充迭代积分数据, 并在增量及各层变差的联合拓扑中取极限. 例如 $2<p<3$ 的几何 $p$-粗糙路径是光滑提升在 $p$-变差度量下的闭包, 一层用 $p$-变差, 二层用 $\frac{p}{2}$-变差, $p$-变差由分割上增量范数的 $p$ 次幂和定义. Lyons 连续性定理在场为 $\operatorname{Lip}^{\gamma},\gamma>p$ 等条件下使解映射连续 \cite{FH}; 对此处光滑有界导数场即可应用. Brown 分段线性提升在相应粗糙拓扑中趋于 Stratonovich 提升, 给 Wong--Zakai 逼近. 仅一层一致收敛无法控制面积异常.
+
+\section{计算, 结论与可核查边界}
+表 \ref{numtab} 采用 $f(x)=e^x,T=1$, 每个步长独立公平抽样 $20000$ 条, 固定伪随机种子 $314159$. 精确均方根由式 \eqref{bias} 的精确梯形表达及 \eqref{var} 的有限和计算. 对两矩阵 $A=E_{12},B=E_{21}$, $h=2^{-9}$ 时 Lie 局部谱范数误差除以 $h^2$ 约为 $0.5000003$, Strang 的局部误差除以 $h^3$ 约为 $0.1666667$. 矩阵计算只验证这个例子. 图 \ref{fig:loop} 画出四阶矩最优控制在输入平面的轨迹及收敛数据.
+
+\begin{table}[htbp]\centering\caption{随机端点分裂误差}\label{numtab}
+\begin{tabular}{rrrr}\toprule
+步数 & 偏差 & 精确均方根 & 抽样均方根\\\midrule
+8 & 0.00223676 & 0.03953231 & 0.03965377\\
+16 & 0.00055930 & 0.01397240 & 0.01390105\\
+32 & 0.00013983 & 0.00493861 & 0.00489410\\
+64 & 0.00003496 & 0.00174577 & 0.00175292\\
+128 & 0.00000874 & 0.00061716 & 0.00062075\\
+256 & 0.00000218 & 0.00021819 & 0.00021858\\
+512 & 0.00000055 & 0.00007714 & 0.00007796\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=1.9cm,y=5.5cm]
+\draw[->,gray](-1.15,0)--(1.26,0) node[right]{$x$};
+\draw[->,gray](-1.1,-.23)--(-1.1,.27) node[above]{$z_0$};
+\draw[very thick,ink] (-1,0)--(-1,.125)--(-.7071,.125)--(-.7071,-.125)--(0,-.125)--(0,.125)--(.7071,.125)--(.7071,-.125)--(1,-.125)--(1,0);
+\draw[thick,red!65!black,dashed,<-](-1,0)--(1,0);
+\node[below] at (-1,-.15){$-1$};\node[below] at (1,-.15){$1$};
+\end{scope}
+\begin{scope}[shift={(4.2,-1.0)},x=1.05cm,y=.87cm]
+\draw[->,gray](0,0)--(3.4,0)node[right]{$h$};
+\draw[->,gray](0,0)--(0,3.6)node[above]{RMS};
+\draw[thin,dashed,red!70!black](0,.12)--(3,3.12);
+\draw[ink,thick] plot[mark=*,mark size=1.3pt] coordinates {(3.00000,3.11453) (2.50000,2.61045) (2.00000,2.10842) (1.50000,1.61466) (1.00000,1.11543) (0.50000,0.61347) (0.00000,0.11770)};
+\node[below] at (0,0){$2^{-9}$};\node[below] at (3,0){$2^{-3}$};
+\node[left] at (0,.67){$2^{-12}$};\node[left] at (0,2.67){$2^{-6}$};
+\node[right] at (1.35,.8){$h^{\frac{3}{2}}$};
+\end{scope}
+\end{tikzpicture}
+\caption{左图为 $k=4$ 的最优回路在 $(x,z_0)$ 平面的投影. 实线为水平及竖直动作, 虚线为回程. 右图为抽样均方根与参考斜率.}\label{fig:loop}\end{figure}
+两种 BCH 程序使用精确有理数, 一种直接对张量积取对数, 另一种解指数微分递推, 在两字母一至六阶全部 $126$ 个字位置一致. Lyndon 消元后再展开的余量为零. 现有工作已远超六阶 \cite{CM}; 此项是可重复的系数审计. $(k=4)$ 时把中间节点移动 $h$, 实验在 $h=\frac{1}{8}$ 与 $\frac{1}{64}$ 给出缺口 $0.03125$ 与 $0.00048828125$, 对应测试下界约 $0.03175$ 与 $0.003907$. 这与定理 \ref{rigidity} 已解析证明的指数吻合.
+
+本文的解析结果包括定理 \ref{sharpflow}, \ref{budget}, \ref{rigidity}, \ref{jettest}, \ref{cubic}, \ref{gauss}, \ref{variance}, \ref{limit} 及推论 \ref{diffbudget}. 其中流交换, 代数公式, 求积及扩散逼近各有经典基础. 可进一步查新的具体组合为式 \eqref{bound}--\eqref{stab} 与 \eqref{maxvariance} 在相同模型和成本下的等号理论. 原创优先权尚未确认. 自由 Lie 代数任意括号的最少脉冲数, 一般流喷射的完全分类, 关联随机排序的全局最优设计, 非紧状态空间统一长时弱误差, 均是本文未解决的问题. 未把这些问题标为学界公认的开放问题.
+
+\subsection{最坏近等号距离的首项常数}
+令 $B_k(d)$ 为满足定理 \ref{rigidity} 的消矩与总变差约束, 且 $0\le\delta\le d$ 的测度到 $\nu_*$ 的 BL 距离的上确界. 问题是该距离在 $\sqrt d$ 尺度上是否有确定的首项, 而不只是一对上下界.
+\begin{theorem}\label{modulus}
+每个固定 $k\ge2$ 都有一个正实代数数 $\beta_k$, 使 $B_k(d)=\beta_k\sqrt d+o(\sqrt d)$ 当 $d\downarrow0$. 对每个 $0\le d\le1$, 有至多 $k+3$ 个原子的测度取到上确界.
+\end{theorem}
+\begin{proof}
+固定可容许测试函数 $f$. 置 $v_f(x)=(1,x,\ldots,x^{k-1},T_k(x),f(x))\in\mathbb R^{k+2}$. 测度的向量积分是紧集 $\{0\}\cup\{\pm v_f(x):-1\le x\le1\}$ 的凸组合: 正负部分分别提供带符号向量, 总变差不足一的质量放在零. 严格地, 简单函数近似给出闭凸包中的点. 在 $\mathbb R^{k+2}$ 中包内每个有限凸组合可化为至多 $k+3$ 点: 若点更多, 用点的仿射依赖在保持重心和总权重不变的前提下移动权重, 直到一项为零, 反复使用即可. 紧集与权重单纯形的有限乘积紧, 故其凸包已闭. 因此相同的低阶矩, 缺口和测试值可以同时由至多 $k+3$ 个原子实现.
+现在同时优化 $f$ 和测度. 原子的坐标为 $x_i$, 带符号权重为 $a_i$, 且 $\sum|a_i|\le1$. 只须知道 $f$ 在 $x_i$ 及固定节点 $c_j$ 上的值. 将这些点统记为 $t_i$, 测试值为 $y_i$. 充要条件是 $|y_i|\le1$ 及 $|y_i-y_j|\le|t_i-t_j|$: 重合点取值一致, 排序后逐段线性插值并向两端作常值延拓即可. 因而两重上确界成为紧的有限维集合上目标 $\left|\sum a_i f(x_i)-\sum w_j f(c_j)\right|$ 的最大值. 原子数与 $f$ 无关, 故上述降维没有交换极限的步骤.
+半代数集是有限个实多项式等式与不等式经有限次并, 交, 补得到的集合. 上述可行性, 目标值及不存在更大可行值的条件都是实代数数系数的多项式条件带有限个实量词. 这是因为 $c_j=\cos(\frac{j\pi}{k})$ 是单位根实部, $w_j$ 为有理数. 由 Tarski--Seidenberg 消去定理 \cite{Coste}, $B_k$ 的图像在实代数数域上半代数. 所以 $g(d)=\frac{B_k(d)}{\sqrt d}$ 亦然. 定理 \ref{rigidity} 给出 $g$ 在零点附近有界且有正的下界: 在内部节点扰动构造中取 $h=c\sqrt d$, 固定 $c>0$ 足够小, 缺口至多 $d$ 而距离至少是 $\sqrt d$ 的正常数倍.
+若 $g$ 的下极限与上极限不同, 取夹在其间的有理数 $s$. 集合 $\{d:g(d)>s\}$ 及其补集都将在零点无限交替. 然而实直线上的半代数集只有有限个区间和孤立点, 因为有限多个非零多项式只有有限个根. 于是极限 $\beta_k$ 存在. 最后, 用通常的极限定义写出该极限值的单点集合, 得到实代数数系数的带量词公式. 再次消去量词后, 此单点必须是某个非零多项式的根, 否则其邻域中的符号条件完全相同. 故 $\beta_k$ 为实代数数. 本证明给出存在性与可消元性, 尚未算出一般 $k$ 的具体数值.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Lee} J. M. Lee. \emph{Introduction to Smooth Manifolds}. 2nd ed., Springer, 2013. \doi{10.1007/978-1-4419-9982-5}.
+\bibitem{RS} F. Rampazzo and H. J. Sussmann. Commutators of flow maps of nonsmooth vector fields. \emph{J. Differential Equations} 232 (2007), 134--175. \doi{10.1016/j.jde.2006.04.016}.
+\bibitem{RST} C. Rigoni, E. Stepanov and D. Trevisan. Lie brackets of nonsmooth vector fields and commutation of their flows. \emph{J. London Math. Soc.} 106 (2022), 1232--1256. \doi{10.1112/jlms.12597}. \arx{2011.07351}.
+\bibitem{MM} M. Mauhart and P. W. Michor. Commutators of flows and fields. \emph{Arch. Math. (Brno)} 28 (1992), 229--236. \arx{math/9204221}.
+\bibitem{CW} A. M. Childs and N. Wiebe. Product formulas for exponentials of commutators. \emph{J. Math. Phys.} 54 (2013), 062202. \arx{1211.4945}.
+\bibitem{JK} F. Jean and P.-V. Koseleff. Elementary approximation of exponentials of Lie polynomials. In \emph{Applied Algebra, Algebraic Algorithms and Error-Correcting Codes}, Springer, 1997. \doi{10.1007/3-540-63163-1_14}. \href{https://perso.ensta-paris.fr/~fjean/aaecc_jea97.pdf}{Author manuscript}.
+\bibitem{Suss} H. J. Sussmann. Orbits of families of vector fields and integrability of distributions. \emph{Trans. Amer. Math. Soc.} 180 (1973), 171--188. \doi{10.1090/S0002-9947-1973-0321133-2}.
+\bibitem{Jean} F. Jean. \emph{Control of Nonholonomic Systems: From Sub-Riemannian Geometry to Motion Planning}. Springer, 2014. \doi{10.1007/978-3-319-08690-3}.
+\bibitem{JM} A. Bravo-Doddoli and R. Montgomery. Geodesics in jet space. \emph{Regular and Chaotic Dynamics} 27 (2022), 151--182. \doi{10.1134/S1560354722020034}.
+\bibitem{BBLS} D. Barilari, U. Boscain, E. Le Donne and M. Sigalotti. Sub-Finsler structures from the time-optimal control viewpoint for some nilpotent distributions. Preprint, 2015. \arx{1506.04339}.
+\bibitem{Studden} W. J. Studden. Optimal designs on Tchebycheff points. \emph{Ann. Math. Statist.} 39 (1968), 1435--1447. \doi{10.1214/aoms/1177698123}.
+\bibitem{Trefethen} J.-P. Berrut and L. N. Trefethen. Barycentric Lagrange interpolation. \emph{SIAM Rev.} 46 (2004), 501--517. \doi{10.1137/S0036144502417715}.
+\bibitem{Reut} C. Reutenauer. \emph{Free Lie Algebras}. Oxford University Press, 1993. \href{https://academic.oup.com/book/53911}{Publisher record}.
+\bibitem{CM} F. Casas and A. Murua. An efficient algorithm for computing the Baker--Campbell--Hausdorff series and some of its applications. \emph{J. Math. Phys.} 50 (2009), 033513. \doi{10.1063/1.3078418}.
+\bibitem{Hof} H. Hofstätter. Smallest common denominators for the homogeneous components of the Baker--Campbell--Hausdorff series. Preprint, 2020. \arx{2012.03818}.
+\bibitem{Higham} N. J. Higham. \emph{Functions of Matrices: Theory and Computation}. SIAM, 2008. \doi{10.1137/1.9780898717778}.
+\bibitem{VV} A. Van-Brunt and M. Visser. Special-case closed form of the Baker--Campbell--Hausdorff formula. \emph{J. Phys. A} 48 (2015), 225207. \doi{10.1088/1751-8113/48/22/225207}.
+\bibitem{Split} S. Blanes, F. Casas and A. Murua. Splitting methods for differential equations. \emph{Acta Numerica} 33 (2024), 1--161. \doi{10.1017/S0962492923000077}.
+\bibitem{McL} R. I. McLachlan. Composition methods in the presence of small parameters. \emph{BIT} 35 (1995), 258--268. \href{https://www.massey.ac.nz/~rmclachl/bit95.pdf}{Author copy}.
+\bibitem{Mag} S. Blanes, F. Casas, J. A. Oteo and J. Ros. The Magnus expansion and some of its applications. \emph{Physics Reports} 470 (2009), 151--238. \arx{0810.5488}.
+\bibitem{Random} A. M. Childs, A. Ostrander and Y. Su. Faster quantum simulation by randomization. \emph{Quantum} 3 (2019), 182. \doi{10.22331/q-2019-09-02-182}.
+\bibitem{EK} S. N. Ethier and T. G. Kurtz. \emph{Markov Processes: Characterization and Convergence}. Wiley, 1986. \doi{10.1002/9780470316658}.
+\bibitem{FO} P. Friz and H. Oberhauser. Rough path limits of the Wong--Zakai type with a modified drift term. \emph{J. Funct. Anal.} 256 (2009), 3236--3256. \doi{10.1016/j.jfa.2009.02.010}.
+\bibitem{Hairer} M. Hairer. On Malliavin's proof of Hörmander's theorem. 2011. \arx{1103.1998}.
+\bibitem{FH} P. K. Friz and M. Hairer. \emph{A Course on Rough Paths}. 2nd ed., Springer, 2020. \doi{10.1007/978-3-030-41556-3}.
+\bibitem{Coste} M. Coste. \emph{An Introduction to Semialgebraic Geometry}. Lecture notes. \href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{Author copy}.
+\end{thebibliography}
+
+\end{document}
