@@ -13,15 +13,19 @@
 
 ## 仓库结构
 
-每个成果大体遵循同一布局，细节以各目录 README 为准：
+每个成果遵循同一布局：
 
 ```
 <project>/
 ├── README.md          项目做了什么、取得了什么成果、如何复现
-├── paper/ 或根目录     论文 PDF 与 LaTeX 源码
+├── README.zh.md       中文说明
+├── Makefile           构建与检查入口
+├── paper/             论文 PDF 与 LaTeX 源码
 ├── lean/              可选：Lean 形式化工程
-├── scripts/ 或 code/  证书、检查与数值脚本
-├── audit/ 或根目录     验证报告、覆盖表与日志
+├── scripts/           证书、检查与数值脚本
+├── audit/             验证报告与执行记录
+├── data/ figures/     可选：数据与实验图
+├── requirements*.txt  可选：运行依赖
 └── SHA256SUMS         目录内全部文件的校验和
 ```
 

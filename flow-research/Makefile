@@ -1,12 +1,12 @@
-PAPERS = flows-zh flows-en flows-guide flows-audit
+PAPERS = flows-zh flows-en flows-audit
 
 .PHONY: pdf checks experiments
 pdf:
-	@for name in $(PAPERS); do xelatex -halt-on-error "$$name.tex" && xelatex -halt-on-error "$$name.tex" || exit 1; done
+	@for name in $(PAPERS); do (cd paper && xelatex -halt-on-error "$$name.tex" && xelatex -halt-on-error "$$name.tex") || exit 1; done
 
 checks:
-	python code/bch.py
-	python code/review_checks.py
+	python scripts/bch.py
+	python scripts/review_checks.py
 
 experiments:
-	OPENBLAS_NUM_THREADS=1 python code/experiments.py
+	OPENBLAS_NUM_THREADS=1 python scripts/experiments.py
