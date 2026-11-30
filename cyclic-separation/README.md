@@ -183,5 +183,8 @@ sha256sum -c SHA256SUMS
 
 The certificate verifies the explicitly encoded interval expressions; the
 derivation identifying them with the analytic derivatives is the manuscript's.
-The small-instance checks are numerical evidence, not proofs. No author
-identity or license grant has been assigned in this package.
+The small-instance checks are numerical evidence, not proofs.
+
+Licensing: the repository is MIT, except the manuscripts under `paper/`, which
+are CC BY 4.0. Authorship is asserted at repository level, not on the title
+page. See the root `LICENSE` and `LICENSE-papers.md`.

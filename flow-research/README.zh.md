@@ -100,4 +100,6 @@ make pdf             # 需要 XeLaTeX 与相关字体
 
 ## 说明
 
-`audit/verification.txt` 记录的是作者环境中的运行结果；换用其他库版本时，浮点末位可能不同。项目未声明作者身份与许可证，详见仓库根目录说明。
+`audit/verification.txt` 记录的是作者环境中的运行结果；换用其他库版本时，浮点末位可能不同。
+
+许可：仓库整体采用 MIT，唯一例外是 `paper/` 下的论文，按 CC BY 4.0 单独授权。作者身份在仓库层面声明，不出现在论文标题页。详见根目录的 `LICENSE` 与 `LICENSE-papers.md`。

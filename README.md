@@ -72,9 +72,15 @@ cd Math/cyclic-separation
 
 作者：Trivial-Ideal580。
 
-- **代码**（`scripts/`、`lean/`、`Makefile`、CI 配置）：MIT，见 [LICENSE](LICENSE)。
-- **论文文稿**（`paper/` 下的 `.tex` 与 `.pdf`）与**验证报告**（`audit/` 下的 `.md` 与 `.txt`）：
-  CC BY 4.0，见 [LICENSE-papers.md](LICENSE-papers.md)。
+**本仓库整体按 MIT 发布**（见 [LICENSE](LICENSE)）：代码、Lean 源码、脚本、构建与 CI 配置、
+`audit/` 报告与文档，都可以自由使用、修改、再分发。
+
+**论文单独授权**：各成果目录下 `paper/` 里的 LaTeX 源码与编译出的 PDF 不适用 MIT，
+而是按 **CC BY 4.0**（见 [LICENSE-papers.md](LICENSE-papers.md)）——可以转载、改编、
+商用，但必须保留署名并注明修改。这是仓库里唯一的许可例外；两者冲突时以
+`LICENSE-papers.md` 为准。
+
+分开的原因是两者诉求不同：代码希望零摩擦复用，论文希望被引用时保留归属。
 
 引用时请注明作者与来源仓库。仓库内的两份稿件按匿名稿保留：作者身份以本仓库与上述许可
 为准，如需正式署名版本（署名行、日期、单位）可以开 issue。
