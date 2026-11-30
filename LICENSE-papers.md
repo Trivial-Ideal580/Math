@@ -27,6 +27,10 @@ project's `paper/` directory are licensed separately under
 | `paper/*.tex`、`paper/*.pdf`（每个成果各自一份） | **CC BY 4.0**（本文件） |
 | 其余全部：`scripts/`、`lean/`、`audit/`、`Makefile`、`requirements*.txt`、`.github/`、根目录文档 | **MIT**（[LICENSE](LICENSE)） |
 
+根目录的 `LICENSE` 是 MIT 全文，按 GitHub 的识别规范保持原样未加改动。**上表是它的
+范围说明：`paper/` 下的文件在本文件里单独授权，若与 MIT 的解释发生冲突，以本文件的
+CC BY 4.0 为准。**
+
 `audit/` 下的验证报告属于说明性材料，不是论文正文，因此跟随 MIT。
 
 引用论文时建议使用：

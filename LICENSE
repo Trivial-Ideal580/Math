@@ -2,12 +2,6 @@ MIT License
 
 Copyright (c) 2026 Trivial-Ideal580
 
-Scope: the MIT License below covers the whole repository — code, build files,
-scripts, Lean sources, CI configuration and documentation — with one exception:
-the manuscripts under each project's paper/ directory (.tex and .pdf) are
-licensed separately under CC BY 4.0, see LICENSE-papers.md. For those files
-LICENSE-papers.md prevails over this one.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
