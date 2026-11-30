@@ -24,11 +24,9 @@ with budgets $H=\int|u|$ and $V=\int|v|$. Lower-order closure means $x(T)=z_0(T)
 ## Main results
 
 - **Sharp propagation factor (Theorem 3.1).** On a convex domain containing all intermediate trajectories, with derivative bounds $L_X,L_Y$ and bracket bound $M$,
-
   $$
   D\le M E_{L_X}(|s|)E_{L_Y}(|t|),\qquad E_L(a)=\int_0^a e^{Lu}\,du .
   $$
-
   The coefficient is optimal for every pair of nonnegative derivative bounds; as $s,t\to0$ with $st\ne0$, $D/|st|\to\|[X,Y]\|_{C^0(K)}$. For locally $C^{1,1}$ fields the loop displacement satisfies $C(p)=p+stB(p)+O(|st|(|s|+|t|))$.
 - **Optimal pulses and minimal time (Theorem 4.1).** Every lower-closed trajectory satisfies
   $$
