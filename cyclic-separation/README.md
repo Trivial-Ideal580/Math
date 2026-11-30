@@ -8,7 +8,7 @@ $$
 C_{N,s}(p)=\min_{|u_{i+s}-u_i|\ge1}\sum_i |u_{i+1}-u_i|^p,
 $$
 
-where $u:\mathbb Z/N\mathbb Z\to\mathbb R$, $1\le s\le N/2$, and $p>0$.
+where $u:\mathbb Z/N\mathbb Z\to\mathbb R$, $1\le s\le N/2$, and $p\gt 0$.
 
 ## What this project does
 
@@ -23,7 +23,7 @@ one side and discrete interface models on the other.
 The manuscript asks four questions.
 
 1. What is the exact minimum $C_{N,s}(p)$, and what are all minimizers, for
-   every $N$, every nonzero step $s$, and every exponent $p>0$?
+   every $N$, every nonzero step $s$, and every exponent $p\gt 0$?
 2. How do the answers change with $p$? Concave and linear exponents penalize
    many small jumps, while convex exponents spread the variation; the change
    can be a genuine phase transition.
@@ -42,12 +42,12 @@ problems, and block dynamic programming.
 ## Main results
 
 - **Antipodal case (Theorem 2.1).** If $N=2s$, then $C_{N,s}(p)=2$ for every
-  $p>0$. All minimizers are two constant blocks of length $s$ whose values
+  $p\gt 0$. All minimizers are two constant blocks of length $s$ whose values
   differ by $1$.
 - **Uniform bounds and large steps (Theorems 2.2, Corollary 2.3).** The
   antipodal value is a lower bound, with an explicit gap away from the antipodal
   step. If $N/3\le s \lt N/2$, then $C_{N,s}(p)=2+2^p$ for $0 \lt p \le 1$, and
-  $C_{N,s}(p)=N/s+O_p(1)$ for $0 \lt p \le 1$, $N/s^p+O_p(1)$ for $p>1$.
+  $C_{N,s}(p)=N/s+O_p(1)$ for $0 \lt p \le 1$, $N/s^p+O_p(1)$ for $p\gt 1$.
 - **Concave exponents (Theorem 3.1).** For $0 \lt p \le 1$, common randomized
   rounding of any admissible vector is admissible and does not increase the
   energy. Hence
@@ -55,23 +55,23 @@ problems, and block dynamic programming.
   configurations with consecutive occupied levels. For $p \lt 1$ all normalized
   minimizers are integral; for $p=1$ the minimizing set is the union of the
   convex hulls of the sign chambers of integral minimizers.
-- **Convex exponents (Theorem 3.2).** For $p>1$, every sign chamber and every
+- **Convex exponents (Theorem 3.2).** For $p\gt 1$, every sign chamber and every
   independent set of active constraints determines a unique candidate through a
   finite KKT system, and the least candidate energy is $C_{N,s}(p)$. Each
   chamber contains at most one normalized minimizer. For $p=2$ the energy is
   $\mathbf 1^\top G_I^{-1}\mathbf 1$, so the minimum and every minimizing
   coordinate are rational.
 - **Three-sector phase transition (Theorems 5.1, 5.3, Corollaries 5.2, 5.4).**
-  For $N=3m,\ s=m,\ p>1$,
+  For $N=3m,\ s=m,\ p\gt 1$,
   $C_{3m,m}(p)=\min\{4,B_m(p)\}$, where $B_m$ is a strictly convex scalar
-  problem. The one-change phase $S_m=\{p>1:B_m(p) \lt 4\}$ is nonempty exactly
+  problem. The one-change phase $S_m=\{p\gt 1:B_m(p) \lt 4\}$ is nonempty exactly
   when $m\ge39555$, and then it is a single open interval with exactly two
   boundary exponents. The limiting critical exponent is
   $p_*\approx1.28326222$, and the certificate locates the switch at
   $39553.2944 \lt M(h_0) \lt 39553.2955$.
 - **Continuum limits (Theorems 6.1, 6.2).** For $p=1$ the scaled energies
   $\Gamma$-converge to total variation; for $0 \lt p \lt 1$ to the atomic jump
-  energy $\sum_t|u(t+)-u(t-)|^p$; for $p>1$ to a directed interface energy
+  energy $\sum_t|u(t+)-u(t-)|^p$; for $p\gt 1$ to a directed interface energy
   whose edge weights are transition costs between chamber labels, with
   $C_{qm,am}(p)\downarrow D$ and error $O(m^{1-p})$. Exact replication
   $C_{qm,am}(p)=C_{q,a}(p)$ holds for $0 \lt p \le 1$.
@@ -82,7 +82,7 @@ problems, and block dynamic programming.
 - **Algorithms (Theorems 8.1, 8.3, 8.4).** For $0 \lt p \le 1$, block dynamic
   programming finds the minimum and a minimizer in $N^{O(1)}$ real
   operations with the weights $j^p$ supplied, uniformly in $p$ and $s$;
-  for $p=1$ the bit complexity is polynomial. For $p>1$ every minimizer has
+  for $p=1$ the bit complexity is polynomial. For $p\gt 1$ every minimizer has
   at most $K_p$ direction changes, so $O_p(N^{K_p})$ convex problems
   suffice, and $p=2$ has polynomial bit complexity.
 
