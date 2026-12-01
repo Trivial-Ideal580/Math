@@ -9,7 +9,7 @@ the manuscripts themselves**: the LaTeX sources and compiled PDFs under each
 project's `paper/` directory are licensed separately under
 **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
-为什么分开：代码希望尽量无摩擦地复用（MIT），论文希望被引用时保留署名（CC BY）。
+代码希望尽量无摩擦地复用（MIT），论文希望被引用时保留署名（CC BY）。
 两者对署名与衍生的要求不同，混在一个许可里会让其中一方失去意义。
 
 你可以自由地共享与改编论文，包括商业用途，条件是**保留署名**：
